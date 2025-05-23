@@ -1,10 +1,17 @@
 from django.http import QueryDict
 from loguru import logger
 
-from application.converters.request_converters.auth import request_cookies_to_access_token, \
-    request_cookies_to_refresh_token, request_data_to_login_credentials, request_data_to_user_create_payload
-from application.converters.resposne_converters.auth import access_payload_to_dto, access_token_to_dto, \
-    token_pair_to_dto
+from application.converters.request_converters.auth import (
+    request_cookies_to_access_token,
+    request_cookies_to_refresh_token,
+    request_data_to_login_credentials,
+    request_data_to_user_create_payload,
+)
+from application.converters.resposne_converters.auth import (
+    access_payload_to_dto,
+    access_token_to_dto,
+    token_pair_to_dto,
+)
 from application.dto.auth import AccessPayloadDto, AccessTokenDto, TokenPairDto
 from application.ports.service import AbstractAppService
 from domain.models.user import User
@@ -12,7 +19,12 @@ from domain.services.auth import AuthService, RegistrationService
 from domain.services.token import TokenService
 from domain.value_objects.auth import LoginCredentials
 from domain.value_objects.payload import UserCreatePayload
-from domain.value_objects.token import AccessPayload, AccessTokenVo, RefreshTokenVo, TokenPairVo
+from domain.value_objects.token import (
+    AccessPayload,
+    AccessTokenVo,
+    RefreshTokenVo,
+    TokenPairVo,
+)
 
 
 class RegistrationAppService(AbstractAppService):
@@ -25,7 +37,9 @@ class RegistrationAppService(AbstractAppService):
         :raises UsernameAlreadyExistsException:
         :raises EmailAlreadyExistsException:
         """
-        user_data: UserCreatePayload = request_data_to_user_create_payload(data=request_data)
+        user_data: UserCreatePayload = request_data_to_user_create_payload(
+            data=request_data
+        )
         user: User = self._registration_service.register(data=user_data)
 
         # TODO: Think about UserDto
@@ -42,7 +56,9 @@ class AuthAppService(AbstractAppService):
         :raises InvalidCredentialsException:
         :raises ValidationException:
         """
-        credentials: LoginCredentials = request_data_to_login_credentials(data=credentials_raw)
+        credentials: LoginCredentials = request_data_to_login_credentials(
+            data=credentials_raw
+        )
         logger.info(f"Credentials parsed successfully")
 
         token_pair_vo: TokenPairVo = self._auth_service.login(credentials=credentials)

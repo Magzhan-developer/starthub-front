@@ -5,6 +5,7 @@ from domain.models.user import User
 
 monkeypatch()
 
+
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin[User]):
     pass

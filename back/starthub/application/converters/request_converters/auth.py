@@ -22,9 +22,13 @@ def request_data_to_user_create_payload(data: QueryDict) -> UserCreatePayload:
 
     if not (username and email and password):
         logger.error("Missing required fields.")
-        raise ValidationException("Missing required fields: username, email or password.")
+        raise ValidationException(
+            "Missing required fields: username, email or password."
+        )
 
-    return UserCreatePayload(username=Username(username), email=Email(email), password=RawPassword(password))
+    return UserCreatePayload(
+        username=Username(username), email=Email(email), password=RawPassword(password)
+    )
 
 
 def request_data_to_login_credentials(data: QueryDict) -> LoginCredentials:
@@ -45,6 +49,7 @@ def request_data_to_login_credentials(data: QueryDict) -> LoginCredentials:
 
     return LoginCredentials(email=Email(email), password=RawPassword(password))
 
+
 def request_cookies_to_refresh_token(cookies: dict[str, str]) -> RefreshTokenVo:
     """:raises ValidationException: If missing 'refresh_token' field."""
     token: str | None = cookies.get("refresh_token")
@@ -54,6 +59,7 @@ def request_cookies_to_refresh_token(cookies: dict[str, str]) -> RefreshTokenVo:
         raise ValidationException("Missing required field: refresh_token.")
     return RefreshTokenVo(value=token)
 
+
 def request_cookies_to_access_token(cookies: dict[str, str]) -> AccessTokenVo:
     """:raises ValidationException: If missing 'access_token' field."""
     token: str | None = cookies.get("access_token")
@@ -61,4 +67,3 @@ def request_cookies_to_access_token(cookies: dict[str, str]) -> AccessTokenVo:
         logger.error("Missing access_token field.")
         raise ValidationException("Missing required field: access_token.")
     return AccessTokenVo(value=token)
-

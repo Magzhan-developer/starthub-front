@@ -8,8 +8,10 @@ def token_pair_to_dto(token_pair: TokenPairVo) -> TokenPairDto:
         refresh_token=token_pair.refresh.value,
     )
 
+
 def access_token_to_dto(access_token: AccessTokenVo) -> AccessTokenDto:
     return AccessTokenDto(access_token=access_token.value)
+
 
 def access_payload_to_dto(access_payload: AccessPayload) -> AccessPayloadDto:
     return AccessPayloadDto(
