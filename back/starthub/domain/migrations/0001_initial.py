@@ -30,9 +30,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "last_login",
-                    models.DateTimeField(
-                        blank=True, null=True, verbose_name="last login"
-                    ),
+                    models.DateTimeField(blank=True, null=True, verbose_name="last login"),
                 ),
                 (
                     "is_superuser",
@@ -56,9 +54,7 @@ class Migration(migrations.Migration):
                         max_length=255,
                         unique=True,
                         validators=[
-                            django.core.validators.RegexValidator(
-                                re.compile("^[\\w_-]+$")
-                            ),
+                            django.core.validators.RegexValidator(re.compile("^[\\w_-]+$")),
                             django.core.validators.MinLengthValidator(3),
                             django.core.validators.MaxLengthValidator(25),
                         ],
@@ -69,9 +65,7 @@ class Migration(migrations.Migration):
                     models.CharField(
                         max_length=128,
                         validators=[
-                            django.core.validators.RegexValidator(
-                                re.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$")
-                            ),
+                            django.core.validators.RegexValidator(re.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$")),
                             django.core.validators.MinLengthValidator(6),
                             django.core.validators.MaxLengthValidator(128),
                         ],

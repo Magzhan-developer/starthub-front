@@ -11,6 +11,13 @@ class DjUserReadRepository(UserReadRepository):
     def get_by_id(self, id_: Id) -> User:
         """:raises UserNotFoundException:"""
         user: User | None = User.objects.filter(id=id_.value).first()
+
+
+
+
+
+
+
         if user is None:
             raise UserNotFoundException(f"An user with id = {id_.value} not found.")
         return user
@@ -28,18 +35,14 @@ class DjUserReadRepository(UserReadRepository):
         """:raises UserNotFoundException:"""
         user: User | None = User.objects.filter(email=email.value).first()
         if user is None:
-            raise UserNotFoundException(
-                f"An user with email = {email.value} not found."
-            )
+            raise UserNotFoundException(f"An user with email = {email.value} not found.")
         return user
 
     def get_by_username(self, username: Username) -> User:
         """:raises UserNotFoundException:"""
         user: User | None = User.objects.filter(username=username.value).first()
         if user is None:
-            raise UserNotFoundException(
-                f"An user with username = {username.value} not found."
-            )
+            raise UserNotFoundException(f"An user with username = {username.value} not found.")
         return user
 
 
@@ -56,9 +59,7 @@ class DjUserWriteRepository(UserWriteRepository):
         try:
             user: User = User.objects.get(id=data.id_.value)
         except User.DoesNotExist:
-            raise UserNotFoundException(
-                f"An user with id = {data.id_.value} is not found."
-            )
+            raise UserNotFoundException(f"An user with id = {data.id_.value} is not found.")
 
         if data.email:
             user.email = data.email.value

@@ -1,19 +1,9 @@
 from typing import Any
 
-from django.contrib.auth.models import (
-    AbstractBaseUser,
-    BaseUserManager,
-    PermissionsMixin,
-)
-from django.core.validators import (
-    EmailValidator,
-    MaxLengthValidator,
-    MinLengthValidator,
-    RegexValidator,
-)
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.core.validators import EmailValidator, MaxLengthValidator, MinLengthValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
-
 from domain.constants import (
     CHAR_FIELD_MAX_LENGTH,
     PASSWORD_MAX_LENGTH,
@@ -67,9 +57,7 @@ class UserManager(BaseUserManager["User"]):
 
 
 class User(AbstractBaseUser, BaseModel, PermissionsMixin):
-    email = models.CharField(
-        max_length=CHAR_FIELD_MAX_LENGTH, unique=True, validators=[EmailValidator()]
-    )
+    email = models.CharField(max_length=CHAR_FIELD_MAX_LENGTH, unique=True, validators=[EmailValidator()])
     username = models.CharField(
         max_length=CHAR_FIELD_MAX_LENGTH,
         unique=True,

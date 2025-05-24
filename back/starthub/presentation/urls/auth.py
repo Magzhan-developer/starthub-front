@@ -1,11 +1,5 @@
 from django.urls import path
-
-from presentation.views.auth import (
-    AccessVerifyView,
-    LoginView,
-    RegistrationView,
-    ReissueAccessTokenView,
-)
+from presentation.views.auth import AccessVerifyView, LoginView, RegistrationView, ReissueAccessTokenView
 
 urlpatterns = [
     path("register/", RegistrationView.as_view()),

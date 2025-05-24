@@ -19,7 +19,10 @@ dev = [
     "black>=25.1.0",
     "django-stubs>=5.2.0",
     "djangorestframework-stubs>=3.16.0",
+    "flake8>=7.2.0",
+    "isort>=6.0.1",
     "mypy>=1.15.0",
+    "ruff>=0.11.11",
 ]
 
 [tool.mypy]
@@ -44,7 +47,7 @@ exclude = "^migrations/.*"
 django_settings_module = "config.settings"
 
 [tool.black]
-line-length = 88
+line-length = 120
 target-version = ["py312"]
 skip-string-normalization = false
 include = '\.pyi?$'
@@ -57,3 +60,31 @@ exclude = '''
   | dist
 )/
 '''
+
+[tool.flake8]
+max-line-length = 120
+ignore = [
+    "E203",  # Whitespace before ':' (conflicts with Black's formatting)
+    "E266",  # Too many leading '#' in a comment (e.g., `### Bad`)
+    "W503",  # Line break before binary operator (conflicts with Black's style)
+    "E501",  # Line too long (controlled by `max-line-length` instead)
+]
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "env",
+    "migrations",
+    "docs",
+    "tests",
+    "*.egg-info",
+]
+break-before-binary = true
+
+[tool.isort]
+line_length = 120
+multi_line_output = 3
+force_grid_wrap = 0
+include_trailing_comma = true
+use_parentheses = true

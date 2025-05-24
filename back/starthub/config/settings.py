@@ -1,27 +1,21 @@
 import os
 import sys
 from pathlib import Path
-from typing import Any
-from typing import Mapping
+from typing import Any, Mapping
 
-from django.conf.global_settings import STATICFILES_DIRS
 from dotenv import load_dotenv
 from loguru import logger
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+ENV_FILE = "../.env.dev"
 
-load_dotenv(BASE_DIR / "../.env")
+load_dotenv(BASE_DIR / ENV_FILE)
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY: str | None = os.getenv("DJANGO_SECRET_KEY")
+
 if SECRET_KEY is None:
     raise ValueError("SECRET_KEY variable is not set.")
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(os.getenv("DEBUG", default=0))
 
 ALLOWED_HOSTS: list[str] = []

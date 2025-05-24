@@ -29,9 +29,7 @@ class UserReadRepository(AbstractReadRepository[User, UserFilter]):
         pass
 
 
-class UserWriteRepository(
-    AbstractWriteRepository[User, UserCreatePayload, UserUpdatePayload], ABC
-):
+class UserWriteRepository(AbstractWriteRepository[User, UserCreatePayload, UserUpdatePayload], ABC):
     @abstractmethod
     def create(self, data: UserCreatePayload) -> User:
         pass

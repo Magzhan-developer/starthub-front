@@ -1,14 +1,11 @@
 from django.test import TestCase
-from domain.services.auth import RegistrationService
-from infrastructure.repositories.user import DjUserReadRepository, DjUserWriteRepository
-from domain.value_objects.payload import UserCreatePayload
-from domain.value_objects.user import Username, Email, RawPassword
+from domain.exceptions.user import EmailAlreadyExistsException, UsernameAlreadyExistsException
 from domain.models.user import User
+from domain.services.auth import RegistrationService
+from domain.value_objects.payload import UserCreatePayload
+from domain.value_objects.user import Email, RawPassword, Username
+from infrastructure.repositories.user import DjUserReadRepository, DjUserWriteRepository
 from loguru import logger
-from domain.exceptions.user import (
-    UsernameAlreadyExistsException,
-    EmailAlreadyExistsException,
-)
 
 
 class TestRegistrationService(TestCase):
@@ -16,9 +13,7 @@ class TestRegistrationService(TestCase):
 
     @classmethod
     def setUpTestData(cls) -> None:
-        cls.service = RegistrationService(
-            DjUserReadRepository(), DjUserWriteRepository()
-        )
+        cls.service = RegistrationService(DjUserReadRepository(), DjUserWriteRepository())
 
     def test_success_registration(self) -> None:
         payload = UserCreatePayload(
@@ -30,9 +25,7 @@ class TestRegistrationService(TestCase):
         self.assertTrue(User.objects.filter(username="test").exists())
 
     def test_username_already_exists_register(self) -> None:
-        User.objects.create_user(
-            username="test", email="another.email@example.com", password="Pass1234"
-        )
+        User.objects.create_user(username="test", email="another.email@example.com", password="Pass1234")
         payload = UserCreatePayload(
             username=Username("test"),
             email=Email("test@example.com"),
@@ -42,9 +35,7 @@ class TestRegistrationService(TestCase):
             self.service.register(payload)
 
     def test_email_already_exists_register(self) -> None:
-        User.objects.create_user(
-            username="another_username", email="test@example.com", password="Pass1234"
-        )
+        User.objects.create_user(username="another_username", email="test@example.com", password="Pass1234")
         payload = UserCreatePayload(
             username=Username("test"),
             email=Email("test@example.com"),

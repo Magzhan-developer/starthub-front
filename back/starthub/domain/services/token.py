@@ -2,8 +2,6 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 
 import jwt
-from loguru import logger
-
 from domain.constants import (
     ACCESS_DECODE_OPTIONS,
     ACCESS_TOKEN_LIFETIME,
@@ -13,12 +11,8 @@ from domain.constants import (
 )
 from domain.exceptions.auth import InvalidTokenException, TokenExpiredException
 from domain.models.user import User
-from domain.value_objects.token import (
-    AccessPayload,
-    AccessTokenVo,
-    RefreshPayload,
-    RefreshTokenVo,
-)
+from domain.value_objects.token import AccessPayload, AccessTokenVo, RefreshPayload, RefreshTokenVo
+from loguru import logger
 
 
 class TokenService:
@@ -37,12 +31,8 @@ class TokenService:
         issued_at = int(datetime.now(UTC).timestamp())
         expires_at = issued_at + self.access_token_lifetime
 
-        payload = AccessPayload(
-            sub=str(user.id), email=user.email, iat=issued_at, exp=expires_at
-        )
-        token = jwt.encode(
-            asdict(payload), key=self.__secret_key, algorithm=JWT_ALGORITHM
-        )
+        payload = AccessPayload(sub=str(user.id), email=user.email, iat=issued_at, exp=expires_at)
+        token = jwt.encode(asdict(payload), key=self.__secret_key, algorithm=JWT_ALGORITHM)
         return AccessTokenVo(value=token)
 
     def generate_refresh(self, user: User) -> RefreshTokenVo:
@@ -51,9 +41,7 @@ class TokenService:
         expires_at = issued_at + self.refresh_token_lifetime
 
         payload = RefreshPayload(sub=str(user.id), iat=issued_at, exp=expires_at)
-        token: str = jwt.encode(
-            asdict(payload), key=self.__secret_key, algorithm=JWT_ALGORITHM
-        )
+        token: str = jwt.encode(asdict(payload), key=self.__secret_key, algorithm=JWT_ALGORITHM)
         return RefreshTokenVo(value=token)
 
     def _verify_access(self, token: AccessTokenVo) -> AccessPayload:

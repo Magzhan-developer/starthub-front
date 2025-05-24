@@ -1,11 +1,5 @@
-from loguru import logger
-
 from domain.exceptions.auth import InvalidCredentialsException, InvalidTokenException
-from domain.exceptions.user import (
-    EmailAlreadyExistsException,
-    UserNotFoundException,
-    UsernameAlreadyExistsException,
-)
+from domain.exceptions.user import EmailAlreadyExistsException, UsernameAlreadyExistsException, UserNotFoundException
 from domain.models.user import User
 from domain.repositories.user import UserReadRepository, UserWriteRepository
 from domain.services.token import TokenService
@@ -13,19 +7,13 @@ from domain.value_objects.auth import LoginCredentials
 from domain.value_objects.common import Id
 from domain.value_objects.filter import UserFilter
 from domain.value_objects.payload import UserCreatePayload
-from domain.value_objects.token import (
-    AccessTokenVo,
-    RefreshPayload,
-    RefreshTokenVo,
-    TokenPairVo,
-)
+from domain.value_objects.token import AccessTokenVo, RefreshPayload, RefreshTokenVo, TokenPairVo
 from domain.value_objects.user import Email, Username
+from loguru import logger
 
 
 class AuthService:
-    def __init__(
-        self, token_service: TokenService, user_read_repository: UserReadRepository
-    ):
+    def __init__(self, token_service: TokenService, user_read_repository: UserReadRepository):
         self._token_service = token_service
         self._user_read_repository = user_read_repository
 
@@ -46,9 +34,7 @@ class AuthService:
         :raises TokenExpiredException:
         :raises InvalidTokenException: If token verification fails
         """
-        payload: RefreshPayload = self._token_service.verify_refresh(
-            token=refresh_token
-        )
+        payload: RefreshPayload = self._token_service.verify_refresh(token=refresh_token)
         try:
             user: User = self._user_read_repository.get_by_id(Id(int(payload.sub)))
         except UserNotFoundException:
@@ -62,9 +48,7 @@ class AuthService:
         :raises TokenExpiredException:
         :raises InvalidTokenException: If token verification fails
         """
-        payload: RefreshPayload = self._token_service.verify_refresh(
-            token=refresh_token
-        )
+        payload: RefreshPayload = self._token_service.verify_refresh(token=refresh_token)
         try:
             user: User = self._user_read_repository.get_by_id(Id(int(payload.sub)))
         except UserNotFoundException:
