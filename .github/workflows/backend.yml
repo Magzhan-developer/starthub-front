@@ -20,7 +20,7 @@ jobs:
       - name: Install Dependencies
         run: |
           pip install uv
-          uv sync
+          uv sync --dev
         working-directory: back
       - name: Run mypy
         run: mypy .
