@@ -23,17 +23,17 @@ jobs:
           uv sync --dev
         working-directory: back
       - name: Run mypy
-        run: mypy .
+        run: uv run mypy .
         working-directory: back/starthub
 
       - name: Run flake8
-        run: flake8 .
+        run: uv run flake8 .
         working-directory: back/starthub
 
       - name: Run isort
-        run: isort . --check-only
+        run: uv run isort . --check-only
         working-directory: back/starthub
 
       - name: Run black
-        run: black . --check
+        run: uv run black . --check
         working-directory: back/starthub
