@@ -1,11 +1,10 @@
 from django.test import TestCase
-
 from domain.exceptions.auth import InvalidCredentialsException, TokenExpiredException
 from domain.models.user import User
 from domain.services.auth import AuthService
 from domain.services.token import TokenService
 from domain.value_objects.auth import LoginCredentials
-from domain.value_objects.token import TokenPairVo, AccessTokenVo, RefreshTokenVo
+from domain.value_objects.token import AccessTokenVo, RefreshTokenVo, TokenPairVo
 from domain.value_objects.user import Email, RawPassword
 from infrastructure.repositories.user import DjUserReadRepository
 
@@ -16,9 +15,7 @@ class TestAuthService(TestCase):
 
     @classmethod
     def setUpTestData(cls) -> None:
-        cls.service = AuthService(
-            TokenService(secret_key="secret"), DjUserReadRepository()
-        )
+        cls.service = AuthService(TokenService(secret_key="secret"), DjUserReadRepository())
         cls.user_data = {
             "username": "test",
             "email": "test@example.com",
@@ -90,9 +87,7 @@ class TestAuthService(TestCase):
             password=RawPassword(self.user_data["password"]),
         )
         user: User = self.service._authenticate_user(credentials)
-        user_in_db: User | None = User.objects.filter(
-            email=self.user_data["email"]
-        ).first()
+        user_in_db: User | None = User.objects.filter(email=self.user_data["email"]).first()
         if user_in_db:
             self.assertEqual(user.username, user_in_db.username)
             self.assertEqual(user.email, user_in_db.email)

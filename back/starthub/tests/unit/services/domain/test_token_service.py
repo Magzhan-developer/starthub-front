@@ -1,25 +1,15 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from typing import cast
 
 import jwt
 from django.test import TestCase
-from loguru import logger
-
-from domain.constants import (
-    JWT_ALGORITHM,
-    ACCESS_TOKEN_LIFETIME,
-    REFRESH_TOKEN_LIFETIME,
-)
+from domain.constants import ACCESS_TOKEN_LIFETIME, JWT_ALGORITHM, REFRESH_TOKEN_LIFETIME
 from domain.enums.token import TokenTypeEnum
 from domain.exceptions.auth import InvalidTokenException, TokenExpiredException
 from domain.models.user import User
 from domain.services.token import TokenService
-from domain.value_objects.token import (
-    AccessTokenVo,
-    RefreshTokenVo,
-    AccessPayload,
-    RefreshPayload,
-)
+from domain.value_objects.token import AccessPayload, AccessTokenVo, RefreshPayload, RefreshTokenVo
+from loguru import logger
 
 
 class TokenServiceTestCase(TestCase):
@@ -49,9 +39,7 @@ class TokenServiceTestCase(TestCase):
             refresh_token_lifetime=cls.refresh_token_lifetime,
         )
 
-        cls.user = User.objects.create_user(
-            email="test@example.com", username="test_user", password="password"
-        )
+        cls.user = User.objects.create_user(email="test@example.com", username="test_user", password="password")
 
     def test_generate_access_token(self) -> None:
         access_token: AccessTokenVo = self.token_service.generate_access(user=self.user)
@@ -72,16 +60,12 @@ class TokenServiceTestCase(TestCase):
         self.assertEqual(decoded_payload["type"], TokenTypeEnum.ACCESS)
 
     def test_generate_refresh_token(self) -> None:
-        refresh_token: RefreshTokenVo = self.token_service.generate_refresh(
-            user=self.user
-        )
+        refresh_token: RefreshTokenVo = self.token_service.generate_refresh(user=self.user)
 
         self.assertIsInstance(refresh_token, RefreshTokenVo)
         self.assertTrue(refresh_token.value)
 
-        decoded_payload = jwt.decode(
-            refresh_token.value, self.secret_key, algorithms=[JWT_ALGORITHM]
-        )
+        decoded_payload = jwt.decode(refresh_token.value, self.secret_key, algorithms=[JWT_ALGORITHM])
         logger.debug(f"decoded refresh payload = {decoded_payload}")
 
         self.check_iat(cast(int, decoded_payload["iat"]))
@@ -104,9 +88,7 @@ class TokenServiceTestCase(TestCase):
 
     def test_verify_valid_refresh_token(self) -> None:
         refresh_token: RefreshTokenVo = self.token_service.generate_refresh(self.user)
-        refresh_payload: RefreshPayload = self.token_service.verify_refresh(
-            refresh_token
-        )
+        refresh_payload: RefreshPayload = self.token_service.verify_refresh(refresh_token)
         self.assertIsInstance(refresh_payload, RefreshPayload)
 
         self.check_iat(refresh_payload.iat)
@@ -116,17 +98,13 @@ class TokenServiceTestCase(TestCase):
         self.assertEqual(refresh_payload.type, TokenTypeEnum.REFRESH)
 
     def test_access_token_with_wrong_secret(self) -> None:
-        access_token: AccessTokenVo = (
-            self.token_service_with_invalid_key.generate_access(self.user)
-        )
+        access_token: AccessTokenVo = self.token_service_with_invalid_key.generate_access(self.user)
         with self.assertRaises(InvalidTokenException) as context:
             self.token_service.verify_access(access_token)
         self.assertEqual(str(context.exception), "Invalid access token.")
 
     def test_refresh_token_with_wrong_secret(self) -> None:
-        refresh_token: RefreshTokenVo = (
-            self.token_service_with_invalid_key.generate_refresh(self.user)
-        )
+        refresh_token: RefreshTokenVo = self.token_service_with_invalid_key.generate_refresh(self.user)
         with self.assertRaises(InvalidTokenException) as context:
             self.token_service.verify_refresh(refresh_token)
         self.assertEqual(str(context.exception), "Invalid refresh token.")
@@ -142,9 +120,7 @@ class TokenServiceTestCase(TestCase):
             "exp": exp,
             "type": TokenTypeEnum.ACCESS,
         }
-        expired_token: str = jwt.encode(
-            payload, self.secret_key, algorithm=JWT_ALGORITHM
-        )
+        expired_token: str = jwt.encode(payload, self.secret_key, algorithm=JWT_ALGORITHM)
         with self.assertRaises(TokenExpiredException) as context:
             self.token_service.verify_access(AccessTokenVo(value=expired_token))
         self.assertEqual(str(context.exception), "Access token has expired.")
@@ -160,9 +136,7 @@ class TokenServiceTestCase(TestCase):
             "exp": exp,
             "type": TokenTypeEnum.REFRESH,
         }
-        expired_token: str = jwt.encode(
-            payload, self.secret_key, algorithm=JWT_ALGORITHM
-        )
+        expired_token: str = jwt.encode(payload, self.secret_key, algorithm=JWT_ALGORITHM)
         with self.assertRaises(TokenExpiredException) as context:
             self.token_service.verify_refresh(RefreshTokenVo(value=expired_token))
         self.assertEqual(str(context.exception), "Refresh token has expired.")
@@ -180,12 +154,8 @@ class TokenServiceTestCase(TestCase):
         }
         for missing_field in base_payload.keys():
             with self.subTest(missing_field=missing_field):
-                invalid_payload = {
-                    k: v for k, v in base_payload.items() if k != missing_field
-                }
-                token_str = jwt.encode(
-                    invalid_payload, self.secret_key, algorithm=JWT_ALGORITHM
-                )
+                invalid_payload = {k: v for k, v in base_payload.items() if k != missing_field}
+                token_str = jwt.encode(invalid_payload, self.secret_key, algorithm=JWT_ALGORITHM)
 
                 with self.assertRaises(InvalidTokenException) as context:
                     self.token_service.verify_access(AccessTokenVo(value=token_str))
@@ -203,12 +173,8 @@ class TokenServiceTestCase(TestCase):
         }
         for missing_field in base_payload.keys():
             with self.subTest(missing_field=missing_field):
-                invalid_payload = {
-                    k: v for k, v in base_payload.items() if k != missing_field
-                }
-                token_str = jwt.encode(
-                    invalid_payload, self.secret_key, algorithm=JWT_ALGORITHM
-                )
+                invalid_payload = {k: v for k, v in base_payload.items() if k != missing_field}
+                token_str = jwt.encode(invalid_payload, self.secret_key, algorithm=JWT_ALGORITHM)
 
                 with self.assertRaises(InvalidTokenException) as context:
                     self.token_service.verify_refresh(RefreshTokenVo(value=token_str))
@@ -318,9 +284,7 @@ class TokenServiceTestCase(TestCase):
             self.token_service._verify_refresh(RefreshTokenVo(value=token_str))
 
     def test_verify_token_generated_with_negative_lifetime_service(self) -> None:
-        token_service = TokenService(
-            secret_key=self.secret_key, refresh_token_lifetime=-60
-        )
+        token_service = TokenService(secret_key=self.secret_key, refresh_token_lifetime=-60)
         refresh_token_vo = token_service.generate_refresh(self.user)
 
         with self.assertRaises(TokenExpiredException):

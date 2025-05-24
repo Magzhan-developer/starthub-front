@@ -1,0 +1,39 @@
+name: Backend
+on:
+  push:
+    branches:
+      - main
+      - dev
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install uv
+          uv sync
+        working-directory: back
+      - name: Run mypy
+        run: mypy .
+        working-directory: back/starthub
+
+      - name: Run flake8
+        run: flake8 .
+        working-directory: back/starthub
+
+      - name: Run isort
+        run: isort . --check-only
+        working-directory: back/starthub
+
+      - name: Run black
+        run: black . --check
+        working-directory: back/starthub

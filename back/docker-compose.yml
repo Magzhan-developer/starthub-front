@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:17-alpine
     restart: always
-    container_name: starthub-db-1
+    container_name: starthub-db
     env_file:
-      - .env
+      - .env.prod
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -15,13 +15,13 @@ services:
       - postgresql-data-1:/var/lib/postgresql/data
   starthub-api:
     image: smilekundev/starthub-api
-    container_name: starthub-api-docker
+    container_name: starthub-api
     depends_on:
       - db
     volumes:
       - static_volume:/app/starthub/staticfiles
     env_file:
-      - .env
+      - .env.prod
   proxy:
     image: nginx:latest
     ports:

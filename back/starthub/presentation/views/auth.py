@@ -1,26 +1,19 @@
 from dataclasses import asdict
 from typing import cast
 
+from application.dto.auth import AccessPayloadDto, AccessTokenDto, TokenPairDto
+from application.service_factories.auth import AuthServiceFactory, RegistrationServiceFactory
+from application.services.auth import AuthAppService, RegistrationAppService
 from django.http import QueryDict
+from domain.exceptions.auth import InvalidCredentialsException, InvalidTokenException
+from domain.exceptions.user import EmailAlreadyExistsException, UsernameAlreadyExistsException
+from domain.exceptions.validation import ValidationException
 from loguru import logger
 from rest_framework import status
 from rest_framework.parsers import FormParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from application.dto.auth import AccessPayloadDto, AccessTokenDto, TokenPairDto
-from application.service_factories.auth import (
-    AuthServiceFactory,
-    RegistrationServiceFactory,
-)
-from application.services.auth import AuthAppService, RegistrationAppService
-from domain.exceptions.auth import InvalidCredentialsException, InvalidTokenException
-from domain.exceptions.user import (
-    EmailAlreadyExistsException,
-    UsernameAlreadyExistsException,
-)
-from domain.exceptions.validation import ValidationException
 
 
 class LoginView(APIView):
@@ -64,9 +57,7 @@ class RegistrationView(APIView):
     @staticmethod
     def post(request: Request) -> Response:
         form_data: QueryDict = cast(QueryDict, request.data)
-        registration_service: RegistrationAppService = (
-            RegistrationServiceFactory.create_service()
-        )
+        registration_service: RegistrationAppService = RegistrationServiceFactory.create_service()
         try:
             registration_service.register(form_data)
         except (
@@ -77,9 +68,7 @@ class RegistrationView(APIView):
             logger.error(e)
             return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-        return Response(
-            {"detail": "User has registered successfully."}, status.HTTP_201_CREATED
-        )
+        return Response({"detail": "User has registered successfully."}, status.HTTP_201_CREATED)
 
 
 class ReissueAccessTokenView(APIView):
@@ -90,9 +79,7 @@ class ReissueAccessTokenView(APIView):
         auth_service: AuthAppService = AuthServiceFactory.create_service()
 
         try:
-            access_token_dto: AccessTokenDto = auth_service.reissue_access(
-                request.COOKIES
-            )
+            access_token_dto: AccessTokenDto = auth_service.reissue_access(request.COOKIES)
         except (ValidationException, InvalidTokenException) as e:
             return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -106,9 +93,7 @@ class AccessVerifyView(APIView):
         auth_service: AuthAppService = AuthServiceFactory.create_service()
 
         try:
-            access_payload_dto: AccessPayloadDto = auth_service.verify_access(
-                request.COOKIES
-            )
+            access_payload_dto: AccessPayloadDto = auth_service.verify_access(request.COOKIES)
         except (ValidationException, InvalidTokenException) as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
