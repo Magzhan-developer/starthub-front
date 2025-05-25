@@ -20,10 +20,7 @@ export class HeaderComponent implements OnInit {
   t = (key: string) => this.translocoService.translate(key);
 
   navigationChildren = [
-    {
-      translationCode:'about_us',
-      linkToThePage:'../about',
-    },{
+   {
       translationCode:'projects',
       linkToThePage:'../catalog',
     },{

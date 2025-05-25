@@ -1,2 +1,0 @@
-class AbstractModel:
-    pass
