@@ -1,6 +1,6 @@
-<div class="body">
-    <section class="banner">
-        <div class="container margin-left-10percent">
+<div class="homePage-mainContainer">
+    <section class="homePage-bannerSection">
+        <div class="homePage-bannerSection-leftSide margin-left-10percent">
             <h1>{{t('banner_title')}}</h1>
             <p>{{t('banner_description')}}</p>
             <div class="banner-buttons">
@@ -8,34 +8,70 @@
                 <a href="../about" class="btn btn-secondary">{{t('learn_more')}}</a>
                 <a href="../create-project" class="btn btn-primary">{{t('create_project_btn')}}</a>
             </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-icon">
-                      <img src="assets/icons/project.png" alt="">
-                    </div>
-                    <div class="stat-text">{{t('projects_count')}}</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon">
-                      <img src="assets/icons/customer-icon.png" alt="">
-                    </div>
-                    <div class="stat-text">{{t('users_count')}}</div>
-                </div>
-            </div>
+        </div>
+        <div class="homePage-bannerSection-rightSide">
+          <div class="glow"></div>
+          <img src="assets/icons/light-lamp.svg" alt="" style="z-index: 10">
         </div>
     </section>
-
-    <section class="categories">
-        <div class="container m0-auto">
-            <h2>{{t('categories_title')}}</h2>
-            <p class="subtitle">{{t('categories_description')}}</p>
-            <div class="category-grid">
-              <div class="category-card" *ngFor="let cardItem of cardItems">
-                <img [src]="cardItem.src" [alt]="cardItem.altDesc">
-                <h3>{{t(cardItem.h3Code)}}</h3>
-                <p>{{t(cardItem.paragraphCode)}}</p>
-              </div>
-            </div>
+    <section class="homePage-ourMission">
+      <h3>{{t('our_mission')}}</h3>
+      <span>{{t('mission_description')}}</span>
+      <ul class="dsp-flex">
+        <li *ngFor="let ourMissionIcons of ourMissionIcons" class="dsp-flex flex-directionColumn gap-10" style="align-items: center">
+          <img [src]="'assets/icons/' + ourMissionIcons.iconPath" alt="" width="80" height="80">
+          <span style="font-weight: 800;font-size: 18px">{{t(ourMissionIcons.iconLabel)}}</span>
+        </li>
+      </ul>
+    </section>
+    <section class="homePage-categoriesSection">
+      <h3>{{t('social_impact_title')}}</h3>
+      <span>{{t('social_impact_subtitle')}}</span>
+      <div class="categories-container">
+        <div class="categoryItem" *ngFor="let category of categoriesList">
+          <span>{{t(category.categoryName)}}</span>
+          <div class="category-card" [ngStyle]="category.gap ? {'gap':category.gap} : {}">
+              <span>{{t(category.categoryDesc)}}</span>
+              <img *ngFor="let img of category.categoryIconPathArray" [id]="img.id" [src]="'assets/icons/' + img.categoryIconPath" alt="">
+          </div>
         </div>
+      </div>
+      <button class="homePage-basicBtn">{{t('read_more_blog')}}</button>
+    </section>
+    <section class="homePage-ourWealth">
+      <h3>{{t('our_values')}}</h3>
+      <ul class="wealth-gridTable">
+        <li *ngFor="let wealthItem of wealthList" [ngStyle]="!wealthItem.wealthLabel && wealthItem.row === 1 ? {'border-top':'none'} : !wealthItem.wealthLabel && wealthItem.row === 4 ? {'border-bottom':'none'} : wealthItem.index === 1 ? {'border-left':'none'} : wealthItem.index === 4 ? {'border-right':'none'} :{}">
+          <span *ngIf="wealthItem.wealthType === 'text'">{{t(wealthItem.wealthLabel)}}</span>
+          <img *ngIf="wealthItem.wealthType === 'icon'" [src]="'assets/icons/' + wealthItem.wealthIconPath" alt="">
+        </li>
+      </ul>
+    </section>
+    <section class="homePage-successHistory">
+      <div class="success-desc">
+        <h2>{{t('success_stories')}}</h2>
+        <div class="story-desc">
+          <span>{{t('story1_quote')}}</span>
+          <span>{{t('story1_author')}}</span>
+        </div>
+        <button class="homePage-basicBtn">{{t('read_more_blog')}}</button>
+      </div>
+      <img src="assets/icons/ghost-icon.svg" alt="">
+    </section>
+    <section class="homePage-ourPartners-WannaFollowUs">
+      <div class="ourPartners">
+        <h3>{{t('our_partners')}}</h3>
+        <div class="dsp-flex" style="gap: 2rem">
+          <fa-icon [icon]="faCircleUser" size="4x"></fa-icon>
+          <fa-icon [icon]="faCircleUser" size="4x"></fa-icon>
+        </div>
+
+      </div>
+
+      <div class="wannaFollowUs">
+        <span>{{t('join_movement')}}</span>
+        <button class="wannaFollowBtn">{{t('contact_us')}}</button>
+      </div>
+
     </section>
 </div>
