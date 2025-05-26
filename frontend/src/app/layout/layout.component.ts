@@ -3,18 +3,35 @@ import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import { HeaderComponent } from '../components/header/header.component';
 import { FooterComponent } from '../components/footer/footer.component';
 import {filter} from 'rxjs';
-import {NgIf} from '@angular/common';
+import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {ChatbotComponent} from '../components/chatbot/chatbot.component';
+import {appTranslator} from '../../../public/i18n/translocoExports';
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle],
   standalone:true,
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
 export class LayoutComponent{
+  t = appTranslator()
   isFooterNeeded = true
   footerIsNotNeededRoutes = ['create-project']
+  isBurgerMenuOpened = false
+
+  navigationChildren = [
+    {
+      translationCode:'projects',
+      linkToThePage:'../catalog',
+    },{
+      translationCode:'faq',
+      linkToThePage:'../help',
+    },{
+      translationCode:'blog',
+      linkToThePage:'../blog',
+    }
+  ]
+
   constructor(private router: Router) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -23,4 +40,11 @@ export class LayoutComponent{
         this.isFooterNeeded = !pathname.some(path => this.footerIsNotNeededRoutes.includes(path))
     })
   }
+
+  onBurgerMenuChanged(expanded: boolean){
+    this.isBurgerMenuOpened = expanded;
+    console.log('isBurgerMenuOpened:',this.isBurgerMenuOpened)
+  }
+
 }
+

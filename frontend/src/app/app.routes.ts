@@ -14,11 +14,21 @@ import {NoAuthGuard} from './auth/guards/noAuth.guard';
 import {AuthGuard} from './auth/guards/auth.guard';
 import {SignOutComponent} from './pages/sign-out/sign-out.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import {PasswordForgetComponent} from './pages/login-page/password-forget/password-forget.component';
+import {RegisterComponent} from './pages/login-page/register/register.component';
 
 export const routes: Routes = [
   {
     path: 'login',
     component: LoginPageComponent,
+    // canActivate: [NoAuthGuard]
+  },{
+    path: 'password-forget',
+    component: PasswordForgetComponent,
+    // canActivate: [NoAuthGuard]
+  },{
+    path: 'register',
+    component: RegisterComponent,
     // canActivate: [NoAuthGuard]
   },
   {

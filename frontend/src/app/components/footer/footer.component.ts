@@ -1,22 +1,35 @@
-import {Component, inject} from '@angular/core';
-import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
-import {NgForOf} from '@angular/common';
+import {Component} from '@angular/core';
+import {TranslocoModule} from '@ngneat/transloco';
+import {NgForOf, NgIf} from '@angular/common';
 import {Router} from '@angular/router';
+import {appTranslator} from '../../../../public/i18n/translocoExports';
+
+
+interface columnItem{
+  name:string,
+  link:string,
+  iconPath?:string
+}
+
+interface footerItem{
+  columnHeadDefinition:string,
+  columnItems:columnItem[]
+}
+
 
 @Component({
   selector: 'app-footer',
-  imports: [TranslocoModule, NgForOf],
+  imports: [TranslocoModule, NgForOf, NgIf],
   standalone:true,
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
-  private translocoService = inject(TranslocoService);
-  t = (key: string) => this.translocoService.translate(key);
+  t = appTranslator()
 
   constructor(private _router:Router) {}
 
-  footerItems = [
+  footerItems:footerItem[] = [
     {
       columnHeadDefinition:'about_platform',
       columnItems:[
@@ -33,21 +46,21 @@ export class FooterComponent {
         {name:'address', link:'#'}
       ]
     },{
-      columnHeadDefinition:'social_networks',
-      columnItems:[
-        {name:'Facebook', link:'https://facebook.com'},
-        {name:'Instagram', link:'https://instagram.com'},
-        {name:'Twitter', link:'https://twitter.com'},
-        {name:'LinkedIn', link:'https://linkedin.com'}
-      ]
-    },{
       columnHeadDefinition:'legal_information',
       columnItems:[
         {name:'terms_of_use', link:'../about'},
         {name:'privacy_policy', link:'../about'},
         {name:'platform_rules', link:'../about'}
       ]
-    },
+    },{
+      columnHeadDefinition:'social_networks',
+      columnItems:[
+        {name:'Twitter', link:'https://facebook.com',iconPath:'twitter.png'},
+        {name:'GitHub', link:'https://instagram.com',iconPath:'github.png'},
+        {name:'YouTube', link:'https://twitter.com',iconPath:'youtube.png'},
+        {name:'LinkedIn', link:'https://linkedin.com',iconPath:'linkedin.png'}
+      ]
+    }
   ]
 
   navigateByUrl(url:string){

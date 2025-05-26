@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
 import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
 import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
@@ -7,18 +7,20 @@ import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {Router} from '@angular/router';
 import {ProfileInfoResponse} from '../../interfaces/profileInfoResponse';
 import {ApiUrlsService} from '../../services/api-urls.service';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-header',
-  imports: [TranslocoModule, NgForOf, MatMenu, MatButton, MatMenuItem, MatMenuTrigger, NgIf, MatIcon, MatIconButton, MatIconModule, NgClass],
+  imports: [TranslocoModule, NgForOf, MatMenu, MatButton, MatMenuItem, MatMenuTrigger, NgIf, MatIcon, MatIconButton, MatIconModule, NgClass, FormsModule],
   standalone:true,
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
   private translocoService = inject(TranslocoService);
+  @Output() isBurgerMenuExpanded = new EventEmitter<boolean>();
+  @Input() isBurgerMenuOpened!:boolean
   t = (key: string) => this.translocoService.translate(key);
-
   navigationChildren = [
    {
       translationCode:'projects',
@@ -95,6 +97,12 @@ export class HeaderComponent implements OnInit {
     this.translocoService.setActiveLang($event.currentTarget.id.split('_')[1]);
     localStorage.setItem('currentLang',$event.currentTarget.id.split('_')[1]);
     this.currentLanguage = this.translocoService.getActiveLang() === 'ru' ? 'РУС' : 'ҚАЗ'
+  }
+
+  onBurgerMenuChanged(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.isBurgerMenuOpened = input.checked;
+    this.isBurgerMenuExpanded.emit(this.isBurgerMenuOpened);
   }
 
   navigateByUrl(url:string){
