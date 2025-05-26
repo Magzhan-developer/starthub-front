@@ -161,6 +161,7 @@ header {
     gap: 28px;
     align-items: center;
     margin-bottom: 56px;
+    flex-wrap: wrap;
 }
 
 .homePage-ourMission,.homePage-categoriesSection{
@@ -175,6 +176,7 @@ header {
 .homePage-ourMission,.homePage-categoriesSection > h3{
   font-weight: 800;
   font-size: 32px;
+  text-align: center;
 }
 .homePage-ourMission,.homePage-categoriesSection > span{
   white-space: pre-line;
@@ -183,10 +185,11 @@ header {
   text-align: center;
 }
 .homePage-ourMission > ul{
-  width: 30%;
+  width: 100%;
   display: flex;
-  justify-content: space-evenly;
-  gap: 20px;
+  justify-content: center;
+  gap: 10vw;
+  flex-wrap: wrap;
 }
 .categories-container{
   width: 100%;
@@ -229,6 +232,7 @@ header {
   position: relative;
   flex: 1;
   transition: transform ease 0.4s;
+  min-width: 22vw;
 }
 
 .category-card:hover{
@@ -242,18 +246,24 @@ header {
   color: black;
   text-align: center;
 }
+.category-card > img{
+  width: 20vw;
+  aspect-ratio: 1/1;
+}
 
 #homepage-phone-icon1{
   position: absolute;
-  top: 40%;
-  left: -4%;
+  top: 32%;
+  left: 5%;
+  width: 15vw;
   /*left: 20%;*/
 }
 
 #homepage-phone-icon2{
   position: absolute;
-  top:55%;
-  left: 15%;
+  top:40%;
+  left: 25%;
+  width: 15vw;
 }
 
 .homePage-basicBtn{
@@ -297,7 +307,7 @@ header {
   background: linear-gradient(rgba(0, 0, 0, 0.4),rgb(7, 7, 101, 0.2),rgba(0, 0, 0, 0.8));
 }
 .wealth-gridTable > li{
-  padding: 4rem 2rem;
+  padding: 6vw 4vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -305,7 +315,7 @@ header {
   border-image: linear-gradient(45deg, #141315, #F7F7F7,#EAEAEA,#020103) 1;
 }
 .wealth-gridTable > li > span{
-  font-size: 28px;
+  font-size: 2vw;
   font-weight: 700;
 }
 
@@ -315,10 +325,15 @@ header {
   align-items: center;
   margin-top: 20rem;
 }
+.homePage-successHistory > img{
+  width: 30vw;
+  aspect-ratio: 1/1;
+}
 
 .success-desc > h2{
     font-size: 3em;
 }
+
 
 .success-desc{
   display: flex;
@@ -389,64 +404,98 @@ header {
   transform: scale(1.05);
 }
 
+
+
 /* Адаптивные стили */
+
+@media (max-width: 2000px) {
+  #homepage-phone-icon1{
+    top: 35%;
+    left: -4%;
+  }
+  #homepage-phone-icon2{
+    top:40%;
+    left: 20%;
+  }
+}
+
+@media (max-width: 1600px) {
+  #homepage-phone-icon1{
+    left: 5%;
+  }
+  #homepage-phone-icon2{
+    left: 25%;
+  }
+}
+
+@media (max-width: 1400px) {
+  .success-desc{
+    align-items: center;
+  }
+  .success-desc > img{
+
+  }
+}
+
+@media (max-width: 1350px) {
+  #homepage-phone-icon1{
+    left: 10%;
+  }
+  #homepage-phone-icon2{
+    left: 30%;
+  }
+}
+
 @media (max-width: 1200px) {
-    .container {
-        max-width: 960px;
-    }
+  .categories-container{
+    flex-direction: column;
+    gap: 5rem;
+  }
+  .category-card{
+    width: 50vw;
+    min-height: 40vh;
+  }
+  .categoryItem{
+    align-items: center;
+  }
+  .category-card > img{
+    width: 30vw;
+  }
+
+  #homepage-phone-icon1{
+    left: 20%;
+    width: 20vw;
+  }
+  #homepage-phone-icon2{
+    left: 30%;
+    width: 20vw;
+  }
 }
 
 @media (max-width: 992px) {
-    .container {
-        max-width: 720px;
+    .wealth-gridTable{
+      grid-template-columns: repeat(2, 1fr);
     }
-
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  #homepage-phone-icon1{
+    top:40%;
+    left: 20%;
+    width: 20vw;
+  }
+  #homepage-phone-icon2{
+    top:45%;
+    left: 30%;
+    width: 20vw;
+  }
 }
 
 @media (max-width: 768px) {
-    .container {
-        max-width: 540px;
-    }
-
-    .banner h1 {
-        font-size: 40px;
-        line-height: 50px;
-    }
-
-    .stats {
-        flex-direction: column;
-        gap: 30px;
-    }
+  .homePage-bannerSection-rightSide > img{
+    display: none;
+  }
 }
 
 @media (max-width: 576px) {
-    .container {
-        width: 100%;
-        padding: 0 15px;
-    }
-
-    .header-container {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .banner-buttons {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .btn {
-        width: 100%;
-    }
-
-    .category-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
+  .success-desc > h2{
+    padding-left: 10vw;
+  }
 }

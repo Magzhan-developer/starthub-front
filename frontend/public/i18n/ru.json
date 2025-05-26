@@ -3,7 +3,7 @@
   "projects": "Проекты",
   "faq": "FAQ",
   "blog": "Блог",
-  "login": "Авторизация",
+  "login": "Войти",
 
 
   "about_hero_title": "Мы верим в силу идей, объединяющих людей",
@@ -175,8 +175,10 @@
   "redirect_after":"Перенаправление через",
   "login_to_your_account": "Войдите в свой аккаунт",
   "create_your_own_account": "Создайте свой аккаунт",
+  "email_address_short": "Почта",
   "email_address": "Электронный адрес",
   "password": "Пароль",
+  "enter_password": "Введите пароль",
   "password_repeat": "Повторите пароль",
   "validation_field_required": "Поле обязательно",
   "validation_enter_correct_email": "Введите корректный email",

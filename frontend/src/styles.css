@@ -31,7 +31,7 @@ body{
   min-height: 100vh;
 }
 
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: 'Monrope',Roboto, "Helvetica Neue", sans-serif; }
 
 button{
   cursor: pointer;

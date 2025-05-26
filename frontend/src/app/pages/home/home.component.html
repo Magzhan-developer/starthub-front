@@ -41,8 +41,13 @@
     <section class="homePage-ourWealth">
       <h3>{{t('our_values')}}</h3>
       <ul class="wealth-gridTable">
-        <li *ngFor="let wealthItem of wealthList" [ngStyle]="!wealthItem.wealthLabel && wealthItem.row === 1 ? {'border-top':'none'} : !wealthItem.wealthLabel && wealthItem.row === 4 ? {'border-bottom':'none'} : wealthItem.index === 1 ? {'border-left':'none'} : wealthItem.index === 4 ? {'border-right':'none'} :{}">
-          <span *ngIf="wealthItem.wealthType === 'text'">{{t(wealthItem.wealthLabel)}}</span>
+        <li *ngFor="let wealthItem of wealthList" [ngStyle]="(innerWidth <= 992 && (!wealthItem.wealthLabel && !wealthItem.wealthIconPath)) ? {'display': 'none'} : !wealthItem.wealthLabel && wealthItem.row === 1 ?
+                                                              {'border-top':'none'}
+                                                              : !wealthItem.wealthLabel && wealthItem.row === 4 ?
+                                                                {'border-bottom':'none'} : wealthItem.index === 1 ?
+                                                                {'border-left':'none'} : wealthItem.index === 4 ?
+                                                                {'border-right':'none'} : {}">
+          <span *ngIf="wealthItem.wealthType === 'text'" [ngStyle]="(innerWidth <= 992 && !wealthItem.wealthLabel) ? {'display': 'none'} : {}">{{t(wealthItem.wealthLabel)}}</span>
           <img *ngIf="wealthItem.wealthType === 'icon'" [src]="'assets/icons/' + wealthItem.wealthIconPath" alt="">
         </li>
       </ul>

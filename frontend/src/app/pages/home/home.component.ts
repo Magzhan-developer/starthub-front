@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, HostListener, inject} from '@angular/core';
 import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
 import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
@@ -46,6 +46,12 @@ export class HomeComponent {
       paragraphCode:'social_description'
     },
   ]
+  innerWidth: number = window.innerWidth;
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    this.innerWidth = window.innerWidth;
+  }
+
 
   ourMissionIcons = [
     {
@@ -195,4 +201,5 @@ export class HomeComponent {
 
   protected readonly faUserCircle = faUserCircle;
   protected readonly faCircleUser = faCircleUser;
+  protected readonly document = document;
 }

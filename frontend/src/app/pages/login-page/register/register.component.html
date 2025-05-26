@@ -1,0 +1,25 @@
+<div class="registerPage-container">
+  <div class="registerPage-content">
+    <div class="registerPage-leftContent">
+      <div class="withIconBlock">
+        <img src="assets/icons/startHub-icon.svg" alt="">
+        <span>{{'StartHub.kz'}}</span>
+      </div>
+      <form class="registerForm" [formGroup]="registerForm" (ngSubmit)="login()">
+        <div class="inputElem" *ngFor="let lbtRegistration of labelTextsRegistration">
+          <span>{{t(lbtRegistration.labelText)}}</span>
+          <input type="email" [type]="lbtRegistration.type" [formControlName]="lbtRegistration.frmCtrlName" [placeholder]="t(lbtRegistration.placeholderText)" [autocomplete]="lbtRegistration.type === 'email' ? 'email' : 'off'">
+        </div >
+        <button class="authBasicBtn">{{'Создать аккаунт'}}</button>
+        <div class="dontHaveAccountBlock">
+          <span>{{'Уже есть аккаунт?'}}</span>
+          <a href="/register">{{t('to_back')}}</a>
+        </div>
+      </form>
+    </div>
+    <div class="registerPage-rightContent">
+      <h1>{{'Рады видеть тебя здесь!'}}</h1>
+      <span>{{'Зарегистрируйся и стань частью нашей дружелюбной и умной команды.'}}</span>
+    </div>
+  </div>
+</div>

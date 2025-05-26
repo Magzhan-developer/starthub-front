@@ -1,6 +1,6 @@
 .questionMarkWrapper{
-  background-color: black;
-  padding: clamp(0.5rem,0.75rem,1rem);
+  background-color: #6034FF;
+  padding: clamp(0.5rem,0.9rem,2rem);
   border-radius: 50%;
   transition: 0.2s ease-in-out;
   width: fit-content;
@@ -9,7 +9,7 @@
 }
 
 .questionMarkWrapper:hover{
-  background-color: rgba(128,128,128,0.7);
+  background-color: rgba(96, 52, 255, 0.44);
 }
 
 .chatMain{
