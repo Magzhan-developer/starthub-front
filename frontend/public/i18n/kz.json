@@ -292,5 +292,20 @@
   "terms_of_use": "Қолдану шарттары",
   "privacy_policy": "Конфиденциалдық саясат",
   "platform_rules": "Платформа ережелері",
-  "all_rights_reserved": "Барлық құқықтар сақталған."
+  "all_rights_reserved": "Барлық құқықтар сақталған.",
+
+
+  "profilePage": {
+    "tabs": {
+      "profile": "Профиль",
+      "myProjects": "Менің жобаларым",
+      "supportedProjects": "Қолдау көрсетілетін жобалар",
+      "chosenProjects": "Таңдалған жобалар"
+    },
+    "texts": {
+      "thisPageIsYours": "Бұл профиль беті сізге ғана қол жетімді.",
+      "phoneNumber": "Телефон нөмірі",
+      "personalInfo": "Жеке ақпарат"
+    }
+  }
 }

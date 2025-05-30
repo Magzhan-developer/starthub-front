@@ -289,12 +289,12 @@ body {
 }
 
 /* Адаптивные стили */
-@media (max-width: 992px) {
+  @media (max-width: 992px) {
     .hero h1 {
         font-size: 48px;
         line-height: 58px;
     }
-    
+
     .impact-cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -305,21 +305,21 @@ body {
         font-size: 40px;
         line-height: 50px;
     }
-    
+
     .mission-icons {
         flex-direction: column;
         gap: 30px;
     }
-    
+
     .timeline-container::before {
         left: 0;
     }
-    
+
     .timeline-item {
         width: 100%;
         margin-left: 0;
     }
-    
+
     .impact-cards {
         grid-template-columns: 1fr;
     }
@@ -330,12 +330,12 @@ body {
         font-size: 32px;
         line-height: 42px;
     }
-    
+
     .hero .subtitle {
         font-size: 18px;
         line-height: 28px;
     }
-    
+
     .values-grid {
         grid-template-columns: 1fr;
     }

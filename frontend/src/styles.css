@@ -32,10 +32,24 @@ body{
 }
 
 body { margin: 0; font-family: 'Monrope',Roboto, "Helvetica Neue", sans-serif; }
+a{
+  cursor: pointer;
+  &:hover{
+   color: inherit;
+  }
+}
 
 button{
   cursor: pointer;
+
+  &:active{
+    transform: scale(1.01 );
+  }
 }
+.mat-mdc-menu-panel{
+  background-color: #041236 !important;
+}
+
 
 .dsp-flex{
   display: flex;
@@ -169,7 +183,6 @@ mat-icon {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255);
   z-index: 1000;
 }
 
@@ -186,6 +199,7 @@ mat-icon {
   top: 50%;
   left: 50%;
   z-index: 10000;
+  background-color: transparent;
 }
 
 .color-red{

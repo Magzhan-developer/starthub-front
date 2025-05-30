@@ -14,7 +14,7 @@
               <a role="button" *ngIf="!showAuthorizationModal" href="../login" class="btn btn-primary">{{t('login')}}</a>
               <button class="btn-secondary" mat-button [matMenuTriggerFor]="menu">{{currentLanguage}}</button>
               <mat-menu #menu="matMenu">
-                <button (click)="languageSwitcher($event)" [id]="langItem.langId" *ngFor="let langItem of languageItems" mat-menu-item>{{langItem.langName}}</button>
+                <button (click)="languageSwitcher($event)" style="color: white" [id]="langItem.langId" *ngFor="let langItem of languageItems" mat-menu-item>{{langItem.langName}}</button>
               </mat-menu>
               <div class="user-profile-menu" *ngIf="showAuthorizationModal">
                 <div role="button" [ngClass]="!!userFullName ? 'pd-left' : ''" [matMenuTriggerFor]="userActions">

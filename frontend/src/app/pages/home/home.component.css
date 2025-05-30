@@ -104,6 +104,25 @@ header {
     flex-direction: column;
     gap: 2rem;
     align-items: center;
+
+    h1 {
+      font-size: 60px;
+      line-height: 70px;
+      margin-bottom: 30px;
+      text-align: center;
+      white-space: pre-line;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 30px;
+      margin-bottom: 42px;
+      letter-spacing: 0.045em;
+      white-space: pre-line;
+      text-align: center;
+    }
 }
 
 .homePage-bannerSection-leftSide h1,
@@ -112,25 +131,6 @@ header {
     color: #ffffff;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     /* Добавляем тень для лучшей читаемости текста */
-}
-
-.homePage-bannerSection-leftSide h1 {
-    font-size: 60px;
-    line-height: 70px;
-    margin-bottom: 30px;
-    text-align: center;
-    white-space: pre-line;
-    font-weight: 700;
-}
-
-.homePage-bannerSection-leftSide p {
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 30px;
-    margin-bottom: 42px;
-    letter-spacing: 0.045em;
-    white-space: pre-line;
-    text-align: center;
 }
 .homePage-bannerSection-rightSide{
   position: relative;

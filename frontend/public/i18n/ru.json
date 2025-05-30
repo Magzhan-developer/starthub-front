@@ -187,7 +187,7 @@
   "passwords_do_not_match": "Пароли не совпадают",
 
 
-  "edit": "Редактирование профиля",
+  "edit": "Редактировать профиля",
   "save_btn": "Сохранить",
   "just_edit": "Редактировать",
   "my_projects": "Мои проекты",
@@ -291,7 +291,20 @@
   "terms_of_use": "Условия использования",
   "privacy_policy": "Политика конфиденциальности",
   "platform_rules": "Правила платформы",
-  "all_rights_reserved": "Все права защищены."
+  "all_rights_reserved": "Все права защищены.",
+  "profilePage": {
+    "tabs": {
+      "profile": "Профиль",
+      "myProjects": "Мои проекты",
+      "supportedProjects": "Поддержанные проекты",
+      "chosenProjects": "Избранные проекты"
+    },
+    "texts": {
+      "thisPageIsYours": "Эта страница профиля доступна только вам.",
+      "phoneNumber": "Номер телефона",
+      "personalInfo": "Личные данные"
+    }
+  }
 
 
 }

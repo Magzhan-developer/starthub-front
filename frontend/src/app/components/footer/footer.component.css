@@ -48,19 +48,12 @@ footer {
     font-weight: 400;
 }
 
-.footer-column a:hover {
-    color: var(--secondary-color);
-}
 
 
 .social-link {
     color: var(--light-text);
     text-decoration: none;
     transition: color 0.3s;
-}
-
-.social-link:hover {
-    color: var(--secondary-color);
 }
 
 .footer-bottom {

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, HostListener, inject, Input, OnInit, Output} from '@angular/core';
 import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
 import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
@@ -63,6 +63,8 @@ export class HeaderComponent implements OnInit {
   constructor(private _router:Router,
               private _urlService:ApiUrlsService) {
   }
+
+  @HostListener('window:resize', ['$event'])
 
   ngOnInit() {
     this._urlService.profileApi.getUserProfileInformation().subscribe({

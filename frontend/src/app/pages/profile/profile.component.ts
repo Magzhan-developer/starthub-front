@@ -2,7 +2,7 @@ import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import {ProfileInfo, ProfileInfoResponse} from '../../interfaces/profileInfoResponse';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CountryISO, NgxIntlTelInputModule, SearchCountryField} from 'ngx-intl-tel-input';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
@@ -11,7 +11,10 @@ import {projectsDataTypes, UserProjectsResponse} from '../../interfaces/userProj
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {Router} from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
-import {TranslocoService} from '@ngneat/transloco';
+import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faCancel, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {animate, style, transition, trigger} from '@angular/animations';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -22,16 +25,28 @@ import {TranslocoService} from '@ngneat/transloco';
     NgxIntlTelInputModule,
     NgForOf,
     MatDialogModule,
-    MatIconModule
+    MatIconModule,
+    TranslocoPipe,
+    NgStyle,
+    FaIconComponent
   ],
   templateUrl: './profile.component.html',
   standalone: true,
   styleUrl: './profile.component.css',
+  animations: [
+    trigger('fadeSlide', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateY(20px)' }),
+        animate('400ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0, transform: 'translateY(20px)' }))
+      ])
+    ])
+  ]
 
 })
 export class ProfileComponent implements OnInit{
-  private translocoService = inject(TranslocoService);
-  t = (key: string) => this.translocoService.translate(key);
   userInfo?  :ProfileInfo = {
     user_name:'',
     user_fullName:'',
@@ -60,8 +75,8 @@ export class ProfileComponent implements OnInit{
     },
   ]
   isFormActive = false
-  visibleProjectCardCount = 2
-  isProjectCardsExpanded = false
+  selectedTab = 'profile'
+  currentMode = 'show'
   projectsData:Array<projectsDataTypes> = []
   userProjectsStatus:string = ''
   projectCardsActionButtons = [
@@ -82,7 +97,21 @@ export class ProfileComponent implements OnInit{
       onBtnClick:() => {}
     }
   ]
-
+  profileTabs = [
+    {
+      tabName:'profilePage.tabs.profile',
+      tabValue:'profile',
+    },{
+      tabName:'profilePage.tabs.myProjects',
+      tabValue:'myProjects',
+    },{
+      tabName:'profilePage.tabs.supportedProjects',
+      tabValue:'supportedProjects',
+    },{
+      tabName:'profilePage.tabs.chosenProjects',
+      tabValue:'chosenProjects',
+    },
+  ]
 
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
@@ -156,32 +185,11 @@ export class ProfileComponent implements OnInit{
     }
   }
 
-  onEdit(){
-    const dialogRef = this._dialog.open(ProfileEditDialogComponent,{
-      minWidth:'700px',
-      width:'auto',
-      data:{
-        user_fullName:this.profileForm.get('user_fullName')?.value,
-        user_name:this.profileForm.get('user_name')?.value,
-        user_phoneNumber:this.profileForm.get('user_phoneNumber')?.value,
-        user_description:this.profileForm.get('user_description')?.value,
-      }
-    })
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.reloadProfileData();
-      }
-    });
+  changeTab(tabValue:string){
+    this.selectedTab = tabValue
   }
-
-  visibleProjectCardCountModif(){
-    if(this.isProjectCardsExpanded){
-      this.visibleProjectCardCount = 2
-      this.isProjectCardsExpanded = false
-    }else{
-      this.visibleProjectCardCount = this.projectsData.length
-      this.isProjectCardsExpanded = true
-    }
+  onEdit(){
+    this.currentMode = 'edit'
   }
 
   navigateByRoute(route:string,id?:string){
@@ -199,4 +207,6 @@ export class ProfileComponent implements OnInit{
   protected readonly CountryISO = CountryISO;
   protected readonly SearchCountryField = SearchCountryField;
   protected readonly String = String;
+  protected readonly faCancel = faCancel;
+  protected readonly faXmark = faXmark;
 }

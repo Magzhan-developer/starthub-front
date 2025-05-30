@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import { HeaderComponent } from '../components/header/header.component';
 import { FooterComponent } from '../components/footer/footer.component';
@@ -16,7 +16,7 @@ import {appTranslator} from '../../../public/i18n/translocoExports';
 export class LayoutComponent{
   t = appTranslator()
   isFooterNeeded = true
-  footerIsNotNeededRoutes = ['create-project']
+  footerIsNotNeededRoutes = ['create-project','profile']
   isBurgerMenuOpened = false
 
   navigationChildren = [
@@ -40,10 +40,15 @@ export class LayoutComponent{
         this.isFooterNeeded = !pathname.some(path => this.footerIsNotNeededRoutes.includes(path))
     })
   }
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    if(window.innerWidth >= 768){
+      this.isBurgerMenuOpened = false
+    }
+  }
 
   onBurgerMenuChanged(expanded: boolean){
     this.isBurgerMenuOpened = expanded;
-    console.log('isBurgerMenuOpened:',this.isBurgerMenuOpened)
   }
 
 }

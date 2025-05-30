@@ -1,109 +1,82 @@
 <div class="profile-container">
-    <div class="container">
-        <section class="profile-info">
-          <div class="avatar">
-            <img src="assets/images/avatar-placeholder.jpg" alt="Фото пользователя">
-          </div>
-          <ng-container *ngIf="isUserProfileConfigured">
-            <h1 class="user-name" *ngIf="!!userInfo?.user_fullName">{{ userInfo?.user_fullName }}</h1>
-            <p class="contact-info">Email: {{userInfo?.user_name}}</p>
-            <p class="contact-info">Телефон: {{ userInfo?.user_phoneNumber }}</p>
-            <p class="bio">{{userInfo?.user_description}}</p>
-          </ng-container>
-          <ng-container *ngIf="!isUserProfileConfigured">
-            <form [formGroup]="profileForm" class="dsp-flex flex-directionColumn jc-center gap-20 fs-20 fw-bold">
-              <div class="basicFlex" *ngFor="let profileItem of profileItems">
-                  <span>{{profileItem.labelStr}}</span>
-                  <div class="custom-input-container">
-                    <input [disabled]="!isFormActive" *ngIf="profileItem.formControlName !== 'user_description'" [formControlName]="profileItem.formControlName" [value]="profileForm.get(profileItem.formControlName)?.value" class="custom-input-cal custom-input-base" id="custom_input" placeholder="" type="text" >
-                    <textarea [disabled]="!isFormActive" *ngIf="profileItem.formControlName === 'user_description'" [formControlName]="'user_description'" [value]="profileForm.get('user_description')?.value" class="custom-input-cal custom-input-base" id="custom_input" placeholder="" type="text"></textarea>
-                  </div>
-              </div>
-            </form>
-          </ng-container>
-          <div class="dsp-flex" [ngClass]="!isUserProfileConfigured ? 'jstf-cnt-end' : 'jstf-cnt-center'" style="margin-top: 15px">
-            <button  (click)="onEdit()">{{t('edit')}}</button>
-          </div>
-        </section>
+  <div class="profilePageTabsMenu">
+    <button *ngFor="let profileTab of profileTabs"  [ngStyle]="selectedTab === profileTab.tabValue ? {'border-bottom-color':'white'} : {}" (click)="changeTab(profileTab.tabValue)">{{profileTab.tabName | transloco}}</button>
+  </div>
 
-        <section class="user-projects">
-            <h2>{{t('my_projects')}}</h2>
-            <div class="dsp-flex gap-20 jc-center flex-directionColumn">
-              <div class="dsp-flex gap-20 jc-center" style="flex-wrap: wrap">
-                <div class="project-card" [id]="projectData.uid" *ngFor="let projectData of projectsData.slice(0,visibleProjectCardCount)">
-                      <h3>{{projectData.title}}</h3>
-                      <p>Статус: {{t(projectData.status === 'ACTIVE' ? 'project_status_active_decs' : 'project_status_finished_decs')}}</p>
-                      <div class="project-actions">
-                          <button (click)="projectBtn.onBtnClick($event)" *ngFor="let projectBtn of projectCardsActionButtons">{{t(projectBtn.btn_code)}}</button>
-                      </div>
-                </div>
-                <div class="project-card" *ngIf="projectsData.length === 0" style="display: flex;flex-direction: column;justify-content: center;align-items: center;gap: 20px">
-                  <span style="font-weight: bold">{{t(userProjectsStatus === "PROJECTS_NOT_FOUND" ? 'title_user_dont_have_projects' : 'title_projects_not_found')}}</span>
-                  <button (click)="navigateByRoute('create-project')" *ngIf="projectsData.length === 0" style="background: black;color: white;margin-left: 1vw">{{t('create_first_project')}}</button>
-                </div>
-              </div>
-              <div *ngIf="projectsData.length >= visibleProjectCardCount" class="dsp-flex flex-directionColumn jc-center showAll" (click)="visibleProjectCardCountModif()">
-                <mat-icon *ngIf="isProjectCardsExpanded">keyboard_arrow_up</mat-icon>
-                <span>{{(!isProjectCardsExpanded ? 'Показать все' : 'Скрыть')}}</span>
-                <mat-icon *ngIf="!isProjectCardsExpanded">keyboard_arrow_down</mat-icon>
-              </div>
-            </div>
-        </section>
-
-        <section class="supported-projects">
-            <h2>{{t('supported_projects')}}</h2>
-            <div class="project-card">
-                <h3>Название поддержанного проекта</h3>
-                <p>Статус финансирования: 80%</p>
-                <div class="project-actions">
-                    <button>Оставить отзыв</button>
-                </div>
-            </div>
-        </section>
-
-<!--        <section class="notifications">-->
-<!--            <h2>Уведомления</h2>-->
-<!--            <ul>-->
-<!--                <li>Уведомление 1</li>-->
-<!--                <li>Уведомление 2</li>-->
-<!--            </ul>-->
-<!--        </section>-->
-
-<!--        <section class="messages">-->
-<!--            <h2>Сообщения</h2>-->
-<!--            <div class="chat">-->
-<!--                <p><strong>Другой пользователь:</strong> Привет!</p>-->
-<!--                <input type="text" placeholder="Написать сообщение...">-->
-<!--            </div>-->
-<!--        </section>-->
-
-<!--        <section class="transaction-history">-->
-<!--            <h2>История транзакций</h2>-->
-<!--            <ul>-->
-<!--                <li>Дата: 01.01.2025 — Сумма: 100₸ — Поддержка проекта "Название"</li>-->
-<!--            </ul>-->
-<!--        </section>-->
-
-        <section class="favorite-projects">
-            <h2>{{t('favorite_projects')}}</h2>
-            <div class="project-card">
-                <h3>Название избранного проекта</h3>
-                <div class="project-actions">
-                    <button>Перейти</button>
-                </div>
-            </div>
-        </section>
-
-<!--        <section class="account-settings">-->
-<!--            <h2>Настройки аккаунта</h2>-->
-<!--            <div class="project-actions">-->
-<!--                <button>Изменить пароль</button>-->
-<!--                <button>Настройки уведомлений</button>-->
-<!--                <button>Соцсети</button>-->
-<!--                <button>Конфиденциальность</button>-->
-<!--            </div>-->
-<!--        </section>-->
+  <div *ngIf="selectedTab === 'profile'" class="dsp-flex flex-directionColumn">
+    <div  class="thisIsOnlyYourPage">
+      <div class="thisPageIsYoursWithIcon">
+        <img src="assets/icons/eyeIcon.svg" width="40" height="40" alt="">
+        <span>{{'profilePage.texts.thisPageIsYours' | transloco}}</span>
+      </div>
+      <button class="editBtn" (click)="onEdit()">{{'edit' | transloco}}</button>
     </div>
-    <div class="loading-bg-styles" *ngIf="isLoadingPage"></div>
-    <mat-spinner *ngIf="isLoadingPage" class="mat-spinner-centralized"></mat-spinner>
+    <div class="dsp-flex gap-20 pos-rel"  style="justify-content: center">
+      <div @fadeSlide class="profileCard">
+        <h2>{{'profilePage.texts.personalInfo' | transloco}}</h2>
+        <input type="file" name="user-avatar" hidden>
+        <div class="fileCircle"></div>
+        <div class="formInput mt-5rem">
+          <span>{{'Email:johndoe@gmail.com'}}</span>
+        </div>
+        <div class="formInput">
+          <span>{{('profilePage.texts.phoneNumber' | transloco) + ':Отсутствует'}}</span>
+        </div>
+      </div>
+      <div class="editProfile" *ngIf="currentMode === 'edit'" @fadeSlide>
+        <div class="editTitleBLock">
+          <h1>{{'Редактирование профиля'}}</h1>
+          <fa-icon style="margin: -1rem -1rem 0 0 ;cursor: pointer" (click)="currentMode = 'show'" [icon]="faXmark" size="2x"></fa-icon>
+        </div>
+        <div class="profileImg">
+          <div class="userIconBlock">
+            <img src="assets/icons/user-icon.svg" width="150" height="150" alt="user-icon">
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-20" style="justify-content: space-evenly;align-items: center">
+            <div class="profileImgDesc">
+              <h3>{{'Фото профиля'}}</h3>
+              <span>{{'Загрузите изображения с .png расширением'}}</span>
+            </div>
+            <div class="dsp-flex gap-20">
+              <button class="actionBtn bgWhite">{{'Удалить'}}</button>
+              <button class="actionBtn bgBlackBlue">{{'Сохранить'}}</button>
+            </div>
+          </div>
+        </div>
+        <form action="" class="editProfileForm">
+          <div class="form__group field">
+            <input type="text" class="form__field" id="name" placeholder="Name" required="">
+            <label for="name" class="form__label">{{'Имя'}}</label>
+          </div>
+          <div class="form__group field">
+            <input type="email" class="form__field" id="emailAddress" placeholder="Name" required="">
+            <label for="emailAddress" class="form__label">{{'Электронная почта'}}</label>
+          </div>
+          <div class="form__group field">
+            <input type="number" class="form__field" id="phoneNumber" placeholder="Name" required="">
+            <label for="phoneNumber" class="form__label">{{'Номер телефона'}}</label>
+          </div>
+          <div class="form__group field">
+            <input type="text" class="form__field" id="description" placeholder="Name" required="">
+            <label for="description" class=  "form__label">{{'Опишите себя'}}</label>
+          </div>
+          <button class="basicBtn">{{'Сохранить'}}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="selectedTab === 'myProjects'">
+    <span style="color: white">this is myProjects tab</span>
+  </div>
+  <div *ngIf="selectedTab === 'supportedProjects'">
+    <span style="color: white">this is supportedProjects tab</span>
+  </div>
+  <div *ngIf="selectedTab === 'chosenProjects'">
+    <span style="color: white">this is chosenProjects tab</span>
+  </div>
+
+
+
+<!--    <div class="loading-bg-styles" *ngIf="isLoadingPage"></div>-->
+<!--    <mat-spinner *ngIf="isLoadingPage" class="mat-spinner-centralized"></mat-spinner>-->
 </div>
