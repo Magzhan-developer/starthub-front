@@ -49,6 +49,7 @@ jobs:
             host: ${{ secrets.REMOTE_HOST }}
             username: ${{ secrets.REMOTE_USER }}
             key: ${{ secrets.REMOTE_SSH_KEY }}
+            passphrase: ${{ secrets.REMOTE_SSH_KEY_PASSPHRASE }}
             script: |
               cd /home/starthub-deploy
               docker-compose pull
