@@ -6,15 +6,21 @@
         <span>{{'StartHub.kz'}}</span>
       </div>
       <form [formGroup]="loginForm" class="loginForm" (ngSubmit)="login()">
-            <div class="inputElem" *ngFor="let lbtLogin of labelTextsLogin">
-              <span>{{t(lbtLogin.labelText)}}</span>
-              <input type="email" [type]="lbtLogin.type" [formControlName]="lbtLogin.frmCtrlName" [placeholder]="t(lbtLogin.placeholderText)" [autocomplete]="lbtLogin.type === 'email' ? 'email' : 'off'">
+            <div class="inputElem">
+              <span>{{'email_address_short' | transloco}}</span>
+              <input type="email" formControlName='email' [placeholder]="'email_address' | transloco" autocomplete="'email' : 'off'">
+              <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+              <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('email')" style="color: red">{{ 'validation_enter_correct_email' | transloco }}</div>
+            </div>
+            <div class="inputElem">
+              <span>{{'password' | transloco}}</span>
+              <input type="password" formControlName="password" [placeholder]="'enter_password' | transloco" autocomplete="off">
             </div >
-            <a href="/password-forget">{{t('Забыли пароль?')}}</a>
-            <button class="authBasicBtn">{{t('log_in')}}</button>
+            <a href="/password-forget">{{'Забыли пароль?'}}</a>
+            <button class="authBasicBtn">{{'log_in' | transloco}}</button>
             <div class="dontHaveAccountBlock">
-              <span>{{t('do_not_have_account')}}</span>
-              <a href="/register">{{t('register')}}</a>
+              <span>{{'do_not_have_account' | transloco}}</span>
+              <a href="/register">{{'register' | transloco}}</a>
             </div>
       </form>
     </div>

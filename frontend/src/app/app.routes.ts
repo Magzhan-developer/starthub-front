@@ -1,39 +1,27 @@
 import { Routes } from '@angular/router';
-import {HomeComponent} from './pages/home/home.component';
-import {AboutComponent} from './pages/about/about.component';
 import {LayoutComponent} from './layout/layout.component';
-import {ProjectCreateComponent} from './pages/project-create/project-create.component';
-import {ProjectComponent} from './pages/project/project.component';
-import {ProjectCatalogComponent} from './pages/project-catalog/project-catalog.component';
-import {ProfileComponent} from './pages/profile/profile.component';
-import {LoginPageComponent} from './pages/login-page/login-page.component';
-import {HelpComponent} from './pages/help/help.component';
-import {BlogComponent} from './pages/blog/blog.component';
-import {ContactComponent} from './pages/contact/contact.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 import {NoAuthGuard} from './auth/guards/noAuth.guard';
 import {AuthGuard} from './auth/guards/auth.guard';
-import {SignOutComponent} from './pages/sign-out/sign-out.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
-import {PasswordForgetComponent} from './pages/login-page/password-forget/password-forget.component';
-import {RegisterComponent} from './pages/login-page/register/register.component';
+
 
 export const routes: Routes = [
   {
     path: 'login',
-    component: LoginPageComponent,
+    loadComponent : () => import('./pages/login-page/login-page.component').then((m) => m.LoginPageComponent),
     // canActivate: [NoAuthGuard]
   },{
     path: 'password-forget',
-    component: PasswordForgetComponent,
+    loadComponent : () => import('./pages/login-page/password-forget/password-forget.component').then((m) => m.PasswordForgetComponent),
     // canActivate: [NoAuthGuard]
   },{
     path: 'register',
-    component: RegisterComponent,
+    loadComponent : () => import('./pages/login-page/register/register.component').then((m) => m.RegisterComponent),
     // canActivate: [NoAuthGuard]
   },
   {
     path: 'sign-out',
-    component: SignOutComponent,
+    loadComponent : () => import('./pages/sign-out/sign-out.component').then((m) => m.SignOutComponent),
     // canActivate: [NoAuthGuard]
   },
   {
@@ -41,11 +29,11 @@ export const routes: Routes = [
     component: LayoutComponent,
     // canActivate: [NoAuthGuard],
     children: [
-      {path: '',component: HomeComponent},
-      {path: 'about',component: AboutComponent},
-      {path: 'help',component: HelpComponent},
-      {path: 'blog', component: BlogComponent },
-      {path: 'contact', component: ContactComponent },
+            {path: '', loadComponent : () => import('./pages/home/home.component').then((m) => m.HomeComponent)},
+            {path: 'about',loadComponent : () => import('./pages/about/about.component').then((m) => m.AboutComponent)},
+            {path: 'help',loadComponent : () => import('./pages/help/help.component').then((m) => m.HelpComponent)},
+            {path: 'blog', loadComponent : () => import('./pages/blog/blog.component').then((m) => m.BlogComponent)},
+            {path: 'contact', loadComponent : () => import('./pages/contact/contact.component').then((m) => m.ContactComponent)},
     ],
 
   },
@@ -54,10 +42,10 @@ export const routes: Routes = [
     component: LayoutComponent,
     // canActivate: [AuthGuard],
     children: [
-      { path: 'profile', component: ProfileComponent },
-      { path: 'create-project', component: ProjectCreateComponent },
-      { path: 'project/:id', component: ProjectComponent },
-      { path: 'catalog', component: ProjectCatalogComponent },
+      { path: 'profile', loadComponent : () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent)},
+      { path: 'create-project', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },
+      { path: 'project/:id', loadComponent : () => import('./pages/project/project.component').then((m) => m.ProjectComponent)},
+      { path: 'catalog', loadComponent : () => import('./pages/project-catalog/project-catalog.component').then((m) => m.ProjectCatalogComponent)},
     ],
 
   },

@@ -6,6 +6,7 @@ import {ProfileInfo, ProfileInfoResponse} from '../interfaces/profileInfoRespons
 import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
 import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
 import {BasicResponse} from '../interfaces/basicResponse';
+import {authResponseInterface} from '../pages/login-page/login-page.component';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,7 @@ import {BasicResponse} from '../interfaces/basicResponse';
 
 export class ApiUrlsService {
 
-  BASE_URL = 'http://127.0.0.1:8000/'
+  BASE_URL = 'api/v2/'
   basicHeader = {
     headers:{
       'Content-Type': 'application/json'
@@ -33,8 +34,8 @@ export class ApiUrlsService {
   constructor(private _httpClient: HttpClient) { }
 
   authApi = {
-    authorizationApi: (body:authBodyInterface) => {
-        return this._httpClient.post(`${this.BASE_URL}auth/`,body,this.basicHeader)
+    login: (body:authBodyInterface) => {
+        return this._httpClient.post<authResponseInterface>(`${this.BASE_URL}auth/login/`,body)
     }
   }
 

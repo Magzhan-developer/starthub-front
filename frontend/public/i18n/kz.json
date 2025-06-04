@@ -192,6 +192,7 @@
   "password": "Құпия сөз",
   "enter_password": "Құпия сөзді енгізіңіз",
   "password_repeat": "Құпия сөзді қайталап енгізіңіз!",
+  "password_requirements": "Құпия сөз ",
   "validation_field_required": "Міндетті енгізу!",
   "validation_enter_correct_email": "Дұрыс электрондық поштаны енгізіңіз!",
   "minimum": "кем дегенде",

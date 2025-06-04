@@ -1,0 +1,12 @@
+services:
+  nginx:
+    image: magzhandevapp/starthub-frontend:v1.0.0
+    ports:
+      - "8083:80"
+    networks:
+      - starthub_default
+
+networks:
+  starthub_default:
+    external: true
+
