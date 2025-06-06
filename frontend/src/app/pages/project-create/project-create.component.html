@@ -1,106 +1,129 @@
-<!-- Основной контейнер -->
-<div class="project-create-container">
-  <!-- Секция с инструкциями -->
-  <section class="instructions-section">
-    <h2>{{t('create_project')}}</h2>
-    <div class="steps-container">
-      <div class="step" *ngFor="let stepContent of stepsContent">
-        <div class="step-icon">
-          <img [src]="stepContent.stepImage" alt="step-icon">
-        </div>
-        <h3>{{t(stepContent.stepTitleCode)}}</h3>
-        <p>{{t(stepContent.stepDescriptionCode)}}</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Форма создания проекта -->
-  <section class="project-form-section">
-    <form class="project-form" (ngSubmit)="createProject()">
-      <!-- Основная информация -->
-      <div class="form-group">
-        <label for="title">{{t('project_title')}}</label>
-        <div class="input-tip">{{t('create_memorable_title')}}</div>
-        <input style="width: 100%" type="text" id="title" name="title" [(ngModel)]="project.title" required>
-      </div>
-
-      <div class="form-group">
-        <label for="description">{{t('short_description')}}</label>
-        <div class="input-tip">{{t('describe_project_in_2_3_sentences')}}</div>
-        <textarea style="width: 100%;font-size: 18px" id="description" name="description" [(ngModel)]="project.description" rows="3" required></textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="projectCategory">{{t('project_category')}}</label>
-        <select style="width: 102%" id="projectCategory" name="projectCategory" [(ngModel)]="project.category" required>
-          <option *ngFor="let category of categories"  [value]="category.value">{{ category.label }}</option>
-        </select>
-      </div>
-
-
-    <!-- Финансовая информация -->
-    <div class="form-group">
-      <label for="target_funds">{{t('target_amount')}}</label>
-      <input type="number" style="width: 100%" id="target_funds" name="target_funds" [(ngModel)]="project.target_funds" min="0" required>
+<div class="create-project-container">
+  <div class="create-project-content">
+    <h1>{{'create_project' | transloco}}</h1>
+    <div class="create-project-tabs">
+       <button [ngStyle]="currentTab === tab.tabValue ? {'border-bottom':'3px solid white','background':'white','color':'black'} : {'border-bottom':'1px solid white','background':'transparent','color':'grey'}" (click)="currentTab = tab.tabValue" *ngFor="let tab of createProjectTabs">{{tab.tabLabel}}</button>
     </div>
 
-    <!-- Даты -->
-    <div class="form-group">
-      <label>{{t('fundraising_deadlines')}}</label>
-      <mat-form-field style="width: 50%">
-        <mat-label>{{t('choose_date_title')}}</mat-label>
-        <input id="matdatePickerInput" matInput [matDatepicker]="picker" name="deadline" [min]="today" [(ngModel)]="project.deadline">
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker class="bg-white" name="deadline" [(ngModel)]="project.deadline" #picker></mat-datepicker>
-      </mat-form-field>
-    </div>
-
-      <!-- Календарь дедлайнов
-    <div class="form-group">
-      <label>Календарь дедлайнов</label>
-      <div class="calendar-container">
-        <input type="date" [(ngModel)]="project.calendar" name="calendar">
-      </div>
-    </div>-->
-
-
-      <!-- Медиа-контент
-      <div class="form-group">
-        <label>Медиа-контент</label>
-        <div class="media-upload">
-          <div class="image-upload">
-            <label for="projectImages">Загрузить изображения</label>
-            <input type="file" id="projectImages" name="projectImages" multiple accept="image/*">
-          </div>
-          <div class="video-upload">
-            <label for="projectVideo">Добавить видео</label>
-            <input type="text" id="projectVideo" name="projectVideo" placeholder="Вставьте ссылку на видео">
-          </div>
+    <ng-container *ngIf="currentTab === 'projectInfo'">
+      <form @fadeSlideY [formGroup]="createProjectForm" class="projectInfoForm">
+        <div class="dsp-flex flex-directionColumn gap-10">
+          <h3 class="field-label">{{'project_title' | transloco}}</h3>
+          <span class="nameLabel">{{'Придумайте яркое и запоминающееся название'}}</span>
+          <input type="text" formControlName='projectName'>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectName')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
         </div>
-      </div>-->
-
-      <!-- Вознаграждения
-      <div class="form-group">
-        <label>Вознаграждения для инвесторов</label>
-        <div class="rewards-container">
-          <div *ngFor="let reward of project.rewards; let i = index">
-            <input type="text" [(ngModel)]="project.rewards[i]" name="reward{{i}}">
-          </div>
-          <button type="button" (click)="addReward()">Добавить</button>
+        <div>
+          <h3 class="field-label">{{'Детальное описание проекта'}}</h3>
+          <textarea rows="6" formControlName='projectDescription'></textarea>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectDescription')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
         </div>
-      </div>-->
+        <div>
+          <h3 class="field-label">{{'Категория проекта'}}</h3>
+          <select formControlName='projectCategory'>
+            <option [value]="opt.label" *ngFor="let opt of projectCategories">{{opt.label}}</option>
+          </select>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectCategory')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+        </div>
+        <button (click)="nextStep('goalsOnSite')" class="nextButton">{{'Далее'}}</button>
+      </form>
+    </ng-container>
+    <ng-container *ngIf="currentTab === 'goalsOnSite'">
+      <form @fadeSlideY [formGroup]="createProjectForm" class="projectInfoForm">
+        <div class="dsp-flex flex-directionColumn gap-10">
+          <h3 class="field-label">{{'Целевая сумма сбора'}}</h3>
+          <input type="number" formControlName='targetSum'>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectName')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+        </div>
+        <div class="dsp-flex flex-directionColumn">
+          <h3 class="field-label">{{'Срок сбора'}}</h3>
+          <mat-form-field class="maxWidth30percent">
+            <mat-label style="color:#000;">{{'Выберите дату'}}</mat-label>
+            <input matInput [matDatepicker]="collectionDatePicker" [min]="currentDate" [matDatepickerFilter]="collectionDateFilter">
+            <mat-datepicker-toggle matIconSuffix [for]="collectionDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #collectionDatePicker></mat-datepicker>
+          </mat-form-field>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectDescription')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+        </div>
+        <div class="dsp-flex gap-20">
+          <div class="radio-input minWidth30percent">
+            <label class="label w100" *ngFor="let colModel of collectionModels" (click)="selectModel(colModel.collectionModelCode)" [class.selected]="createProjectForm.get('collectionModel')?.value === colModel.collectionModelCode">
+              <input
+                type="radio"
+                [checked]="createProjectForm.get('collectionModel')?.value === colModel.collectionModelCode"
+              />
+              <p class="text">{{colModel.collectionModelLabel}}</p>
+            </label>
+          </div>
+          <ng-container *ngIf="createProjectForm.get('collectionModel')?.value">
+            <div class="flex1 colModelDesc" @fadeSlideX>
+              <span class="fs-1vw">{{selectedCollectionModel?.collectionModelDescription}}</span>
+              <button class="readMoreBtn">
+                  <fa-icon [icon]="faChevronCircleRight" size="2x" style="color: red"></fa-icon>
+                  <span>{{'Читать больше'}}</span>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+        <div>
+          <h3 class="field-label">{{'Стадия проекта'}}</h3>
+          <select formControlName='projectStage'>
+            <option [value]="opt.label" *ngFor="let opt of projectCategories">{{opt.label}}</option>
+          </select>
+          <div *ngIf="formSubmitted && createProjectForm.get('projectCategory')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+        </div>
+        <button class="nextButton">{{'Далее'}}</button>
+      </form>
+    </ng-container>
 
+    <ng-container *ngIf="currentTab === 'teamInfo'">
+      <form @fadeSlideY [formGroup]="createProjectForm" class="teamInfo-grid-table">
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Название компаний'}}</h3>
+            <input type="text" formControlName='projectName'>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Бизнес план проекта'}}</h3>
+            <input type="file" #fileInput hidden>
+            <div (click)="fileInput.click()" class="businessPlan">
+              <span>{{'Загрузите файл'}}</span>
+              <img src="assets/icons/inputfileIcon.svg" alt="">
+            </div>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Имя фаундера'}}</h3>
+            <input type="text" formControlName='projectName'>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Дата учереждения компании'}}</h3>
+            <mat-form-field style="max-width: 60%">
+              <mat-label style="color:#000;">{{'Выберите дату'}}</mat-label>
+              <input matInput [matDatepicker]="companyEstablishmentDatePicker" [min]="currentDate" [matDatepickerFilter]="collectionDateFilter">
+              <mat-datepicker-toggle matIconSuffix [for]="companyEstablishmentDatePicker"></mat-datepicker-toggle>
+              <mat-datepicker #companyEstablishmentDatePicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Люди в команде'}}</h3>
+            <input [placeholder]="'ФИО'" type="text" formControlName='projectName'>
+          </div>
+          <div class="dsp-flex" style="align-items: flex-end">
+            <div class="dsp-flex gap-10 flex1" style="align-items: center">
+              <input type="text" class="flex1 positionInput" [placeholder]="'Должность'" formControlName='projectName'>
+              <button><fa-icon [icon]="faCirclePlus" size="2x"></fa-icon></button>
+            </div>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'БИН компаний'}}</h3>
+            <input [placeholder]="'000000000000'" type="number" formControlName='projectName'>
+          </div>
+          <div class="dsp-flex flex-directionColumn gap-10">
+            <h3 class="field-label">{{'Номер для связи'}}</h3>
+            <input [placeholder]="'+7 (___) ___ - __ - __ '" type="text" formControlName='projectName'>
+          </div>
+      </form>
+          <button class="nextButton">{{'Отправить на модерацию'}}</button>
+    </ng-container>
 
-      <!-- Кнопки действий -->
-      <div class="form-actions">
-        <!--<button type="button" class="preview-btn">Предпросмотр</button>-->
-        <button
-          [disabled]="!this.project.category || !this.project.deadline || !this.project.description || !this.project.title"
-          [ngStyle]="!this.project.category || !this.project.deadline || !this.project.description || !this.project.title ? {'background':'rgba(128,128,128,0.4)','color':'rgba(128,128,128,1)'} : {}"
-          mat-flat-button
-          type="submit"
-          class="submit-btn">{{t('submit_for_moderation')}}</button>
-      </div>
-    </form>
-  </section>
+  </div>
 </div>

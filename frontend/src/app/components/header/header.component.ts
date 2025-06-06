@@ -67,16 +67,16 @@ export class HeaderComponent implements OnInit {
   @HostListener('window:resize', ['$event'])
 
   ngOnInit() {
-    this._urlService.profileApi.getUserProfileInformation().subscribe({
-      next: (res:ProfileInfoResponse) => {
-        if(res?.response_code === 'SUCCESS'  && res.data){
-          this.userFullName = res.data.user_fullName
-        }
-      },
-      error:(err) => {
-        console.error('Ошибка при загрузке профиля:',err)
-      }
-    })
+    // this._urlService.profileApi.getUserProfileInformation().subscribe({
+    //   next: (res:ProfileInfoResponse) => {
+    //     if(res?.response_code === 'SUCCESS'  && res.data){
+    //       this.userFullName = res.data.user_fullName
+    //     }
+    //   },
+    //   error:(err) => {
+    //     console.error('Ошибка при загрузке профиля:',err)
+    //   }
+    // })
   }
 
   checkTokenExpiration(){

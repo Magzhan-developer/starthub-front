@@ -1,202 +1,268 @@
-/* Основной контейнер */
-.project-create-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
+
+*{
+  color: white;
+}
+::ng-deep .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper ,.mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  background-color: #fff !important;
 }
 
-/* Секция с инструкциями */
-.instructions-section {
-  margin-bottom: 3rem;
+button{
+  background: transparent;
+  border: none;
 }
 
-.instructions-section h2 {
-  font-size: 2rem;
-  color: #333;
-  margin-bottom: 2rem;
-  text-align: center;
+input[type='text'],textarea,select,input[type='number']{
+  border-radius: 10px;
+  padding: 1vh;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 1),   /* снизу */
+  2px 0 6px rgba(0, 0, 0, 1),  /* справа */
+  -2px 0 6px rgba(0, 0, 0, 1);  /* слева */
+  color: black;
+  font-size: 1vw;
+  outline: none;
+  max-width: 50%;
 }
 
-.steps-container {
+.maxWidth30percent{
+  max-width: 30%;
+}
+
+select{
+  min-width: 30%;
+  max-width: 50%;
+  color: black;
+
+  option{
+    color: black;
+  }
+}
+textarea{
+  width: 100%;
+}
+
+.create-project-container{
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(
+    ellipse at bottom left,
+    #01326A80 0%,
+    #00234d 0%,
+    transparent 60%
+  ),
+  radial-gradient(
+    ellipse at top right,
+    #3D5437,
+    transparent 60%
+  ),
+  black;
+  backdrop-filter: blur(350px);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.create-project-content{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  gap: 2vh;
+  padding: 0.5vw 10vw 1vw 10vw;
+
+  h1{
+    font-size: 2vw;
+  }
+}
+
+.create-project-tabs{
+  align-self: stretch;
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  padding-bottom: 1rem;
+  button{
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid white;
+    font-size: 1.3vw;
+    padding: 1vh 5vh 1vh 5vh;
+    transition: all 0.4s ease;
+  }
 }
 
-.step {
-  flex: 1;
-  min-width: 200px;
-  text-align: center;
-  padding: 1.5rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-  transition: transform 0.3s ease;
+.projectInfoForm{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-self: stretch;
 }
 
-.step:hover {
-  transform: translateY(-5px);
+.field-label{
+  font-size: 1.2vw;
+  margin-bottom: 1vh;
+}
+.nameLabel{
+  font-size: 1vw;
+  color: rgba(255, 255, 255, 0.5);
+}
+.nextButton{
+  background: #6034FF;
+  color: white;
+  border-radius: 12px;
+  padding: 1vh 2vh;
+  align-self: end;
+  font-size: 1vw  ;
 }
 
-.step-icon > img {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 1rem;
-  background: #e9ecef;
+.colModelBlock{
+  display: flex;
+  gap: 20px;
+  border: none;
+  padding: 10px;
+}
+
+.colModelBlock.selected{
+  border: 2px solid white;
+  border-radius: 10px;
+  max-width: 20%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.radio-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-input * {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.radio-input label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0px 20px;
+  width: 100%;
+  cursor: pointer;
+  height: 5vh;
+  position: relative;
+  border-radius: 10px;
+
+  &:hover{
+      transition: all 0.2s ease;
+      background-color: #2a2e3c;
+  }
+}
+
+.radio-input .label .text {
+  color: #fff;
+  font-size: 1vw;
+}
+
+.radio-input .label input[type="radio"] {
+  background-color: #202030;
+  appearance: none;
+  width: 1vw;
+  aspect-ratio: 1/1;
   border-radius: 50%;
   display: flex;
-  align-items: center;
   justify-content: center;
-}
-
-.step h3 {
-  color: #495057;
-  margin-bottom: 0.5rem;
-}
-
-.step p {
-  color: #6c757d;
-  font-size: 0.9rem;
-}
-
-/* Форма создания проекта */
-.project-form-section {
-  background: #fff;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.form-group {
-  margin-bottom: 2rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #495057;
-  font-weight: 500;
-}
-
-.input-tip {
-  font-size: 0.85rem;
-  color: #6c757d;
-  margin-bottom: 0.5rem;
-}
-
-/* Поля ввода */
-input[type="text"],
-input[type="number"],
-input[type="date"],
-textarea,
-select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
-}
-
-input:not(#matdatePickerInput):focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-}
-
-/* Диапазон дат */
-.date-range {
-  display: flex;
-  gap: 1rem;
   align-items: center;
 }
+.radio-input .label input[type="radio"]:checked {
+  background-color: #435dd8;
+  -webkit-animation: puls 0.7s forwards;
+  animation: pulse 0.7s forwards;
 
-.date-range input {
-  flex: 1;
 }
 
-/* Медиа-загрузка */
-.media-upload {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+.label.selected {
+  background-color: #2d3750;
+  border-color: #435dd8;
+  transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.image-upload,
-.video-upload {
-  padding: 1.5rem;
-  border: 2px dashed #ced4da;
-  border-radius: 8px;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.3s ease;
+.radio-input .label input[type="radio"]:before {
+  content: "";
+  width: 0.5vw;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background-color: #fff;
+  transform: scale(0);
 }
 
-.image-upload:hover,
-.video-upload:hover {
-  border-color: #80bdff;
+.radio-input .label input[type="radio"]:checked::before {
+  transform: scale(1);
 }
 
-/* Кнопки действий */
-.form-actions {
+.minWidth30percent{
+  min-width: 30%;
+}
+
+.colModelDesc{
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2vh;
+  border-radius: 10px;
+  border: 2px solid white;
   display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 1s ease-in;
+
+  button{
+    align-self:end;
+  }
+}
+
+.readMoreBtn{
+  display: flex;
+  background: transparent;
+  border: 3px solid red;
+  padding: 1vh;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
-  justify-content: flex-end;
-  margin-top: 2rem;
-}
 
-.preview-btn,
-.submit-btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.preview-btn {
-  background: #e9ecef;
-  color: #495057;
-  border: none;
-}
-
-.submit-btn {
-  background: #007bff;
-  color: #fff;
-  border: none;
-}
-
-.preview-btn:hover {
-  background: #dee2e6;
-}
-
-.submit-btn:hover {
-  background: #0056b3;
-}
-
-/* Адаптивность */
-@media (max-width: 768px) {
-  .steps-container {
-    flex-direction: column;
-  }
-
-  .step {
-    width: 100%;
-  }
-
-  .media-upload {
-    grid-template-columns: 1fr;
-  }
-
-  .form-actions {
-    flex-direction: column;
-  }
-
-  .preview-btn,
-  .submit-btn {
-    width: 100%;
+  span{
+    font-size: 1vw;
   }
 }
 
+.teamInfo-grid-table{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1vh;
+  align-self: stretch;
+}
+
+.businessPlan{
+  border-radius: 10px;
+  background: #6745FF;
+  padding: 1vh;
+  display: flex;
+  max-width: 50%;
+  justify-content: space-between;
+
+  span{
+    font-size: 1vw;
+  }
+}
+
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}

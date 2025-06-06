@@ -1,10 +1,10 @@
 import {Component, inject, ViewChild} from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../auth/auth.service';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { TranslocoService } from '@ngneat/transloco';
+import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
 import {
   MatDatepicker,
   MatDatepickerInput,
@@ -15,53 +15,96 @@ import {MatFormField, MatHint, MatInput, MatInputModule, MatLabel} from '@angula
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatNativeDateModule} from '@angular/material/core';
 import {MatButtonModule} from '@angular/material/button';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faChevronCircleRight, faCirclePlus} from '@fortawesome/free-solid-svg-icons';
+import {animate, style, transition, trigger} from '@angular/animations';
 
+interface collectionModel{
+  collectionModelLabel:string,
+  collectionModelDescription:string,
+  collectionModelCode:modelCodes
+}
+
+type modelCodes  = 'adaptable' | 'allIn'
 
 @Component({
   selector: 'app-project-create',
-  imports: [FormsModule, HttpClientModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule],
+  imports: [FormsModule, HttpClientModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent],
   standalone:true,
   templateUrl: './project-create.component.html',
-  styleUrl: './project-create.component.css'
+  styleUrl: './project-create.component.css',
+  animations: [
+    trigger('fadeSlideX', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateX(20px)' }),
+        animate('400ms ease-out', style({ opacity: 1, transform: 'translateX(0)' }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0, transform: 'translateX(20px)' }))
+      ])
+    ]),
+    trigger('fadeSlideY', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateY(20px)' }),
+        animate('400ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+      ]),
+      transition(':leave', [
+        animate('300ms ease-in', style({ opacity: 0, transform: 'translateY(20px)' }))
+      ])
+    ]),
+  ]
 })
 export class ProjectCreateComponent {
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
+  @ViewChild('picker') collectionDatePicker!: MatDatepicker<Date>;
+  @ViewChild('picker') companyEstablishmentDatePicker!: MatDatepicker<Date>;
   @ViewChild('picker') picker!: MatDatepicker<Date>;
+  createProjectForm!: FormGroup
+  formSubmitted = false
+  selectedCollectionModel?:collectionModel
   constructor(
     private authService: AuthService,
-    private ApiUrlsService: ApiUrlsService
-  ) {}
-
-  categories = [
-    { label: 'Технологии', value: 'technology' },
-    { label: 'Экология', value: 'echology' },
-    { label: 'Культура', value: 'culture' },
-    { label: 'Социальные проекты', value: 'social_projects' }
-  ];
-  stepsContent = [
+    private ApiUrlsService: ApiUrlsService,
+    private fb:FormBuilder
+  ) {
+    this.createProjectForm = this.fb.group({
+      projectName:['',[Validators.required,Validators.maxLength(256)]],
+      projectDescription:['',[Validators.required,Validators.maxLength(256)]],
+      projectCategory:['',Validators.required],
+      targetSum:['',Validators.required],
+      collectionPeriod:['',Validators.required],
+      collectionModel:['',Validators.required],
+      projectStage:['',Validators.required],
+      companyName:['',Validators.required,Validators.maxLength(128)],
+      businessPlan:['',Validators.required],
+      founderName:['',Validators.required,Validators.maxLength(256)],
+      companyEstablishmentDate:['',Validators.required],
+      companyBinIin:['',Validators.required,Validators.minLength(12),Validators.maxLength(12)],
+      contactNumber:['',Validators.required],
+      peopleInStartUp:[[],Validators.required],
+      socialLinks:[[],Validators.required]
+    })
+  }
+  collectionModels:collectionModel[] = [
     {
-      stepTitleCode:'step_1',
-      stepDescriptionCode:'step_1_description',
-      stepImage:'assets/icons/project-icon.png',
+      collectionModelLabel:'All in',
+      collectionModelDescription:'"Всё или ничего" Как это работает? Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
+      collectionModelCode:'allIn'
     },{
-      stepTitleCode:'step_2',
-      stepDescriptionCode:'step_2_description',
-      stepImage:'assets/icons/media-content-icon.png',
-    },{
-      stepTitleCode:'step_3',
-      stepDescriptionCode:'step_3_description',
-      stepImage:'assets/icons/goal-date-icon.png',
-    },{
-      stepTitleCode:'step_4',
-      stepDescriptionCode:'step_4_description',
-      stepImage:'assets/icons/award-icon.png',
-    },{
-      stepTitleCode:'step_5',
-      stepDescriptionCode:'step_5_description',
-      stepImage:'assets/icons/check-icon.png',
+      collectionModelLabel:'Adaptable',
+      collectionModelDescription:'"Гибкий" все пожертвования идут проекту, но при этом за наши услуги он по фиксированной цене платит)',
+      collectionModelCode:'adaptable'
     },
   ]
+
+  projectCategories = [
+    { label: 'AI Tech', value: 'aiTech' },
+    { label: 'Smart City Tech', value: 'smartCityTech' },
+    { label: 'Green Tech', value: 'greenTech' },
+    { label: 'Industry 4.0', value: 'industry4.0' },
+    { label: 'FinTech', value: 'finTech' }
+  ];
   today = new Date()
   project = {
     title: '',
@@ -71,11 +114,51 @@ export class ProjectCreateComponent {
     target_funds: 0,
     deadline: '',
   };
+  currentTab = 'projectInfo'
+  createProjectTabs = [
+    {
+      tabLabel:'Информация о проекте',
+      tabValue : 'projectInfo'
+    },{
+      tabLabel:'Цели на платформе',
+      tabValue : 'goalsOnSite'
+    },{
+      tabLabel:'Информация о команде',
+      tabValue : 'teamInfo'
+    },
+  ]
+  currentDate = new Date()
+
+  nextStep(tabValue:string){
+    this.formSubmitted = true
+    if(tabValue === 'goalsOnSite'
+      && (
+        this.createProjectForm.get('projectName')?.hasError('required') ||
+        this.createProjectForm.get('projectDescription')?.hasError('required') ||
+        this.createProjectForm.get('projectCategory')?.hasError('required')
+      )
+    ){
+      this.createProjectForm.markAllAsTouched()
+      return
+    }
+    this.currentTab = tabValue
+    console.log('createProjectFormValue:',this.createProjectForm.value)
+  }
 
 
-  ngOnInit() {
-    this.project.user_id = this.authService.getUserId() || 0;
-  }createProject() {
+  collectionDateFilter(date:Date | null){
+    let today = new Date()
+    today.setHours(0,0,0,0)
+    return date ? date >= today : false
+  }
+
+
+  selectModel(modelCode:modelCodes){
+    this.createProjectForm.get('collectionModel')?.setValue(modelCode);
+    this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.collectionModelCode === modelCode)
+  }
+
+  createProject() {
     const st = !this.project.category || !this.project.deadline || !this.project.description || !this.project.title;
     const deadlineDate = new Date(this.project.deadline);
     const formattedDeadline = deadlineDate.toISOString().split('T')[0]; // Форматируем дату
@@ -114,4 +197,6 @@ export class ProjectCreateComponent {
     );
   }
 
+  protected readonly faChevronCircleRight = faChevronCircleRight;
+  protected readonly faCirclePlus = faCirclePlus;
 }

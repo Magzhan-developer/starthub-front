@@ -190,6 +190,10 @@ mat-icon {
   background: rgba(255, 255, 255,0.6);
 }
 
+.color-white{
+  color:var(--white);
+}
+
 .pos-rel{
   position: relative;
 }
@@ -269,4 +273,12 @@ input[type="number"] {
 
 .bg-white{
   background-color: white !important;
+}
+
+.flex1{
+  flex: 1;
+}
+
+.fs-1vw{
+  font-size: 1vw;
 }

@@ -65,8 +65,15 @@
       </div>
     </div>
   </div>
-  <div *ngIf="selectedTab === 'myProjects'">
-    <span style="color: white">this is myProjects tab</span>
+  <div *ngIf="selectedTab === 'myProjects'" class="myProjects">
+    <img src="assets/images/myProject-1image.svg" alt="myProject-1image" id="myProject-1image">
+    <div class="dsp-flex flex-directionColumn color-white myProjects-desc">
+      <h1>{{'openYourProjectPotential' | transloco}}</h1>
+      <span>{{'myProjectsDescription' | transloco}}</span>
+      <h3>{{'createYourProject' | transloco}}</h3>
+      <button>{{'create_project_btn' | transloco}}</button>
+    </div>
+    <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
   </div>
   <div *ngIf="selectedTab === 'supportedProjects'">
     <span style="color: white">this is supportedProjects tab</span>
