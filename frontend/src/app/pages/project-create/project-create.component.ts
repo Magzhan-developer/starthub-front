@@ -18,6 +18,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faChevronCircleRight, faCirclePlus} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {NgxMaskDirective} from 'ngx-mask';
 
 interface collectionModel{
   collectionModelLabel:string,
@@ -27,9 +28,27 @@ interface collectionModel{
 
 type modelCodes  = 'adaptable' | 'allIn'
 
+interface CreateProjectFormModel {
+  projectName: string;
+  projectDescription: string;
+  projectCategory: string;
+  targetSum: string;
+  collectionPeriod: string;
+  collectionModel: string;
+  projectStage: string;
+  companyName: string;
+  businessPlan: string;
+  founderName: string;
+  companyEstablishmentDate: string;
+  companyBinIin: string;
+  contactNumber: string;
+  peopleInStartUp: any[]; // уточните тип при необходимости
+  socialLinks: any[];     // уточните тип при необходимости
+}
+
 @Component({
   selector: 'app-project-create',
-  imports: [FormsModule, HttpClientModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent],
+  imports: [FormsModule, HttpClientModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective],
   standalone:true,
   templateUrl: './project-create.component.html',
   styleUrl: './project-create.component.css',
@@ -156,6 +175,33 @@ export class ProjectCreateComponent {
   selectModel(modelCode:modelCodes){
     this.createProjectForm.get('collectionModel')?.setValue(modelCode);
     this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.collectionModelCode === modelCode)
+  }
+
+  onInputValueChange(formControlName:keyof CreateProjectFormModel,$event:any){
+    const control = this.createProjectForm.get(formControlName);
+
+    if (formControlName === 'targetSum' && control) {
+
+      const prevValue = control.value;
+      let rawValue = String(prevValue).replace(/[^0-9]/g, '');
+      const inputElement = $event?.target as HTMLInputElement | null;
+      if (inputElement) {
+        rawValue = inputElement.value.replace(/[^0-9]/g, '').replace(/^0+/, '');
+      }
+
+      if (!rawValue) {
+        control.setValue('');
+        return;
+      }
+
+      let numericValue = Number(rawValue);
+
+      if (numericValue > 10_000_000) {
+        numericValue = Number(rawValue.slice(0,7))
+      }
+      const formatted = numericValue.toLocaleString('ru-RU');
+      control.setValue(`$${formatted}`, { emitEvent: false }); // чтобы не зациклить событие
+    }
   }
 
   createProject() {

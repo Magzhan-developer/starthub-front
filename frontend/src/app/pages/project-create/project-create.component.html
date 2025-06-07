@@ -32,7 +32,7 @@
       <form @fadeSlideY [formGroup]="createProjectForm" class="projectInfoForm">
         <div class="dsp-flex flex-directionColumn gap-10">
           <h3 class="field-label">{{'Целевая сумма сбора'}}</h3>
-          <input type="number" formControlName='targetSum'>
+          <input type="text" [placeholder]="'$'" formControlName='targetSum' (input)="onInputValueChange('targetSum',$event)">
           <div *ngIf="formSubmitted && createProjectForm.get('projectName')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
         </div>
         <div class="dsp-flex flex-directionColumn">
@@ -80,7 +80,7 @@
       <form @fadeSlideY [formGroup]="createProjectForm" class="teamInfo-grid-table">
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Название компаний'}}</h3>
-            <input type="text" formControlName='projectName'>
+            <input type="text" formControlName='companyName'>
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Бизнес план проекта'}}</h3>
@@ -92,7 +92,7 @@
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Имя фаундера'}}</h3>
-            <input type="text" formControlName='projectName'>
+            <input type="text" formControlName='founderName'>
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Дата учереждения компании'}}</h3>
@@ -115,11 +115,11 @@
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'БИН компаний'}}</h3>
-            <input [placeholder]="'000000000000'" type="number" formControlName='projectName'>
+            <input [placeholder]="'000000000000'" type="number" formControlName='companyBinIin'>
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Номер для связи'}}</h3>
-            <input [placeholder]="'+7 (___) ___ - __ - __ '" type="text" formControlName='projectName'>
+            <input [placeholder]="'+7 (___) ___ - __ - __ '" type="text" formControlName='contactNumber' mask="+7 (000) 000 - 00 - 00" [dropSpecialCharacters]="true">
           </div>
       </form>
           <button class="nextButton">{{'Отправить на модерацию'}}</button>

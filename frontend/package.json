@@ -26,6 +26,7 @@
     "@ngneat/transloco": "^6.0.4",
     "force": "^0.0.3",
     "ngx-intl-tel-input": "^17.0.0",
+    "ngx-mask": "^19.0.7",
     "ngx-toastr": "^19.0.0",
     "rxjs": "~7.8.0",
     "toastr": "^2.1.4",

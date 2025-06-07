@@ -11,11 +11,13 @@ import {TranslocoHttpLoader} from './core/transloco.loader';
 import {RequestHeadersInterceptor} from './interceptors/RequestHeadersInterceptor';
 import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
+import {provideNgxMask} from 'ngx-mask';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
     provideHttpClient(withInterceptors([RequestHeadersInterceptor])),
-    provideAnimations(), provideToastr({
+    provideAnimations(),
+    provideToastr({
       positionClass: 'toast-bottom-right',
       timeOut: 5000,
       progressBar: true,
@@ -37,5 +39,6 @@ export const appConfig: ApplicationConfig = {
       provide:MAT_DATE_LOCALE,
       useValue:'ru-RU'
     },
+    provideNgxMask()
   ]
 };
