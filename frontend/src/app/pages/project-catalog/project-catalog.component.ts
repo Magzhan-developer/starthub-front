@@ -9,6 +9,7 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {ActivatedRoute, Router} from '@angular/router';
 import { RouterModule } from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
+import {catalogConstants} from '../../constants';
 
 @Component({
   selector: 'app-project-catalog',
@@ -22,6 +23,7 @@ export class ProjectCatalogComponent {
   t = (key: string) => this.translocoService.translate(key);
   projects: any[] = [];
   filterForm: FormGroup;
+  filterItems = catalogConstants.filterItems
   categoriesList = [
     {
       code:'technology'
@@ -70,9 +72,9 @@ export class ProjectCatalogComponent {
       })
   }
 
-  ngOnInit(): void {
-    this.loadProjects();
-  }
+  // ngOnInit(): void {
+  //   this.loadProjects();
+  // }
 
   loadProjects(): void {
     this.isLoadingProjects = true

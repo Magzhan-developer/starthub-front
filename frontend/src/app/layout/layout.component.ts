@@ -16,7 +16,7 @@ import {appTranslator} from '../../../public/i18n/translocoExports';
 export class LayoutComponent{
   t = appTranslator()
   isFooterNeeded = true
-  footerIsNotNeededRoutes = ['create-project','profile']
+  footerIsNotNeededRoutes = ['create-project','profile','catalog']
   isBurgerMenuOpened = false
 
   navigationChildren = [

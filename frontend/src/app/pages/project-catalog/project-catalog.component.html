@@ -1,96 +1,135 @@
-<div class="body">
-    <main class="catalogue-main">
-        <div class="container">
-            <section class="filters-section">
-              <form [formGroup]="filterForm">
-                  <div class="search-bar">
-                      <input formControlName="enteredProjectName" type="text" placeholder="{{t('search_projects')}}" class="search-input">
-                      <button (click)="onSearchProjects()" class="btn-primary btn" style="cursor: pointer">{{t('find_btn')}}</button>
-                  </div>
+<!--<div class="body">-->
+<!--    <main class="catalogue-main">-->
+<!--        <div class="container">-->
+<!--            <section class="filters-section">-->
+<!--              <form [formGroup]="filterForm">-->
+<!--                  <div class="search-bar">-->
+<!--                      <input formControlName="enteredProjectName" type="text" placeholder="{{t('search_projects')}}" class="search-input">-->
+<!--                      <button (click)="onSearchProjects()" class="btn-primary btn" style="cursor: pointer">{{t('find_btn')}}</button>-->
+<!--                  </div>-->
 
-                  <div class="filters">
-                      <div class="filter-group">
-                          <h3>{{t('category_title')}}</h3>
-                          <div class="filter-options">
-                            <div class="checkbox-wrapper-46" *ngFor="let category of categoriesList; let i = index">
-                              <input type="checkbox" [id]="'cbx-46-' + i" class="inp-cbx" [value]="category.code" (change)="onFilterChange($event,'category')" [checked]="filterForm.value.category.includes(category.code)"/>
-                              <label [for]="'cbx-46-' + i" class="cbx">
-                                <span>
-                                  <svg viewBox="0 0 12 10" height="10px" width="12px">
-                                    <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
-                                  </svg>
-                                </span>
-                                <span>{{ t(category.code) }}</span>
-                              </label>
-                            </div>
-                          </div>
-                      </div>
+<!--                  <div class="filters">-->
+<!--                      <div class="filter-group">-->
+<!--                          <h3>{{t('category_title')}}</h3>-->
+<!--                          <div class="filter-options">-->
+<!--                            <div class="checkbox-wrapper-46" *ngFor="let category of categoriesList; let i = index">-->
+<!--                              <input type="checkbox" [id]="'cbx-46-' + i" class="inp-cbx" [value]="category.code" (change)="onFilterChange($event,'category')" [checked]="filterForm.value.category.includes(category.code)"/>-->
+<!--                              <label [for]="'cbx-46-' + i" class="cbx">-->
+<!--                                <span>-->
+<!--                                  <svg viewBox="0 0 12 10" height="10px" width="12px">-->
+<!--                                    <polyline points="1.5 6 4.5 9 10.5 1"></polyline>-->
+<!--                                  </svg>-->
+<!--                                </span>-->
+<!--                                <span>{{ t(category.code) }}</span>-->
+<!--                              </label>-->
+<!--                            </div>-->
+<!--                          </div>-->
+<!--                      </div>-->
 
-                      <div class="filter-group">
-                          <h3>{{t('project_status')}}</h3>
-                          <div class="filter-options">
-                            <label class="checkbox-radio" *ngFor="let projectStatus of projectStatuses">
-                              <input type="checkbox" [value]="projectStatus.code" [checked]="filterForm.get('project_status')?.value === projectStatus.code" (change)="onFilterChange($event,'status')">
-                              <span class="checkbox-checkmark"></span>
-                              <span>{{t(projectStatus.code)}}</span>
-                            </label>
-                          </div>
-                      </div>
+<!--                      <div class="filter-group">-->
+<!--                          <h3>{{t('project_status')}}</h3>-->
+<!--                          <div class="filter-options">-->
+<!--                            <label class="checkbox-radio" *ngFor="let projectStatus of projectStatuses">-->
+<!--                              <input type="checkbox" [value]="projectStatus.code" [checked]="filterForm.get('project_status')?.value === projectStatus.code" (change)="onFilterChange($event,'status')">-->
+<!--                              <span class="checkbox-checkmark"></span>-->
+<!--                              <span>{{t(projectStatus.code)}}</span>-->
+<!--                            </label>-->
+<!--                          </div>-->
+<!--                      </div>-->
 
-                      <div class="filter-group">
-                          <h3>{{t('sort_title')}}</h3>
-                          <mat-form-field style="width: 100%">
-                            <mat-label>{{t('choose_sort_type')}}</mat-label>
-                            <mat-select formControlName="projects_sort">
-                              @for (sortOption of sortOptions; track sortOption) {
-                                <mat-option style="padding: 0 20px" [value]="sortOption.code">{{t(sortOption.code)}}</mat-option>
-                              }
-                            </mat-select>
-                          </mat-form-field>
-                      </div>
-                  </div>
-              </form>
-            </section>
+<!--                      <div class="filter-group">-->
+<!--                          <h3>{{t('sort_title')}}</h3>-->
+<!--                          <mat-form-field style="width: 100%">-->
+<!--                            <mat-label>{{t('choose_sort_type')}}</mat-label>-->
+<!--                            <mat-select formControlName="projects_sort">-->
+<!--                              @for (sortOption of sortOptions; track sortOption) {-->
+<!--                                <mat-option style="padding: 0 20px" [value]="sortOption.code">{{t(sortOption.code)}}</mat-option>-->
+<!--                              }-->
+<!--                            </mat-select>-->
+<!--                          </mat-form-field>-->
+<!--                      </div>-->
+<!--                  </div>-->
+<!--              </form>-->
+<!--            </section>-->
 
-            <section class="projects-list pos-rel min-height-30vh" [ngStyle]="!isLoadingProjects && projects.length === 0 ? {'display':'flex','justify-content':'center','align-items':'center','width':'100%','height':'100%'} : {}">
-              <div class="pos-abs z-ind-10000 w100percent-h100percent bg-w-opacity-06" *ngIf="isLoadingProjects">
-                <mat-spinner class="mat-spinner-centralized"></mat-spinner>
-              </div>
-              <a *ngFor="let project of projects" [routerLink]="['/project', getUuidValue(project.project_id)]" class="project-card" style="text-decoration: none; color: inherit;">
-                <div class="project-image">
-                  <img src="assets/icons/tech.svg" alt="Изображение проекта">
-                </div>
-                <div class="project-content">
-                  <h2>{{ project.title }}</h2>
-                  <p class="project-description">{{ project.description }}</p>
-                  <div class="project-progress">
-                    <div class="progress-bar">
-                      <div class="progress" [style.width]="(project.funding_status) + '%'"></div>
-                    </div>
-                    <div class="progress-stats">
-                      <span>{{ project.funding_status }}% собрано</span>
-                      <span>Осталось {{ project.days_until_deadline }} дней</span>
-                    </div>
-                  </div>
-                  <div class="project-author">
-                    <img src="assets/icons/avatar.svg" alt="Аватар автора" class="author-avatar">
-                    <span class="author-name">{{ project.user_full_name}}</span>
-                  </div>
-                  <div class="project-actions">
-                    <button class="btn-favorite" (click)="$event.preventDefault(); $event.stopPropagation();">В избранное</button>
-                    <button class="btn-share" (click)="$event.preventDefault(); $event.stopPropagation();">Поделиться</button>
-                  </div>
-                </div>
-              </a>
-              <div *ngIf="!isLoadingProjects && projects.length === 0">
-                <span class="fs-20">{{t('projects_not_found')}}</span>
-              </div>
-            </section>
-            <div class="pagination" *ngIf="!isLoadingProjects && projects.length > 0">
-                <button class="btn-page" disabled>←</button>
-                <button class="btn-page active">1</button>
-                <button class="btn-page">→</button>
-            </div>
-        </div>
-    </main>
+<!--            <section class="projects-list pos-rel min-height-30vh" [ngStyle]="!isLoadingProjects && projects.length === 0 ? {'display':'flex','justify-content':'center','align-items':'center','width':'100%','height':'100%'} : {}">-->
+<!--              <div class="pos-abs z-ind-10000 w100percent-h100percent bg-w-opacity-06" *ngIf="isLoadingProjects">-->
+<!--                <mat-spinner class="mat-spinner-centralized"></mat-spinner>-->
+<!--              </div>-->
+<!--              <a *ngFor="let project of projects" [routerLink]="['/project', getUuidValue(project.project_id)]" class="project-card" style="text-decoration: none; color: inherit;">-->
+<!--                <div class="project-image">-->
+<!--                  <img src="assets/icons/tech.svg" alt="Изображение проекта">-->
+<!--                </div>-->
+<!--                <div class="project-content">-->
+<!--                  <h2>{{ project.title }}</h2>-->
+<!--                  <p class="project-description">{{ project.description }}</p>-->
+<!--                  <div class="project-progress">-->
+<!--                    <div class="progress-bar">-->
+<!--                      <div class="progress" [style.width]="(project.funding_status) + '%'"></div>-->
+<!--                    </div>-->
+<!--                    <div class="progress-stats">-->
+<!--                      <span>{{ project.funding_status }}% собрано</span>-->
+<!--                      <span>Осталось {{ project.days_until_deadline }} дней</span>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                  <div class="project-author">-->
+<!--                    <img src="assets/icons/avatar.svg" alt="Аватар автора" class="author-avatar">-->
+<!--                    <span class="author-name">{{ project.user_full_name}}</span>-->
+<!--                  </div>-->
+<!--                  <div class="project-actions">-->
+<!--                    <button class="btn-favorite" (click)="$event.preventDefault(); $event.stopPropagation();">В избранное</button>-->
+<!--                    <button class="btn-share" (click)="$event.preventDefault(); $event.stopPropagation();">Поделиться</button>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </a>-->
+<!--              <div *ngIf="!isLoadingProjects && projects.length === 0">-->
+<!--                <span class="fs-20">{{t('projects_not_found')}}</span>-->
+<!--              </div>-->
+<!--            </section>-->
+<!--            <div class="pagination" *ngIf="!isLoadingProjects && projects.length > 0">-->
+<!--                <button class="btn-page" disabled>←</button>-->
+<!--                <button class="btn-page active">1</button>-->
+<!--                <button class="btn-page">→</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </main>-->
+<!--</div>-->
+
+
+<div class="project-catalog-container">
+  <div class="searchPanelContainer">
+    <div class="filterOptionsContainer">
+      <mat-form-field style="flex: 1">
+        <mat-label>{{'Категория'}}</mat-label>
+        <mat-select style="color: white">
+          <mat-option *ngFor="let categoryItem of filterItems.categories"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field style="flex: 1">
+        <mat-label>{{'Статус проекта'}}</mat-label>
+        <mat-select style="color: white">
+          <mat-option *ngFor="let projectStatus of filterItems.projectStatuses" [value]="projectStatus.value">{{projectStatus.label}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field style="flex: 1">
+        <mat-label>{{'Сортировка'}}</mat-label>
+        <mat-select style="color: white">
+          <mat-option *ngFor="let sortType of filterItems.sortTypes" [value]="sortType.value">{{sortType.label}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="searchInputContainer">
+      <input type="text" [placeholder]="'Поиск по проектам ...'">
+      <button>{{'Поиск'}}</button>
+    </div>
+  </div>
+  <div class="founded-projects">
+    <div class="project-card" *ngFor="let project of projects">
+
+    </div>
+  </div>
+
 </div>
+
