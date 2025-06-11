@@ -25,10 +25,7 @@ export class SignOutComponent implements OnInit{
   seconds = 5
   constructor(private _router:Router){}
   ngOnInit() {
-    // this.setHeightOfBody('add')
-    this.bodySetOpacityBg('add')
     this.secondTaker()
-    localStorage.removeItem('accessToken')
   }
 
   secondTaker() {
@@ -44,12 +41,6 @@ export class SignOutComponent implements OnInit{
 
   navigateToLogin(){
     this._router.navigate(['login'])
-    this.bodySetOpacityBg('remove')
-  }
-
-  bodySetOpacityBg(mode:string){
-    if (mode === 'add') document.body.classList.add('bg-whiteOpacity')
-    else document.body.classList.remove('bg-whiteOpacity')
   }
 
 }

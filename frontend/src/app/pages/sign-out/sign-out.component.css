@@ -1,13 +1,58 @@
-.signOutContent{
+.signOutContainer{
+  background-color: black;
+  min-height: 100vh;
+  color: white;
+  display:flex;
+  justify-content: center;
   align-items: center;
-}
-.signOutContent > h1{
-  /*max-width: calc(100% / 1.05);*/
-  /*margin: 0;*/
-  margin-bottom: 0;
-  align-self: center;
+  position: relative;
+
+  .starthubTitle{
+    font-size: 21vw;
+    position: absolute;
+    z-index: 0;
+    color: #FFFFFF12;
+    white-space: pre-line;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+    font-family: Open Sans, sans-serif;
+    pointer-events: none;
+  }
 }
 
-.signOutContent > button{
-  width: 100%;
+
+.signOutCard{
+  min-height: 40vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  padding: 1vw 5vw 3vw 5vw;
+  border: 1px solid #C4C4C4C2;
+  background-color: #C4C4C412;
+  position: absolute;
+  z-index: 1;
+  backdrop-filter: blur(56px);
+
+  button{
+    border-radius: 30px;
+    align-self: stretch;
+    padding: 0.6vw 0;
+    font-weight: 500;
+    font-size: 1vw;
+  }
+}
+
+.signOutCardСontent{
+  display: flex;
+  flex-direction: column;
+
+  h1{
+    font-size: 3vw;
+    white-space: pre-line;
+  }
+  span{
+    font-size: 1vw;
+  }
 }
