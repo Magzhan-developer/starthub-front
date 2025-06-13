@@ -23,7 +23,7 @@ import {faEye, faEyeSlash} from '@fortawesome/free-solid-svg-icons';
 })
 export class PasswordForgetComponent {
   passwordForgetStages = ['passwordForget','enterCode','createNewPass']
-  currentStage = 'enterCode'
+  currentStage = 'passwordForget'
   passwordForgetForm: FormGroup;
   codeDigitsVariables = [
     {
@@ -62,6 +62,16 @@ export class PasswordForgetComponent {
 
   sendCodeOneMoreTime(){
     console.log('aaaa')
+  }
+
+  nextStep(){
+    if(this.currentStage === 'passwordForget'){
+      this.currentStage = 'enterCode'
+    }else if(this.currentStage === 'enterCode'){
+      this.currentStage = 'createNewPass'
+    }
+
+    return
   }
 
   protected readonly faEye = faEye;
