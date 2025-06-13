@@ -23,9 +23,13 @@ input:focus{
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #000000, #1a3e3a, #1f2a1d);
-  background-size: 400% 400%;
-  animation: gradientMove 15s ease infinite;
+  background: radial-gradient(circle at 30% 40%, #243327 0%, transparent 70%),
+  radial-gradient(circle at 70% 50%, #020210 0%, transparent 70%),
+  radial-gradient(circle at 50% 90%, #000000 0%, transparent 90%);
+  background-color: #0e0f11;
+  backdrop-filter: blur(350px);
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .registerPage-content{
