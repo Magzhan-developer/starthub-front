@@ -15,6 +15,8 @@ import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faCancel, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {Store} from '@ngrx/store';
+import {selectUser} from '../../store/user/user.selector';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -113,10 +115,13 @@ export class ProfileComponent implements OnInit{
     },
   ]
 
+  isProfileFilledEntirely = true
+
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
               private _dialog:MatDialog,
-              private _router:Router) {
+              private _router:Router,
+              private store:Store) {
       this.profileForm = this.fb.group({
         user_fullName:['',[Validators.required]],
         user_name:['',[Validators.required,Validators.email]],
@@ -126,9 +131,12 @@ export class ProfileComponent implements OnInit{
   }
   ngOnInit() {
     this.isLoadingPage = true
-    this.headerAddRemoveStyleWhenPageLoading('add')
+    this.store.select(selectUser).subscribe(user => {
+      console.log('userInfo in select:',user)
+    })
+    // this.headerAddRemoveStyleWhenPageLoading('add')
     // this.reloadProfileData()
-    this.getUserProjects()
+    // this.getUserProjects()
     if (!this.isFormActive) {
       this.profileForm.disable();
     } else {

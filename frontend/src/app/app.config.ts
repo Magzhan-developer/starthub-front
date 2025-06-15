@@ -12,6 +12,12 @@ import {RequestHeadersInterceptor} from './interceptors/RequestHeadersIntercepto
 import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {provideNgxMask} from 'ngx-mask';
+import {provideState, provideStore} from '@ngrx/store';
+import {reducers} from './store/reducers';
+import {provideEffects} from '@ngrx/effects';
+import {effects} from './store/effects';
+import {UserEffects} from './store/user/user.effects';
+import {userReducer} from './store/user/user.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
@@ -39,6 +45,9 @@ export const appConfig: ApplicationConfig = {
       provide:MAT_DATE_LOCALE,
       useValue:'ru-RU'
     },
-    provideNgxMask()
+    provideNgxMask(),
+    provideStore(),
+    provideStore({ user: userReducer }),
+    provideEffects([UserEffects]),
   ]
 };
