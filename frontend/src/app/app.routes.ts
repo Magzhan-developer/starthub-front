@@ -9,38 +9,35 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent : () => import('./pages/login-page/login-page.component').then((m) => m.LoginPageComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },{
     path: 'password-forget',
     loadComponent : () => import('./pages/login-page/password-forget/password-forget.component').then((m) => m.PasswordForgetComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },{
     path: 'register',
     loadComponent : () => import('./pages/login-page/register/register.component').then((m) => m.RegisterComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },
   {
     path: 'sign-out',
     loadComponent : () => import('./pages/sign-out/sign-out.component').then((m) => m.SignOutComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },
   {
     path: '',
     component: LayoutComponent,
-    // canActivate: [NoAuthGuard],
     children: [
             {path: '', loadComponent : () => import('./pages/home/home.component').then((m) => m.HomeComponent)},
-            {path: 'about',loadComponent : () => import('./pages/about/about.component').then((m) => m.AboutComponent)},
             {path: 'help',loadComponent : () => import('./pages/help/help.component').then((m) => m.HelpComponent)},
             {path: 'blog', loadComponent : () => import('./pages/blog/blog.component').then((m) => m.BlogComponent)},
-            {path: 'contact', loadComponent : () => import('./pages/contact/contact.component').then((m) => m.ContactComponent)},
     ],
 
   },
   {
     path: '',
     component: LayoutComponent,
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: 'profile', loadComponent : () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent)},
       { path: 'create-project', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },

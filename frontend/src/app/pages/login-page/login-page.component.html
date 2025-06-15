@@ -1,32 +1,34 @@
-<div class="loginPage-container">
-  <div class="loginPage-content">
-    <div class="loginPage-leftContent">
-      <div class="withIconBlock">
-        <img src="assets/icons/startHub-icon.svg" alt="">
-        <span>{{'StartHub.kz'}}</span>
+<app-container-with-loader [loading]="loading">
+  <div class="loginPage-container">
+    <div class="loginPage-content">
+      <div class="loginPage-leftContent">
+        <div class="withIconBlock">
+          <img src="assets/icons/startHub-icon.svg" alt="">
+          <span>{{'StartHub.kz'}}</span>
+        </div>
+        <form [formGroup]="loginForm" class="loginForm" (ngSubmit)="login()">
+              <div class="inputElem">
+                <span>{{'email_address_short' | transloco}}</span>
+                <input type="email" formControlName='email' [placeholder]="'email_address' | transloco" autocomplete="'email' : 'off'">
+                <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+                <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('email')" style="color: red">{{ 'validation_enter_correct_email' | transloco }}</div>
+              </div>
+              <div class="inputElem">
+                <span>{{'password' | transloco}}</span>
+                <input type="password" formControlName="password" [placeholder]="'enter_password' | transloco" autocomplete="off">
+              </div >
+              <a href="/password-forget">{{'Забыли пароль?'}}</a>
+              <button class="authBasicBtn">{{'log_in' | transloco}}</button>
+              <div class="dontHaveAccountBlock">
+                <span>{{'do_not_have_account' | transloco}}</span>
+                <a href="/register">{{'register' | transloco}}</a>
+              </div>
+        </form>
       </div>
-      <form [formGroup]="loginForm" class="loginForm" (ngSubmit)="login()">
-            <div class="inputElem">
-              <span>{{'email_address_short' | transloco}}</span>
-              <input type="email" formControlName='email' [placeholder]="'email_address' | transloco" autocomplete="'email' : 'off'">
-              <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
-              <div *ngIf="formSubmitted && loginForm.get('email')?.hasError('email')" style="color: red">{{ 'validation_enter_correct_email' | transloco }}</div>
-            </div>
-            <div class="inputElem">
-              <span>{{'password' | transloco}}</span>
-              <input type="password" formControlName="password" [placeholder]="'enter_password' | transloco" autocomplete="off">
-            </div >
-            <a href="/password-forget">{{'Забыли пароль?'}}</a>
-            <button class="authBasicBtn">{{'log_in' | transloco}}</button>
-            <div class="dontHaveAccountBlock">
-              <span>{{'do_not_have_account' | transloco}}</span>
-              <a href="/register">{{'register' | transloco}}</a>
-            </div>
-      </form>
-    </div>
-    <div class="loginPage-rightContent">
-      <h1>{{'Добро Пожаловать в\nStarthub.kz!'}}</h1>
-      <span>{{'Войдите, чтобы начать увлекательное\nпутешествие'}}</span>
+      <div class="loginPage-rightContent">
+        <h1>{{'Добро Пожаловать в\nStarthub.kz!'}}</h1>
+        <span>{{'Войдите, чтобы начать увлекательное\nпутешествие'}}</span>
+      </div>
     </div>
   </div>
-</div>
+</app-container-with-loader>

@@ -5,7 +5,6 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {Router} from '@angular/router';
-import {ProfileInfoResponse} from '../../interfaces/profileInfoResponse';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import {FormsModule} from '@angular/forms';
 
@@ -61,9 +60,8 @@ export class HeaderComponent implements OnInit {
   userFullName: string | undefined = ''
 
   constructor(private _router:Router,
-              private _urlService:ApiUrlsService) {
+              private _urlService:ApiUrlsService,) {
   }
-
   @HostListener('window:resize', ['$event'])
 
   ngOnInit() {

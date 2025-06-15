@@ -1,19 +1,25 @@
 import { Injectable } from '@angular/core';
-import {authBodyInterface} from '../interfaces/authBodyInterface';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {loginBodyInterface, registerBodyInterface} from '../interfaces/authBodyInterface';
+import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {ProfileInfo, ProfileInfoResponse} from '../interfaces/profileInfoResponse';
+import {ProfileInfoResponse} from '../interfaces/profileInfoResponse';
 import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
 import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
 import {BasicResponse} from '../interfaces/basicResponse';
 import {authResponseInterface} from '../pages/login-page/login-page.component';
+import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
+
+export interface userProfileInterface {
+  email:string,
+  first_name:string
+  id:number
+  last_name:string,
+  picture:null
+}
 
 @Injectable({
   providedIn: 'root'
 })
-
-
-
 export class ApiUrlsService {
 
   BASE_URL = 'api/v2/'
@@ -34,15 +40,17 @@ export class ApiUrlsService {
   constructor(private _httpClient: HttpClient) { }
 
   authApi = {
-    login: (body:authBodyInterface) => {
+    login: (body:loginBodyInterface) => {
         return this._httpClient.post<authResponseInterface>(`${this.BASE_URL}auth/login/`,body)
+    },
+    register:(body:registerBodyInterface) => {
+      return this._httpClient.post<baseAuthResponseInterface>(`${this.BASE_URL}auth/register/`,body)
     }
   }
 
   profileApi = {
-    getUserProfileInformation : () :Observable<ProfileInfoResponse> =>  {
-    // ,this.tokenInHeader
-      return this._httpClient.get<ProfileInfoResponse>(`${this.BASE_URL}user-info`)
+    getUserProfileInformation : () :Observable<userProfileInterface> => {
+      return this._httpClient.get<userProfileInterface>(`${this.BASE_URL}users/me/`)
     },
     setUserData: (body: string): Observable<SettedUserInfoResponse> => {
       return this._httpClient.put<SettedUserInfoResponse>(`${this.BASE_URL}user-info/set-data`, body);

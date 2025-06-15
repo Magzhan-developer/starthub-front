@@ -127,7 +127,7 @@ export class ProfileComponent implements OnInit{
   ngOnInit() {
     this.isLoadingPage = true
     this.headerAddRemoveStyleWhenPageLoading('add')
-    this.reloadProfileData()
+    // this.reloadProfileData()
     this.getUserProjects()
     if (!this.isFormActive) {
       this.profileForm.disable();
@@ -136,28 +136,28 @@ export class ProfileComponent implements OnInit{
     }
   }
 
-  reloadProfileData(){
-    this._urlService.profileApi.getUserProfileInformation().subscribe({
-      next: (res:ProfileInfoResponse) => {
-        if(res?.response_code === 'SUCCESS'  && res.data){
-          this.userInfo = res.data
-          Object.keys(res.data).forEach(item => {
-            this.profileForm.patchValue({[item as keyof typeof res.data]:res?.data?.[item as keyof typeof res.data] })
-          })
-          if (!res.data.user_description || !res.data.user_fullName || !res.data.user_phoneNumber){
-            this.isUserProfileConfigured = false
-          }
-        }
-        this.headerAddRemoveStyleWhenPageLoading('remove')
-        this.isLoadingPage = false
-      },
-      error:(err) => {
-        console.error('Ошибка при загрузке профиля:',err)
-        this.headerAddRemoveStyleWhenPageLoading('remove')
-        this.isLoadingPage = false
-      }
-    })
-  }
+  // reloadProfileData(){
+  //   this._urlService.profileApi.getUserProfileInformation().subscribe({
+  //     next: (res:ProfileInfoResponse) => {
+  //       if(res?.response_code === 'SUCCESS'  && res.data){
+  //         this.userInfo = res.data
+  //         Object.keys(res.data).forEach(item => {
+  //           this.profileForm.patchValue({[item as keyof typeof res.data]:res?.data?.[item as keyof typeof res.data] })
+  //         })
+  //         if (!res.data.user_description || !res.data.user_fullName || !res.data.user_phoneNumber){
+  //           this.isUserProfileConfigured = false
+  //         }
+  //       }
+  //       this.headerAddRemoveStyleWhenPageLoading('remove')
+  //       this.isLoadingPage = false
+  //     },
+  //     error:(err) => {
+  //       console.error('Ошибка при загрузке профиля:',err)
+  //       this.headerAddRemoveStyleWhenPageLoading('remove')
+  //       this.isLoadingPage = false
+  //     }
+  //   })
+  // }
 
   getUserProjects(){
     this._urlService.profileApi.getUserProjects().subscribe({

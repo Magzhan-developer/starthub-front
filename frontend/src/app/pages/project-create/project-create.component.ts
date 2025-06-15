@@ -226,7 +226,7 @@ export class ProjectCreateComponent {
           this.project = {
             title: '',
             description: '',
-            user_id: this.authService.getUserId() || 0,
+            user_id: 0,
             category: '',
             target_funds: 0,
             deadline: '',

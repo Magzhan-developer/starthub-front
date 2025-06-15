@@ -29,32 +29,32 @@ export class ProjectComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     const projectId = this.route.snapshot.paramMap.get('id');
-    this.loadProjectDetail(projectId || '');
+    // this.loadProjectDetail(projectId || '');
   }
 
-  loadProjectDetail(projectId: string): void {
-    window.scrollTo({top:0,behavior:'smooth'});
-    this.isLoadingPage = true
-    const extractedId = projectId.split('_')[2]
-    this.apiUrlsService.getProjectDetail(extractedId).subscribe({
-      next:(data) => {
-        this.project = data;
-        this.apiUrlsService.profileApi.getUserProfileInformation().subscribe( {
-          next:(res:ProfileInfoResponse) => {
-            if(data.user_full_name === res.data.user_fullName){
-              this.isCurrentUserAuthorOfProject = true;
-            }
-            this.isLoadingPage = false
-          }
-        })
-      },
-      error:(error) => {
-        console.error('Ошибка при загрузке данных проекта', error);
-        this.isLoadingPage = false
-      },
-    }
-    );
-  }
+  // loadProjectDetail(projectId: string): void {
+  //   window.scrollTo({top:0,behavior:'smooth'});
+  //   this.isLoadingPage = true
+  //   const extractedId = projectId.split('_')[2]
+  //   this.apiUrlsService.getProjectDetail(extractedId).subscribe({
+  //     next:(data) => {
+  //       this.project = data;
+  //       this.apiUrlsService.profileApi.getUserProfileInformation().subscribe( {
+  //         next:(res:ProfileInfoResponse) => {
+  //           if(data.user_full_name === res.data.user_fullName){
+  //             this.isCurrentUserAuthorOfProject = true;
+  //           }
+  //           this.isLoadingPage = false
+  //         }
+  //       })
+  //     },
+  //     error:(error) => {
+  //       console.error('Ошибка при загрузке данных проекта', error);
+  //       this.isLoadingPage = false
+  //     },
+  //   }
+  //   );
+  // }
 
   onDeleteProject(){
     const dialogModal = this.dialog.open(ProjectdeleteComponent,{

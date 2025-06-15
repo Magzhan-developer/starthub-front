@@ -1,25 +1,56 @@
-<div class="registerPage-container">
-  <div class="registerPage-content">
-    <div class="registerPage-leftContent">
-      <div class="withIconBlock">
-        <img src="assets/icons/startHub-icon.svg" alt="">
-        <span>{{'StartHub.kz'}}</span>
-      </div>
-      <form class="registerForm" [formGroup]="registerForm" (ngSubmit)="login()">
-        <div class="inputElem" *ngFor="let lbtRegistration of labelTextsRegistration">
-          <span>{{t(lbtRegistration.labelText)}}</span>
-          <input type="email" [type]="lbtRegistration.type" [formControlName]="lbtRegistration.frmCtrlName" [placeholder]="t(lbtRegistration.placeholderText)" [autocomplete]="lbtRegistration.type === 'email' ? 'email' : 'off'">
-        </div >
-        <button class="authBasicBtn">{{'Создать аккаунт'}}</button>
-        <div class="dontHaveAccountBlock">
-          <span>{{'Уже есть аккаунт?'}}</span>
-          <a href="/register">{{t('to_back')}}</a>
+<app-container-with-loader [loading]="loading">
+  <div class="registerPage-container">
+    <div class="registerPage-content">
+      <div @fadeSlideX class="registerPage-leftContent">
+        <div class="withIconBlock">
+          <img src="assets/icons/startHub-icon.svg" alt="">
+          <span>{{'StartHub.kz'}}</span>
         </div>
-      </form>
-    </div>
-    <div class="registerPage-rightContent">
-      <h1>{{'Рады видеть тебя здесь!'}}</h1>
-      <span>{{'Зарегистрируйся и стань частью нашей дружелюбной и умной команды.'}}</span>
+        <form class="registerForm" [formGroup]="registerForm" (ngSubmit)="login()">
+          <div class="inputElem" *ngFor="let lbtRegistration of labelTextsRegistration">
+            <span>{{t(lbtRegistration.labelText)}}</span>
+            <div class="password-container">
+              <input [type]="getInputType(lbtRegistration.frmCtrlName, lbtRegistration.type)"
+                     [formControlName]="lbtRegistration.frmCtrlName"
+                     [placeholder]="t(lbtRegistration.placeholderText)"
+                     [autocomplete]="lbtRegistration.type === 'email' ? 'email' : 'off'">
+              <button *ngIf="['repeatPasswordRegister','passwordRegister'].includes(lbtRegistration.frmCtrlName)" type="button" (click)="togglePassword(lbtRegistration)" class="toggle-btn">
+                <fa-icon [icon]="getEyeIcon(lbtRegistration.frmCtrlName)" style="font-size: 2vh;color: rgba(0,0,0,0.5)"></fa-icon>
+              </button>
+            </div>
+            <span
+              class="error"
+              *ngIf="lbtRegistration.frmCtrlName === 'emailRegister' &&
+                 isSubmitted &&
+                 registerForm.get('emailRegister')?.invalid">
+              {{ 'Введите корректный адрес электронной почты.' }}
+            </span>
+            <span
+              class="error"
+              *ngIf="lbtRegistration.frmCtrlName === 'passwordRegister' &&
+             isSubmitted &&
+             registerForm.get('passwordRegister')?.errors as errors">
+            {{'Пароль должен иметь длину от 6 до 64 символов и должен включатькак минимум\nодну строчную и одну заглавную букву и одну цифру.'}}
+          </span>
+            <span
+              class="error"
+              *ngIf="lbtRegistration.frmCtrlName === 'repeatPasswordRegister' &&
+                   isSubmitted &&
+                   registerForm.errors?.['passwordsMismatch']">
+            {{ 'Пароли не совпадают.' }}
+          </span>
+          </div>
+          <button class="authBasicBtn">{{'Создать аккаунт'}}</button>
+          <div class="dontHaveAccountBlock">
+            <span>{{'Уже есть аккаунт?'}}</span>
+            <a href="/register">{{t('to_back')}}</a>
+          </div>
+        </form>
+      </div>
+      <div @fadeSlideX class="registerPage-rightContent">
+        <h1>{{'Рады видеть тебя здесь!'}}</h1>
+        <span>{{'Зарегистрируйся и стань частью нашей дружелюбной и умной команды.'}}</span>
+      </div>
     </div>
   </div>
-</div>
+</app-container-with-loader>
