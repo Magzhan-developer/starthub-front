@@ -11,7 +11,6 @@ import {
 import {NgForOf, NgIf} from '@angular/common';
 import {appTranslator} from '../../../../../public/i18n/translocoExports';
 import {Router} from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
 import {faEye, faEyeSlash} from '@fortawesome/free-solid-svg-icons';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {animate, style, transition, trigger} from '@angular/animations';
@@ -155,8 +154,6 @@ export class RegisterComponent {
     const body = {
       email:this.registerForm.get('emailRegister')?.value,
       password:this.registerForm.get('passwordRegister')?.value,
-      last_name:'testov',
-      first_name:'test'
     }
     this.ApiUrlsService.authApi.register(body).subscribe({
       next:(res) => {
