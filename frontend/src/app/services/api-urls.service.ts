@@ -22,7 +22,7 @@ export interface userProfileInterface {
 })
 export class ApiUrlsService {
 
-  BASE_URL = 'api/v2/'
+  BASE_URL = 'http://starthub-api:8000/api/v2/'
   basicHeader = {
     headers:{
       'Content-Type': 'application/json'
