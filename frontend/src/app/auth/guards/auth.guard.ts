@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import {catchError, map, Observable, of } from 'rxjs';
+import {catchError, map, Observable, of, tap} from 'rxjs';
 import {AuthService} from '../auth.service';
 
 @Injectable({
@@ -19,16 +19,12 @@ export class AuthGuard implements CanActivate
   }
   canActivate(): Observable<boolean> {
     return this._authService.checkAuth().pipe(
-      map((isAuthenticated) => {
-        if (isAuthenticated) return true;
-        this._router.navigate(['/login']);
-        return false;
-      }),
-      catchError(() => {
-        this._router.navigate(['/login']);
-        return of(false);
+      tap((isAuthenticated) => {
+        if (!isAuthenticated) {
+          this._router.navigate(['/login']);
+        }
       })
-    )
+    );
   }
 
   // canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree

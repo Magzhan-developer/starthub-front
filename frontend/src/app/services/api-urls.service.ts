@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import {loginBodyInterface, registerBodyInterface} from '../interfaces/authBodyInterface';
 import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {ProfileInfoResponse} from '../interfaces/profileInfoResponse';
+import {catchError, map, Observable, of} from 'rxjs';
 import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
 import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
 import {BasicResponse} from '../interfaces/basicResponse';
 import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
+import {ServiceCommonConstants} from './service-common.constants';
 
 export interface userProfileInterface {
   email:string,
@@ -17,72 +17,83 @@ export interface userProfileInterface {
   picture:null
 }
 
+export interface checkAuthResponseInterface {
+  code:string,
+  details:string,
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class ApiUrlsService {
 
-  BASE_URL = 'http://starthub-api:8000/api/v2/'
-  basicHeader = {
-    headers:{
-      'Content-Type': 'application/json'
-    }
-  }
-
-  tokenInHeader = {
-    headers:{
-      'Authorization': 'Bearer '+ localStorage.getItem('accessToken')
-    }
-  }
-
-
+  private readonly BASIC_URL = `${ServiceCommonConstants.BASE_URL}`;
+  private readonly AUTH_URL = `${ServiceCommonConstants.AUTH_URL}`;
 
   constructor(private _httpClient: HttpClient) { }
 
   authApi = {
     login: (body:loginBodyInterface) => {
-        return this._httpClient.post<authResponseInterface>(`${this.BASE_URL}auth/login/`,body)
+        return this._httpClient.post<authResponseInterface>(`${this.AUTH_URL}login/`,body)
     },
     register:(body:registerBodyInterface) => {
-      return this._httpClient.post<baseAuthResponseInterface>(`${this.BASE_URL}auth/register/`,body)
+      return this._httpClient.post<baseAuthResponseInterface>(`${this.AUTH_URL}register/`,body)
+    },
+    checkAuth: (): Observable<boolean> => {
+      return this._httpClient.post<checkAuthResponseInterface>(
+        `${this.AUTH_URL}verify-access/`,
+        {},
+        { withCredentials: true }
+      ).pipe(
+        map((res: checkAuthResponseInterface) => {
+          // Здесь можно добавить условия, если по res.code нужно делать проверку
+          console.log('resres:',res)
+          return true;
+        }),
+        catchError((err) => {
+          // При ошибке считаем, что не авторизован
+          console.log('errerr:',err)
+          return of(false);
+        })
+      );
     }
-  }
+}
 
   profileApi = {
     getUserProfileInformation : () :Observable<userProfileInterface> => {
-      return this._httpClient.get<userProfileInterface>(`${this.BASE_URL}users/me/`)
+      return this._httpClient.get<userProfileInterface>(`${this.BASIC_URL}users/me/`)
     },
     setUserData: (body: string): Observable<SettedUserInfoResponse> => {
-      return this._httpClient.put<SettedUserInfoResponse>(`${this.BASE_URL}user-info/set-data`, body);
+      return this._httpClient.put<SettedUserInfoResponse>(`${this.BASIC_URL}user-info/set-data`, body);
     },
     getUserProjects:() => {
     // ,this.tokenInHeader
-      return this._httpClient.get<UserProjectsResponse>(`${this.BASE_URL}user-info/get-user-projects`);
+      return this._httpClient.get<UserProjectsResponse>(`${this.BASIC_URL}user-info/get-user-projects`);
     }
   }
 
   catalogApi = {
     getCatalogData : (params:any) => {
-      return this._httpClient.get(`${this.BASE_URL}api/catalog`,{params})
+      return this._httpClient.get(`${this.BASIC_URL}api/catalog`,{params})
     },
     deleteProjectById : (id:number) => {
-      return this._httpClient.delete<BasicResponse>(`${this.BASE_URL}api/projects/${id}`)
+      return this._httpClient.delete<BasicResponse>(`${this.BASIC_URL}api/projects/${id}`)
     }
   }
 
   createProject(projectData: any): Observable<any> {
-    return this._httpClient.post(`${this.BASE_URL}api/projects`, projectData);
+    return this._httpClient.post(`${this.BASIC_URL}api/projects`, projectData);
   }
 
   getProjects(): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASE_URL}api/projects`);
+    return this._httpClient.get<any>(`${this.BASIC_URL}api/projects`);
   }
 
   getProjectDetail(projectId: string): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASE_URL}api/projects/${projectId}`);
+    return this._httpClient.get<any>(`${this.BASIC_URL}api/projects/${projectId}`);
   }
 
   getNews(): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASE_URL}blog/get_news`);
+    return this._httpClient.get<any>(`${this.BASIC_URL}blog/get_news`);
   }
 }

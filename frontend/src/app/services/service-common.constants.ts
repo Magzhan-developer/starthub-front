@@ -1,0 +1,6 @@
+import {environment} from '../core/environments/environment';
+
+export class ServiceCommonConstants {
+  public static readonly BASE_URL = environment.apiUrl + 'api/v2/';
+  public static readonly AUTH_URL = environment.apiUrl + 'api/v2/auth/';
+}

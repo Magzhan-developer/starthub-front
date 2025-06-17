@@ -128,7 +128,7 @@ export class ProfileComponent implements OnInit{
     this.isLoadingPage = true
     this.headerAddRemoveStyleWhenPageLoading('add')
     // this.reloadProfileData()
-    this.getUserProjects()
+    // this.getUserProjects()
     if (!this.isFormActive) {
       this.profileForm.disable();
     } else {
