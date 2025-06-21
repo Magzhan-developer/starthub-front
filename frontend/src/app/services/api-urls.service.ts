@@ -20,6 +20,7 @@ export interface userProfileInterface {
 export interface checkAuthResponseInterface {
   code:string,
   details:string,
+  isAuthenticated:boolean
 }
 
 @Injectable({
@@ -39,23 +40,22 @@ export class ApiUrlsService {
     register:(body:registerBodyInterface) => {
       return this._httpClient.post<baseAuthResponseInterface>(`${this.AUTH_URL}register/`,body)
     },
-    checkAuth: (): Observable<boolean> => {
+    checkAuth: (): Observable<checkAuthResponseInterface> => {
       return this._httpClient.post<checkAuthResponseInterface>(
         `${this.AUTH_URL}verify-access/`,
         {},
         { withCredentials: true }
       ).pipe(
         map((res: checkAuthResponseInterface) => {
-          // Здесь можно добавить условия, если по res.code нужно делать проверку
-          console.log('resres:',res)
-          return true;
+          return {...res,isAuthenticated:true};
         }),
         catchError((err) => {
-          // При ошибке считаем, что не авторизован
-          console.log('errerr:',err)
-          return of(false);
+          return of({...err.error,isAuthenticated:false});
         })
       );
+    },
+    reissueAccess: () => {
+      return this._httpClient.post<checkAuthResponseInterface>(`${this.AUTH_URL}reissue-access/`,{},{withCredentials:true})
     }
 }
 

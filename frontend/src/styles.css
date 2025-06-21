@@ -19,15 +19,24 @@
     --white-blue-included-purple:#B2D0E3
 }
 
+.material-symbols-outlined {
+   font-variation-settings:
+     'FILL' 0,
+     'wght' 400,
+     'GRAD' 0,
+     'opsz' 24
+ }
+
 /* You can add global styles to this file, and also import other style files */
 
 
 body{
-  width: 100vw;
+  min-width: 100vw;
+  width: 100%;
   margin: 0 0;
   overflow-x: hidden;
   color: black;
-  height: auto;
+  height: 100%;
   min-height: 100vh;
 }
 
@@ -62,6 +71,7 @@ mat-icon {
 .basicFlex{
   display: flex;
   align-items: center;
+  color: white;
 }
 .jc-center{
   justify-content: center;

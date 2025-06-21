@@ -7,10 +7,13 @@ import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {Router} from '@angular/router';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import {FormsModule} from '@angular/forms';
+import {AuthService} from '../../auth/auth.service';
+import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'app-header',
-  imports: [TranslocoModule, NgForOf, MatMenu, MatButton, MatMenuItem, MatMenuTrigger, NgIf, MatIcon, MatIconButton, MatIconModule, NgClass, FormsModule],
+  imports: [TranslocoModule, NgForOf, MatMenu, MatButton, MatMenuItem, MatMenuTrigger, NgIf, MatIcon, MatIconButton, MatIconModule, NgClass, FormsModule, FaIconComponent],
   standalone:true,
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
@@ -58,13 +61,20 @@ export class HeaderComponent implements OnInit {
     }
   ]
   userFullName: string | undefined = ''
+  isUserLoggedIn  = false;
 
   constructor(private _router:Router,
-              private _urlService:ApiUrlsService,) {
+              private _urlService:ApiUrlsService,
+              private authService:AuthService) {
   }
   @HostListener('window:resize', ['$event'])
 
   ngOnInit() {
+    this.authService.checkAuth().subscribe({
+      next: data => {
+        this.isUserLoggedIn = data
+      }
+    })
     // this._urlService.profileApi.getUserProfileInformation().subscribe({
     //   next: (res:ProfileInfoResponse) => {
     //     if(res?.response_code === 'SUCCESS'  && res.data){
@@ -76,21 +86,6 @@ export class HeaderComponent implements OnInit {
     //   }
     // })
   }
-
-  checkTokenExpiration(){
-    const token = localStorage.getItem('accessToken');
-    if (!token) return false;
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const expTime = payload.exp * 1000;
-      return Date.now() <= expTime;
-    } catch (error) {
-      console.error("Ошибка декодирования токена:", error);
-      return false;
-    }
-  }
-
-  showAuthorizationModal = this.checkTokenExpiration()
 
   languageSwitcher($event:any){
     const currentLang = this.translocoService.getActiveLang();
@@ -108,4 +103,6 @@ export class HeaderComponent implements OnInit {
   navigateByUrl(url:string){
     this._router.navigate([url])
   }
+
+  protected readonly faUserCircle = faUserCircle;
 }

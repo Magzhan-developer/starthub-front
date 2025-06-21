@@ -1,12 +1,20 @@
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24
+}
+
 *{
   font-family: 'Manrope','Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   min-font-size: 16px;
 }
 
+
 header {
     padding: 15px 0;
     background-color: var(--black);
-
 }
 
 .header-container {
@@ -107,6 +115,7 @@ nav a.active {
 .auth-buttons {
     display: flex;
     gap: 10px;
+    align-items: center;
 }
 
 .btn {
@@ -234,5 +243,8 @@ input:checked+.radio-tile label {
 }
 
 @media (max-width: 576px) {
+  .logo-title{
+    display: none;
+  }
 
 }

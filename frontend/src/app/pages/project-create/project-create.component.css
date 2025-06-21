@@ -106,13 +106,20 @@ textarea{
   font-size: 1vw;
   color: rgba(255, 255, 255, 0.5);
 }
-.nextButton{
-  background: #6034FF;
-  color: white;
-  border-radius: 12px;
-  padding: 1vh 2vh;
-  align-self: end;
-  font-size: 1vw  ;
+
+.btnGroups{
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  justify-content: space-between;
+
+  button{
+    background: #6034FF;
+    color: white;
+    border-radius: 12px;
+    padding: 1vh 2vh;
+    font-size: 1vw;
+  }
 }
 
 .colModelBlock{

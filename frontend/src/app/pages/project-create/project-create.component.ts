@@ -19,6 +19,8 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faChevronCircleRight, faCirclePlus} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {NgxMaskDirective} from 'ngx-mask';
+import {MatDialog} from '@angular/material/dialog';
+import {AddTeamMemberDialogComponent} from './add-team-member-dialog/add-team-member-dialog.component';
 
 interface collectionModel{
   collectionModelLabel:string,
@@ -48,7 +50,7 @@ interface CreateProjectFormModel {
 
 @Component({
   selector: 'app-project-create',
-  imports: [FormsModule, HttpClientModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective],
+  imports: [FormsModule,CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective],
   standalone:true,
   templateUrl: './project-create.component.html',
   styleUrl: './project-create.component.css',
@@ -85,7 +87,8 @@ export class ProjectCreateComponent {
   constructor(
     private authService: AuthService,
     private ApiUrlsService: ApiUrlsService,
-    private fb:FormBuilder
+    private fb:FormBuilder,
+    private dialog:MatDialog
   ) {
     this.createProjectForm = this.fb.group({
       projectName:['',[Validators.required,Validators.maxLength(256)]],
@@ -148,20 +151,37 @@ export class ProjectCreateComponent {
   ]
   currentDate = new Date()
 
-  nextStep(tabValue:string){
-    this.formSubmitted = true
-    if(tabValue === 'goalsOnSite'
-      && (
-        this.createProjectForm.get('projectName')?.hasError('required') ||
-        this.createProjectForm.get('projectDescription')?.hasError('required') ||
-        this.createProjectForm.get('projectCategory')?.hasError('required')
-      )
-    ){
-      this.createProjectForm.markAllAsTouched()
-      return
+  nextOrBack(btnType:string){
+    if(btnType === 'back'){
+      this.currentTab = this.currentTab === 'goalsOnSite' ? 'projectInfo' : 'goalsOnSite'
+    }else{
+      this.formSubmitted = true
+      if(this.currentTab === 'projectInfo'
+        && (
+          this.createProjectForm.get('projectName')?.hasError('required') ||
+          this.createProjectForm.get('projectDescription')?.hasError('required') ||
+          this.createProjectForm.get('projectCategory')?.hasError('required')
+        ) ||
+        this.currentTab === 'goalsOnSite' && (
+          this.createProjectForm.get('targetSum')?.hasError('required') ||
+          this.createProjectForm.get('projectDescription')?.hasError('required') ||
+          this.createProjectForm.get('projectCategory')?.hasError('required') ||
+          this.createProjectForm.get('projectCategory')?.hasError('required')
+        )
+      ){
+        this.createProjectForm.markAllAsTouched()
+        return
+      }
+      this.currentTab = this.currentTab === 'projectInfo' ? 'goalsOnSite' : this.currentTab === 'goalsOnSite' ? 'teamInfo' : 'teamInfo'
+
+      console.log('createProjectForm:',this.createProjectForm.value)
     }
-    this.currentTab = tabValue
-    console.log('createProjectFormValue:',this.createProjectForm.value)
+
+  }
+
+
+  sendToModeration(){
+    console.log('sending to the moderation!')
   }
 
 
@@ -200,8 +220,17 @@ export class ProjectCreateComponent {
         numericValue = Number(rawValue.slice(0,7))
       }
       const formatted = numericValue.toLocaleString('ru-RU');
-      control.setValue(`$${formatted}`, { emitEvent: false }); // чтобы не зациклить событие
+      control.setValue(`$${formatted}`, { emitEvent: false });
     }
+  }
+
+  addTeamMembers(){
+    this.dialog.open(AddTeamMemberDialogComponent,{
+      minWidth:'50vw',
+      data: {
+        tableData:this.createProjectForm.get('peopleInStartUp')?.value ?? []
+      }
+    })
   }
 
   createProject() {

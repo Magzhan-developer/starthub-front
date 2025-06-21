@@ -1,0 +1,25 @@
+<div class="addTeamMemberContainer">
+  <h2>{{'Добавление члена команды'}}</h2>
+  <table  mat-table [dataSource]="tableData" class="table mat-elevation-z8">
+    <ng-container *ngFor="let tableColumn of addTeamMemberColumns" [matColumnDef]="tableColumn.columnCode">
+      <th mat-header-cell *matHeaderCellDef class="table-header-item col-gen fs-16">{{ tableColumn.columnLabel }}
+      </th>
+      <td mat-cell *matCellDef="let element; let i = index" class="font-bold fs-16">
+        {{ tableColumn.columnCode === 'rowNumber' ? i + 1 : element[tableColumn.columnCode] }}
+      </td>
+      <td mat-cell *matCellDef="let element" class="font-bold fs-16">
+        {{element[tableColumn.columnCode]}}
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-data-row-style"></tr>
+    <ng-container *ngIf="tableData.length === 0">
+      <tr mat-row>
+        <td [attr.colspan]="displayedColumns.length" class="text-center py-4">
+          Нет данных
+        </td>
+      </tr>
+    </ng-container>
+
+  </table>
+</div>
