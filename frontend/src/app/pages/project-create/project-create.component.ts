@@ -2,7 +2,6 @@ import {Component, inject, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../auth/auth.service';
 import {ApiUrlsService} from '../../services/api-urls.service';
-import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
 import {
@@ -11,21 +10,33 @@ import {
   MatDatepickerModule,
   MatDatepickerToggle
 } from '@angular/material/datepicker';
-import {MatFormField, MatHint, MatInput, MatInputModule, MatLabel} from '@angular/material/input';
+import {MatInputModule, MatLabel} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatNativeDateModule} from '@angular/material/core';
 import {MatButtonModule} from '@angular/material/button';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faChevronCircleRight, faCirclePlus} from '@fortawesome/free-solid-svg-icons';
+import {faChevronCircleRight, faCirclePlus, faClose, faInfoCircle} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
-import {NgxMaskDirective} from 'ngx-mask';
+import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
 import {MatDialog} from '@angular/material/dialog';
-import {AddTeamMemberDialogComponent} from './add-team-member-dialog/add-team-member-dialog.component';
+import {NotificationService} from '../../components/notification/notification';
+import {
+  MatCell,
+  MatCellDef, MatColumnDef,
+  MatHeaderCell, MatHeaderCellDef,
+  MatHeaderRow,
+  MatHeaderRowDef,
+  MatRow,
+  MatRowDef, MatTable
+} from '@angular/material/table';
+import {v4 as uuidv4} from 'uuid';
+import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 
 interface collectionModel{
   collectionModelLabel:string,
   collectionModelDescription:string,
-  collectionModelCode:modelCodes
+  collectionModelCode:modelCodes,
+  funding_model_id:number
 }
 
 type modelCodes  = 'adaptable' | 'allIn'
@@ -48,9 +59,16 @@ interface CreateProjectFormModel {
   socialLinks: any[];     // уточните тип при необходимости
 }
 
+export interface teamMemberInfo {
+  first_name: string;
+  last_name: string;
+  description: string;
+  rowUUID:string
+}
+
 @Component({
   selector: 'app-project-create',
-  imports: [FormsModule,CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective],
+  imports: [FormsModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective, MatCell, MatCellDef, MatHeaderCell, MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef, MatTable, MatHeaderCellDef, MatColumnDef, ContainerWithLoaderComponent],
   standalone:true,
   templateUrl: './project-create.component.html',
   styleUrl: './project-create.component.css',
@@ -84,11 +102,14 @@ export class ProjectCreateComponent {
   createProjectForm!: FormGroup
   formSubmitted = false
   selectedCollectionModel?:collectionModel
+  businessPlanFileName!:string
+  formattedPhone!:string
   constructor(
     private authService: AuthService,
     private ApiUrlsService: ApiUrlsService,
     private fb:FormBuilder,
-    private dialog:MatDialog
+    private dialog:MatDialog,
+    private notification:NotificationService
   ) {
     this.createProjectForm = this.fb.group({
       projectName:['',[Validators.required,Validators.maxLength(256)]],
@@ -99,33 +120,40 @@ export class ProjectCreateComponent {
       collectionModel:['',Validators.required],
       projectStage:['',Validators.required],
       companyName:['',Validators.required,Validators.maxLength(128)],
-      businessPlan:['',Validators.required],
+      businessPlan:[null,Validators.required],
       founderName:['',Validators.required,Validators.maxLength(256)],
       companyEstablishmentDate:['',Validators.required],
       companyBinIin:['',Validators.required,Validators.minLength(12),Validators.maxLength(12)],
-      contactNumber:['',Validators.required],
+      contactNumber:['', [
+        Validators.required,
+        Validators.pattern(/^\d{11}$/)
+      ]],
       peopleInStartUp:[[],Validators.required],
       socialLinks:[[],Validators.required]
     })
+    this.createProjectForm.get('companyName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderName')?.clearAsyncValidators();
   }
   collectionModels:collectionModel[] = [
     {
-      collectionModelLabel:'All in',
+      collectionModelLabel:'All In',
       collectionModelDescription:'"Всё или ничего" Как это работает? Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
-      collectionModelCode:'allIn'
+      collectionModelCode:'allIn',
+      funding_model_id:1
     },{
       collectionModelLabel:'Adaptable',
       collectionModelDescription:'"Гибкий" все пожертвования идут проекту, но при этом за наши услуги он по фиксированной цене платит)',
-      collectionModelCode:'adaptable'
+      collectionModelCode:'adaptable',
+      funding_model_id:2
     },
   ]
 
   projectCategories = [
-    { label: 'AI Tech', value: 'aiTech' },
-    { label: 'Smart City Tech', value: 'smartCityTech' },
-    { label: 'Green Tech', value: 'greenTech' },
-    { label: 'Industry 4.0', value: 'industry4.0' },
-    { label: 'FinTech', value: 'finTech' }
+    { label: 'AI Tech', value: 'aiTech',category_id:1},
+    { label: 'Smart City Tech', value: 'smartCityTech',category_id:2 },
+    { label: 'Green Tech', value: 'greenTech' ,category_id:3},
+    { label: 'Industry 4.0', value: 'industry4.0' ,category_id:4},
+    { label: 'FinTech', value: 'finTech' ,category_id:5}
   ];
   today = new Date()
   project = {
@@ -136,6 +164,25 @@ export class ProjectCreateComponent {
     target_funds: 0,
     deadline: '',
   };
+
+  projectStages = [
+    {
+      projectStageId:1,
+      projectStageLabel:'Idea'
+    },{
+      projectStageId:2,
+      projectStageLabel:'Validation'
+    },{
+      projectStageId:3,
+      projectStageLabel:'Prototype'
+    },{
+      projectStageId:4,
+      projectStageLabel:'MVP'
+    },{
+      projectStageId:5,
+      projectStageLabel:'Scale'
+    },
+  ]
   currentTab = 'projectInfo'
   createProjectTabs = [
     {
@@ -150,6 +197,24 @@ export class ProjectCreateComponent {
     },
   ]
   currentDate = new Date()
+  addTeamMemberColumns = [
+    {
+      columnCode:'rowNumber',
+      columnLabel:'№'
+    },{
+      columnCode:'first_name',
+      columnLabel:'Имя'
+    },{
+      columnCode:'last_name',
+      columnLabel:'Фамилия'
+    },{
+      columnCode:'description',
+      columnLabel:'Должность'
+    },
+  ];
+  displayedColumns = ['rowNumber','first_name','last_name','description']
+  tableData:teamMemberInfo[] = [];
+  loadingCreateProjectRequest = false
 
   nextOrBack(btnType:string){
     if(btnType === 'back'){
@@ -179,11 +244,131 @@ export class ProjectCreateComponent {
 
   }
 
-
-  sendToModeration(){
-    console.log('sending to the moderation!')
+  addNewRow(){
+    this.tableData = [...this.tableData,{
+      first_name: '',
+      last_name: '',
+      description: '',
+      rowUUID: this.getUuidValue(),
+    }];
+    console.log('peopleInStartUp:',this.tableData)
   }
 
+  getUuidValue(){
+    return  uuidv4().slice(0,12);
+  }
+  inputValueSet(element:teamMemberInfo,event:any){
+    const columnCode = event.target.name.split(':')[0] as keyof teamMemberInfo;
+    let foundedElem = this.tableData.find(elem => elem.rowUUID === element.rowUUID)
+    if (foundedElem) {
+      foundedElem[columnCode] = event.target.value;
+    }
+  }
+
+
+  sendToModeration(){
+    if(this.createProjectForm.invalid){
+      this.createProjectForm.markAllAsTouched()
+      return
+    }
+    this.loadingCreateProjectRequest = true
+    const data  = {
+      project:{
+        name:this.createProjectForm.value.projectName,
+        description:this.createProjectForm.value.projectDescription,
+        category_id:Number(this.createProjectForm.value.projectCategory),
+        funding_model_id:this.createProjectForm.value.collectionModel,
+        stage:this.createProjectForm.value.projectStage,
+        goal_sum:Number(this.createProjectForm.value.targetSum.split('$')[1].replace(/\s/g, '')),
+        deadline:this.formatDate(this.createProjectForm.value.collectionPeriod),
+        social_links:{},
+        phone_number:'+' + this.createProjectForm.value.contactNumber,
+      },
+      project_plan:this.createProjectForm.value.businessPlan,
+      team_members:this.filterTableData(),
+      company:{
+        name:this.createProjectForm.value.companyName,
+        description:'',
+        country_code:'KZ',
+        business_id:this.createProjectForm.value.companyBinIin,
+        established_date:this.formatDate(this.createProjectForm.value.companyEstablishmentDate),
+      },
+      company_founder:{
+        first_name:this.createProjectForm.value.founderName.split(' ')[0],
+        last_name:this.createProjectForm.value.founderName.split(' ')[1],
+        description:''
+      }
+    }
+
+    const formData = new FormData();
+    for (const key in data as Record<string, any>) {
+      const value = data[key as keyof typeof data];
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else if (Array.isArray(value) || typeof value === 'object') {
+        formData.append(key, JSON.stringify(value));
+      } else {
+        formData.append(key, String(value));
+      }
+    }
+
+    this.ApiUrlsService.project.createProject(formData).subscribe({
+      next:(res) => {
+        console.log('createProject res:',res)
+        this.notification.success({successDescription:''})
+        this.loadingCreateProjectRequest = false
+      },
+      error:(err) => {
+        console.log('createProject err:',err)
+        this.notification.errorNotif({errorDescription:''})
+        this.loadingCreateProjectRequest = false
+      }
+    })
+
+  }
+
+  filterTableData(){
+    return this.tableData.map(elem => {
+      return {first_name:elem.first_name,last_name:elem.last_name,description:elem.description}
+    })
+  }
+
+  formatDate(dateString:string){
+    const date = new Date(dateString);
+    const formatted = date.toISOString().split('T')[0];
+    return formatted;
+  }
+
+  onPhoneInput(event: any): void {
+    const inputElement = event.target as HTMLInputElement;
+    let digits = inputElement.value.replace(/\D/g, '');
+
+    // Удаляем всё, кроме первых 11 цифр
+    if (digits.startsWith('7')) {
+      digits = digits.slice(1);
+    }
+    digits = digits.slice(0, 10); // без учёта +7
+
+    let formatted = '+7';
+
+    if (digits.length > 0) {
+      formatted += ` (${digits.slice(0, 3)}`;
+    }
+    if (digits.length >= 3) {
+      formatted += `) ${digits.slice(3, 6)}`;
+    }
+    if (digits.length >= 6) {
+      formatted += ` - ${digits.slice(6, 8)}`;
+    }
+    if (digits.length >= 8) {
+      formatted += ` - ${digits.slice(8, 10)}`;
+    }
+
+    this.formattedPhone = formatted;
+
+    // Записываем только цифры, включая 7
+    this.createProjectForm.get('contactNumber')?.setValue('7' + digits);
+  }
 
   collectionDateFilter(date:Date | null){
     let today = new Date()
@@ -192,45 +377,99 @@ export class ProjectCreateComponent {
   }
 
 
-  selectModel(modelCode:modelCodes){
-    this.createProjectForm.get('collectionModel')?.setValue(modelCode);
-    this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.collectionModelCode === modelCode)
+  selectModel(funding_model_id:number){
+    this.createProjectForm.get('collectionModel')?.setValue(funding_model_id);
+    this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.funding_model_id === funding_model_id)
   }
 
-  onInputValueChange(formControlName:keyof CreateProjectFormModel,$event:any){
+  onInputValueChange(formControlName: keyof CreateProjectFormModel, $event: any): void {
     const control = this.createProjectForm.get(formControlName);
+    if (!control) return;
+    const inputElement = $event?.target as HTMLInputElement | null;
 
-    if (formControlName === 'targetSum' && control) {
-
+    if (formControlName === 'targetSum') {
       const prevValue = control.value;
       let rawValue = String(prevValue).replace(/[^0-9]/g, '');
-      const inputElement = $event?.target as HTMLInputElement | null;
       if (inputElement) {
         rawValue = inputElement.value.replace(/[^0-9]/g, '').replace(/^0+/, '');
       }
-
       if (!rawValue) {
-        control.setValue('');
+        control.setValue('', { emitEvent: false });
         return;
       }
-
       let numericValue = Number(rawValue);
-
       if (numericValue > 10_000_000) {
-        numericValue = Number(rawValue.slice(0,7))
+        numericValue = Number(rawValue.slice(0, 7));
       }
+
       const formatted = numericValue.toLocaleString('ru-RU');
       control.setValue(`$${formatted}`, { emitEvent: false });
+
+    } else if (formControlName === 'companyBinIin') {
+      let rawValue = '';
+      if (inputElement) {
+        rawValue = inputElement.value.replace(/[^0-9]/g, '');
+        rawValue = rawValue.slice(0, 12);
+        control.clearAsyncValidators();
+        control.setValue(rawValue, { emitEvent: false });
+      }
     }
   }
 
-  addTeamMembers(){
-    this.dialog.open(AddTeamMemberDialogComponent,{
-      minWidth:'50vw',
-      data: {
-        tableData:this.createProjectForm.get('peopleInStartUp')?.value ?? []
+  onFileSelected(event: any) {
+    const input = event.target as HTMLInputElement;
+    const file = input?.files?.[0];
+
+    this.businessPlanFileName = file?.name ?? '';
+
+    if (!file) return;
+
+    this.checkIfPDF(file).then(isPDF => {
+      if (isPDF) {
+        this.createProjectForm.get('businessPlan')?.setValue(file)
+      } else {
+        console.log('Не PDF');
+        this.notification.warning({
+          warningDescription:'onlyPdfAllowed'
+        })
       }
-    })
+    });
+  }
+
+  clearBusinessPlan(){
+    this.createProjectForm.get('businessPlan')?.setValue(null)
+  }
+
+  openFileInNewWindow(){
+    const file = this.createProjectForm.get('businessPlan')?.value;
+
+    if (file instanceof File) {
+      const fileURL = URL.createObjectURL(file);
+      window.open(fileURL, '_blank');
+    } else if (typeof file === 'string') {
+      window.open(file, '_blank');
+    } else {
+      this.notification.errorNotif({
+        errorDescription:'unableToOpenFile'
+      })
+      console.warn('Нечего открывать — файл отсутствует или невалидный');
+    }
+  }
+
+  checkIfPDF(file: File): Promise<boolean> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      const blob = file.slice(0, 4);
+      reader.onloadend = () => {
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
+        const header = String.fromCharCode(...arr);
+        resolve(header === '%PDF');
+      };
+      reader.onerror = () => {
+        reject(reader.error);
+      };
+      reader.readAsArrayBuffer(blob);
+    });
   }
 
   createProject() {
@@ -274,4 +513,6 @@ export class ProjectCreateComponent {
 
   protected readonly faChevronCircleRight = faChevronCircleRight;
   protected readonly faCirclePlus = faCirclePlus;
+  protected readonly faInfoCircle = faInfoCircle;
+  protected readonly faClose = faClose;
 }

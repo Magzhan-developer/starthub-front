@@ -175,6 +175,7 @@
   "ecology_description": "Табиғаттың қорғауына арналған жобалар",
   "social": "Қоғамдық жобалар",
   "social_description": "Қоғамдық жобалар",
+  "success_project_creation": "Жоба сәтті құрылды!",
 
   "view_profile": "Тіркемені көру",
   "log_out": "Шығу",
@@ -198,6 +199,9 @@
   "minimum": "кем дегенде",
   "symbols": "символ",
   "passwords_do_not_match": "Құпия сөздер сәйкес келмейді!",
+  "onlyPdfAllowed": "Тек ғана PDF файл жүктеңіз!",
+  "title_warning": "Ескерту",
+  "unableToOpenFile": "Файлды ашу мүмкін емес!",
 
   "edit": "Профильді өңдеу",
   "save_btn": "Сақтау",

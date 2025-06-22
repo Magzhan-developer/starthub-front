@@ -186,7 +186,9 @@
   "minimum": "минимум",
   "symbols": "символов",
   "passwords_do_not_match": "Пароли не совпадают",
-
+  "onlyPdfAllowed": "Загружайте только PDF файл!",
+  "title_warning": "Предупреждение",
+  "unableToOpenFile": "Невозможно открыть файл!",
 
   "edit": "Редактировать профиля",
   "save_btn": "Сохранить",
@@ -197,7 +199,7 @@
   "update": "Обновить",
   "statistics": "Статистика",
   "incorrect_phoneNumber_format": "Некорректный формат номера телефона",
-
+  "success_project_creation": "Проект успешно был создан",
 
   "about_project": "О проекте",
   "goals_and_tasks": "Цели и задачи",

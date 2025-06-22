@@ -11,7 +11,12 @@ import {TranslocoHttpLoader} from './core/transloco.loader';
 import {RequestHeadersInterceptor} from './interceptors/RequestHeadersInterceptor';
 import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
-import {provideNgxMask} from 'ngx-mask';
+import {NgxMaskOptions, provideEnvironmentNgxMask, provideNgxMask} from 'ngx-mask';
+
+const maskConfig: NgxMaskOptions = {
+  showMaskTyped: true,
+  // clearIfNotMatch: true,
+};
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
@@ -39,6 +44,6 @@ export const appConfig: ApplicationConfig = {
       provide:MAT_DATE_LOCALE,
       useValue:'ru-RU'
     },
-    provideNgxMask()
+    provideNgxMask(maskConfig)
   ]
 };

@@ -2,10 +2,11 @@ import {Component, OnInit} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {CommonModule} from '@angular/common';
 import {TranslocoService} from '@ngneat/transloco';
+import {NgxMaskDirective, NgxMaskPipe} from 'ngx-mask';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,CommonModule],
+  imports: [RouterOutlet,CommonModule,NgxMaskDirective,NgxMaskPipe],
   standalone:true,
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'

@@ -30,6 +30,8 @@ export class ApiUrlsService {
 
   private readonly BASIC_URL = `${ServiceCommonConstants.BASE_URL}`;
   private readonly AUTH_URL = `${ServiceCommonConstants.AUTH_URL}`;
+  private readonly PROJECT_URL = `${ServiceCommonConstants.PROJECT_URL}`;
+
 
   constructor(private _httpClient: HttpClient) { }
 
@@ -79,6 +81,13 @@ export class ApiUrlsService {
     deleteProjectById : (id:number) => {
       return this._httpClient.delete<BasicResponse>(`${this.BASIC_URL}api/projects/${id}`)
     }
+  }
+
+  project = {
+    createProject : (body:any) => {
+      return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
+    }
+
   }
 
   createProject(projectData: any): Observable<any> {
