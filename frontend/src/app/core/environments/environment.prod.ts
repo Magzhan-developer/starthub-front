@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8001/',
+  apiUrl: 'http://46.149.69.209:8083/',
   locales: ['kk', 'ru', 'en'],
   defaultLocale: 'ru',
 }
