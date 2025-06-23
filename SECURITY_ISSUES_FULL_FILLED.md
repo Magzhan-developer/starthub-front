@@ -1272,3 +1272,206 @@ this.filteredFAQItems = [...this.faqItems]
 ```
 
 
+## 40 - [home.component.html]
+
+### Проблема 1: Использование относительных ссылок без проверки
+
+```html
+<a href="../catalog" class="btn btn-primary">{{t('explore')}}</a>
+<a href="../about" class="btn btn-secondary">{{t('learn_more')}}</a>
+<a href="../create-project" class="btn btn-primary">{{t('create_project_btn')}}</a>
+```
+
+**Риск:** 
+отсутствие проверки приводит к уязвимости при динамической генерации ссылок (например, если href будет параметром). Это может привести к переходам на небезопасные URL или javascript:-вызовам.
+
+**Решение:** 
+использовать Angular Router ([routerLink]) вместо href:
+
+```html
+<a [routerLink]="['/catalog']" class="btn btn-primary">{{t('explore')}}</a>
+```
+
+### Проблема 2: Вывод иконок и путей к изображениям из переменных
+
+```html
+<img [src]="'assets/icons/' + ourMissionIcons.iconPath" ...>
+<img [src]="'assets/icons/' + img.categoryIconPath" ...>
+<img [src]="'assets/icons/' + wealthItem.wealthIconPath" ...>
+```
+
+**Риск:**
+при неправильных или внешне внедрённых значениях возможна подмена изображения, XSS или загрузка внешних ресурсов.
+
+**Решение:**
+
+Ограничить значения iconPath и categoryIconPath whitelisted-массивом.
+
+Добавить метод isSafeAssetPath():
+
+```ts
+isSafeAssetPath(path: string): boolean {
+  return path && !path.includes('..') && path.endsWith('.svg');
+}
+```
+
+3. Использовать *ngIf="isSafeAssetPath(...)" перед <img>:
+
+```html
+<img *ngIf="isSafeAssetPath(ourMissionIcons.iconPath)" [src]="'assets/icons/' + ourMissionIcons.iconPath">
+```
+
+### Проблема 3: Нет обработки пустых или невалидных данных
+
+```html
+<span>{{t(category.categoryDesc)}}</span>
+```
+
+**Риск:**
+если categoryDesc отсутствует или является техническим ключом, на экране отобразится нечитабельная строка.
+
+**Решение:**
+добавить проверку существования ключа и fallback:
+
+```html
+<span *ngIf="category.categoryDesc">{{ t(category.categoryDesc) }}</span>
+```
+
+### Проблема 4: innerWidth используется в шаблоне без защиты от SSR и безопасного определения
+
+```html
+[ngStyle]="(innerWidth <= 992 && ...)"
+```
+
+**Риск:**
+при server-side rendering (SSR) переменная innerWidth может отсутствовать или не иметь значения — это вызовет ошибку рендеринга.
+
+**Решение:**
+
+1. Проверять наличие значения:
+
+```ts
+innerWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
+```
+
+2. Или использовать Angular Renderer2 для получения размеров безопасно в ngOnInit.
+
+
+### Проблема 5: Отсутствует alt-текст у значимых изображений
+
+```html
+<img src="assets/icons/light-lamp.svg" alt="">
+```
+
+**Риск:**
+проблемы с доступностью (a11y) и SEO.
+
+**Решение:**
+использовать семантически корректный alt, или хотя бы описательный текст:
+
+```html
+<img src="assets/icons/light-lamp.svg" alt="Лампочка - символ идеи">
+```
+
+
+## 41 - [home.component.ts]
+
+### Проблема: Использование `window.innerWidth` напрямую
+
+```ts
+innerWidth: number = window.innerWidth;
+```
+
+**Риск:**
+1. Код не будет работать на сервере при SSR (server-side rendering), где window отсутствует.
+
+2. Это может вызвать ошибку рендера или краш на этапе компиляции.
+
+**Решение:**
+
+```ts
+innerWidth: number = typeof window !== 'undefined' ? window.innerWidth : 1200;
+```
+
+### Проблема 2: Использование wealthIconPath, iconPath и т. п. из необработанных данных
+
+```ts
+wealthIconPath:'support-icon.svg',
+categoryIconPath:'homepage-phone-icon1.svg',
+```
+
+**Риск:**
+При подмене или ошибке данных с сервера возможно внедрение ссылок на внешние или вредоносные ресурсы (XSS через img[src]).
+
+**Решение:**
+Добавить проверку "безопасности" пути перед использованием:
+
+```ts
+isSafeIconPath(path: string): boolean {
+  return typeof path === 'string' &&
+         path.startsWith('homepage-') || path.endsWith('-icon.svg');
+}
+```
+
+**В HTML использовать:**
+
+```html
+<img *ngIf="isSafeIconPath(wealthItem.wealthIconPath)" [src]="'assets/icons/' + wealthItem.wealthIconPath">
+```
+
+### Проблема 3: t(key: string) используется без проверки наличия ключа
+
+**Риск:**
+
+1. При отсутствии перевода будет выведен технический ключ (например, impact_description).
+
+2. Это ухудшает UX и делает сайт неготовым к частичным локализациям.
+
+**Решение:**
+Реализовать метод с fallback:
+
+```ts
+t = (key: string) => this.translocoService.translate(key) || '[нет перевода]';
+```
+
+### Проблема 4: Использование document напрямую в компоненте
+
+```ts
+protected readonly document = document;
+```
+
+**Риск:**
+Как и с window, это нарушит SSR (если он будет добавлен).
+
+Прямая работа с DOM считается bad practice в Angular.
+
+**Решение:**
+Использовать @Inject(DOCUMENT) из @angular/common:
+
+```ts
+import { DOCUMENT } from '@angular/common';
+constructor(@Inject(DOCUMENT) private document: Document) {}
+```
+
+### Проблема 5: Данные в categoriesList, wealthList, ourMissionIcons не валидируются
+
+**Риск:**
+Один неверный ключ, неправильный формат — и в шаблоне произойдёт ошибка.
+
+**Решение:**
+В ngOnInit или при получении данных выполнять валидацию:
+
+```ts
+this.categoriesList = this.categoriesList.filter(c => this.isValidCategory(c));
+
+isValidCategory(cat: any): boolean {
+  return cat && typeof cat.categoryName === 'string' && Array.isArray(cat.categoryIconPathArray);
+}
+```
+
+
+
+
+
+
+
