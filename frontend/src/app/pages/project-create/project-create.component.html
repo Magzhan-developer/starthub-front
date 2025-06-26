@@ -197,6 +197,12 @@
         <button *ngIf="['teamInfo','goalsOnSite'].includes(currentTab)" (click)="nextOrBack('back')">{{'Назад'}}</button>
         <button class="nextButton" (click)="sendToModeration()" [disabled]="createProjectForm.invalid || tableData.length === 0 || !createProjectForm.value.businessPlan" [ngStyle]="createProjectForm.invalid || tableData.length === 0 || !createProjectForm.value.businessPlan ? {'background':'rgba(128,128,128,0.6)','color':'black'} : {'background':'#6034FF','color':'white'}">{{'Отправить на модерацию'}}</button>
       </div>
+      <pre>
+  invalid: {{ createProjectForm.invalid }}
+        table empty: {{ tableData.length === 0 }}
+        businessPlan empty: {{ !createProjectForm.value.businessPlan }}
+</pre>
+      <pre>{{ createProjectForm.value | json }}</pre>
     </ng-container>
 
   </div>
