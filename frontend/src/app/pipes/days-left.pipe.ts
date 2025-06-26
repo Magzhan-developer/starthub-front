@@ -11,6 +11,6 @@ export class DaysLeftPipe implements PipeTransform {
     today.setHours(0, 0, 0, 0);
     endDate.setHours(0, 0, 0, 0);
     const diffDays = Math.ceil((endDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    return diffDays >= 0 ? `Осталось ${diffDays} дней` : `Дедлайн прошёл ${Math.abs(diffDays)} дней назад`;
+    return diffDays >= 0 ?  `Осталось ${diffDays} ${diffDays === 1 ? 'день' : diffDays < 5 ? 'дня' : 'дней'}` : `Дедлайн прошёл ${Math.abs(diffDays)} дней назад`;
   }
 }
