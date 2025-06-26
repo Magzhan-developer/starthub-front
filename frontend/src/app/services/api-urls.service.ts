@@ -8,6 +8,7 @@ import {BasicResponse} from '../interfaces/basicResponse';
 import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
+import {projectInfo} from '../pages/project-catalog/project-catalog.component';
 
 export interface userProfileInterface {
   email:string,
@@ -31,6 +32,7 @@ export class ApiUrlsService {
   private readonly BASIC_URL = `${ServiceCommonConstants.BASE_URL}`;
   private readonly AUTH_URL = `${ServiceCommonConstants.AUTH_URL}`;
   private readonly PROJECT_URL = `${ServiceCommonConstants.PROJECT_URL}`;
+  private readonly COUNTRY_INFO_URL = `${ServiceCommonConstants.COUNTRY_INFO_URL}`;
 
 
   constructor(private _httpClient: HttpClient) { }
@@ -84,8 +86,14 @@ export class ApiUrlsService {
   }
 
   project = {
+    getProjects: () => {
+      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL)
+    },
     createProject : (body:any) => {
       return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
+    },
+    getCountryCode : () => {
+      return this._httpClient.get(this.COUNTRY_INFO_URL)
     }
 
   }

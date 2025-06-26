@@ -292,3 +292,13 @@ input[type="number"] {
 .fs-1vw{
   font-size: 1vw;
 }
+.mt-2vh{
+  margin-top: 2vh;
+}
+
+.ai-center{
+  align-items: center;
+}
+.jc-sb{
+  justify-content: space-between;
+}

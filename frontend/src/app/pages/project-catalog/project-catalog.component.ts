@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import { CommonModule } from '@angular/common';
 import {HttpClientModule, HttpParams} from '@angular/common/http';
@@ -10,18 +10,57 @@ import {ActivatedRoute, Router} from '@angular/router';
 import { RouterModule } from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
 import {catalogConstants} from '../../constants';
+import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
+import {SaveButtonComponent} from '../../components/ui/save-button/save-button.component';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faTimesCircle, faUserCircle} from '@fortawesome/free-solid-svg-icons';
+import { DaysLeftPipe } from '../../pipes/days-left.pipe';
+export interface projectInfo{
+  "id": number,
+  "name": string,
+  "slug": string,
+  "description": string,
+  "category": {
+    "id": number,
+    "name": string,
+    "slug": string
+  },
+  "company": {
+    "name": string,
+    "slug": string,
+    "founder": {
+      "name": string,
+      "surname": string,
+      "description": string
+    },
+    "country_code": string,
+    "business_id": string,
+    "established_date": string
+  },
+  "creator_id": number,
+  "funding_model": {
+    "id": number,
+    "name": string,
+    "slug": string
+  },
+  "goal_sum": number,
+  "current_sum": number,
+  "deadline": string,
+  "stage": string,
+  "projectImg":string
+}
 
 @Component({
   selector: 'app-project-catalog',
-  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule],
+  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent,DaysLeftPipe],
   standalone:true,
   templateUrl: './project-catalog.component.html',
   styleUrls: ['./project-catalog.component.css']
 })
-export class ProjectCatalogComponent {
+export class ProjectCatalogComponent implements OnInit{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  projects: any[] = [];
+  projects:projectInfo[] = [];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
   categoriesList = [
@@ -72,25 +111,21 @@ export class ProjectCatalogComponent {
       })
   }
 
-  // ngOnInit(): void {
-  //   this.loadProjects();
-  // }
+  ngOnInit(): void {
+    this.loadProjects();
+  }
 
   loadProjects(): void {
     this.isLoadingProjects = true
-    this.ApiUrlsService.getProjects().subscribe(
-      (data) => {
-        this.projects = data.projects;
+    this.ApiUrlsService.project.getProjects().subscribe({
+      next:data => {
+        this.projects = data
         this.isLoadingProjects = false
       },
-      (error) => {
-        this.isLoadingProjects = false
-        console.error('Ошибка при загрузке проектов', error);
-      },
-      () => {
+      error: error => {
         this.isLoadingProjects = false
       }
-    );
+    })
   }
 
   writeToQueryParams(){
@@ -165,4 +200,5 @@ export class ProjectCatalogComponent {
     console.log('filterForm:',this.filterForm.value)
   }
 
+  protected readonly faUserCircle = faUserCircle;
 }

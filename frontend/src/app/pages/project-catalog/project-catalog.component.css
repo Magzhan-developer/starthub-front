@@ -1,3 +1,7 @@
+*{
+  color: white;
+}
+
 ::ng-deep .mat-mdc-form-field-type-mat-select:not(.mat-form-field-disabled) .mat-mdc-text-field-wrapper{
   background-color: transparent;
   border: 2px solid white;
@@ -79,6 +83,63 @@
   }
 }
 
+.founded-projects{
+  padding: 5vh 5vw;
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: repeat(3,1fr);
+}
+.project-card{
+  display: flex;
+  flex-direction: column;
+  border-radius: 1vw;
+  padding: 2vh 1vw;
+  transition: background-color 0.4s ease;
+  height: fit-content;
+  .projectImg{
+    width: 100%;
+  }
+
+  &:hover{
+    background-color:rgba(128,128,128,0.2);
+  }
+}
+
+
+.project-card-title{
+  padding: 0 1vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2{
+    font-size: 2vw;
+  }
+}
+
+.progress-line{
+  border-radius: 5px;
+  background-color: #A1A1AA;
+  padding: 3px 0;
+  width: 100%;
+}
+.ostalosDney{
+  display: flex;
+  gap: 5px;
+  align-items: center;
+
+  img{
+    width: 1vw;
+    aspect-ratio: 1/1;
+  }
+}
+
+.shareBtn{
+  padding: 1vh 1vw;
+  color: black;
+  background-color: white;
+  border-radius: 0.6vw;
+}
 
 
 /* Адаптивность */

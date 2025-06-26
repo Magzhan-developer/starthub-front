@@ -31,6 +31,8 @@ import {
 } from '@angular/material/table';
 import {v4 as uuidv4} from 'uuid';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
+import {Router} from '@angular/router';
+import {projectCreateErrorCodes} from '../../error-codes';
 
 interface collectionModel{
   collectionModelLabel:string,
@@ -51,19 +53,20 @@ interface CreateProjectFormModel {
   projectStage: string;
   companyName: string;
   businessPlan: string;
-  founderName: string;
+  founderFirstName:string,
+  founderSecondName:string,
   companyEstablishmentDate: string;
   companyBinIin: string;
   contactNumber: string;
-  peopleInStartUp: any[]; // уточните тип при необходимости
-  socialLinks: any[];     // уточните тип при необходимости
+  peopleInStartUp: any[];
+  socialLinks: any[];
 }
 
 export interface teamMemberInfo {
   first_name: string;
   last_name: string;
   description: string;
-  rowUUID:string
+  rowUUID:string,
 }
 
 @Component({
@@ -105,14 +108,13 @@ export class ProjectCreateComponent {
   businessPlanFileName!:string
   formattedPhone!:string
   constructor(
-    private authService: AuthService,
     private ApiUrlsService: ApiUrlsService,
     private fb:FormBuilder,
-    private dialog:MatDialog,
-    private notification:NotificationService
+    private notification:NotificationService,
+    private _router:Router
   ) {
     this.createProjectForm = this.fb.group({
-      projectName:['',[Validators.required,Validators.maxLength(256)]],
+      projectName:['',[Validators.required,Validators.maxLength(255)]],
       projectDescription:['',[Validators.required,Validators.maxLength(256)]],
       projectCategory:['',Validators.required],
       targetSum:['',Validators.required],
@@ -121,7 +123,8 @@ export class ProjectCreateComponent {
       projectStage:['',Validators.required],
       companyName:['',Validators.required,Validators.maxLength(128)],
       businessPlan:[null,Validators.required],
-      founderName:['',Validators.required,Validators.maxLength(256)],
+      founderFirstName:['',Validators.required,Validators.maxLength(50)],
+      founderSecondName:['',Validators.required,Validators.maxLength(50)],
       companyEstablishmentDate:['',Validators.required],
       companyBinIin:['',Validators.required,Validators.minLength(12),Validators.maxLength(12)],
       contactNumber:['', [
@@ -133,6 +136,8 @@ export class ProjectCreateComponent {
     })
     this.createProjectForm.get('companyName')?.clearAsyncValidators();
     this.createProjectForm.get('founderName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderFirstName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderSecondName')?.clearAsyncValidators();
   }
   collectionModels:collectionModel[] = [
     {
@@ -251,17 +256,22 @@ export class ProjectCreateComponent {
       description: '',
       rowUUID: this.getUuidValue(),
     }];
-    console.log('peopleInStartUp:',this.tableData)
   }
 
   getUuidValue(){
     return  uuidv4().slice(0,12);
   }
-  inputValueSet(element:teamMemberInfo,event:any){
-    const columnCode = event.target.name.split(':')[0] as keyof teamMemberInfo;
-    let foundedElem = this.tableData.find(elem => elem.rowUUID === element.rowUUID)
-    if (foundedElem) {
-      foundedElem[columnCode] = event.target.value;
+  inputValueSet(
+    element: teamMemberInfo,
+    columnCode: string,
+    event: any
+  ) {
+    if (['first_name', 'last_name', 'description'].includes(columnCode)) {
+      const key = columnCode as keyof teamMemberInfo;
+      const foundedElem = this.tableData.find(elem => elem.rowUUID === element.rowUUID);
+      if (foundedElem) {
+        foundedElem[key] = event.target.value;
+      }
     }
   }
 
@@ -289,41 +299,55 @@ export class ProjectCreateComponent {
       company:{
         name:this.createProjectForm.value.companyName,
         description:'',
-        country_code:'KZ',
+        country_code:'',
         business_id:this.createProjectForm.value.companyBinIin,
         established_date:this.formatDate(this.createProjectForm.value.companyEstablishmentDate),
       },
       company_founder:{
-        first_name:this.createProjectForm.value.founderName.split(' ')[0],
-        last_name:this.createProjectForm.value.founderName.split(' ')[1],
+        first_name:this.createProjectForm.value.founderFirstName,
+        last_name:this.createProjectForm.value.founderSecondName,
         description:''
       }
     }
+    this.ApiUrlsService.project.getCountryCode().subscribe({
+      next: (dt: any) => {
+        console.log('getCountryCode:', dt);
+        data.company.country_code = dt.country_code;
 
-    const formData = new FormData();
-    for (const key in data as Record<string, any>) {
-      const value = data[key as keyof typeof data];
-      if (value instanceof File) {
-        formData.append(key, value);
-      } else if (Array.isArray(value) || typeof value === 'object') {
-        formData.append(key, JSON.stringify(value));
-      } else {
-        formData.append(key, String(value));
-      }
-    }
+        const formData = new FormData();
+        for (const key in data as Record<string, any>) {
+          const value = data[key as keyof typeof data];
+          if (value instanceof File) {
+            formData.append(key, value);
+          } else if (Array.isArray(value) || typeof value === 'object') {
+            formData.append(key, JSON.stringify(value));
+          } else {
+            formData.append(key, String(value));
+          }
+        }
 
-    this.ApiUrlsService.project.createProject(formData).subscribe({
-      next:(res) => {
-        console.log('createProject res:',res)
-        this.notification.success({successDescription:''})
-        this.loadingCreateProjectRequest = false
+        this.ApiUrlsService.project.createProject(formData).subscribe({
+          next: (res) => {
+            this.notification.success({ successDescription: 'projectCreateSuccess' });
+            this.loadingCreateProjectRequest = false;
+            this._router.navigate(['catalog'])
+          },
+          error: (err) => {
+            const foundedError = projectCreateErrorCodes.find(error => error.code === err.error.code)
+            if(foundedError){
+              this.notification.errorNotif({ errorDescription: foundedError.errorMsg })
+            }
+            this.loadingCreateProjectRequest = false;
+          }
+        });
       },
-      error:(err) => {
-        console.log('createProject err:',err)
-        this.notification.errorNotif({errorDescription:''})
+      error: () => {
+        this.notification.errorNotif({
+          errorDescription: 'projectCreateResponses.countryFindError'
+        });
         this.loadingCreateProjectRequest = false
       }
-    })
+    });
 
   }
 

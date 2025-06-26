@@ -102,6 +102,15 @@ textarea{
   font-size: 1.2vw;
   margin-bottom: 1vh;
 }
+.field-label-2{
+  font-size: 1vw;
+}
+
+.grid-2{
+  display: grid;
+  grid-template-columns: 1fr 6fr;
+}
+
 .nameLabel{
   font-size: 1vw;
   color: rgba(255, 255, 255, 0.5);

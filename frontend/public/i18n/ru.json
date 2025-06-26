@@ -309,6 +309,32 @@
       "phoneNumber": "Номер телефона",
       "personalInfo": "Личные данные"
     }
+  },
+
+  "projectCreateResponses" : {
+    "projectNameTooLong": "Название проекта слишком длинное",
+    "businessNumberAlreadyExists": "Номер бизнес-идентификатора уже существует",
+    "projectCategoryNotFound": "Категория проекта не найдена",
+    "fundingModelNotFound": "Модель финансирования не найдена",
+    "invalidProjectStage": "Недопустимая стадия проекта",
+    "negativeGoalSum": "Целевая сумма не может быть отрицательной",
+    "dateIsNotIsoFormat": "Дата указана не в формате ISO",
+    "disallowedSocialPlatform": "Запрещённая социальная платформа",
+    "invalidSocialLink": "Недопустимая ссылка на социальную сеть",
+    "jsonDecodeError": "Ошибка декодирования JSON",
+    "invalidPhoneNumber": "Недопустимый номер телефона",
+    "invalidDataType": "Недопустимый тип данных",
+    "missingRequiredField": "Отсутствует обязательное поле",
+    "notPdfFile": "Файл должен быть в формате PDF",
+    "emptyValueNotAllowed": "Пустое значение недопустимо",
+    "firstNameTooLong": "Слишком длинное имя",
+    "lastNameTooLong": "Слишком длинная фамилия",
+    "companyNameTooLong": "Слишком длинное название компании",
+    "invalidCountryCode": "Недопустимый код страны",
+    "dateInFutureNotAllowed": "Дата в будущем недопустима",
+    "countryNotFound": "Страна не найдена",
+    "countryFindError": "Ошибка при нахождении кода страны"
+
   }
 
 

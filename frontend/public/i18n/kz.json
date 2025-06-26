@@ -314,5 +314,30 @@
       "phoneNumber": "Телефон нөмірі",
       "personalInfo": "Жеке ақпарат"
     }
+  },
+
+  "projectCreateResponses" : {
+    "projectNameTooLong": "Жобаның атауы тым ұзын",
+    "businessNumberAlreadyExists": "Бұндай бизнес сәйкестендіру нөмірі бар",
+    "projectCategoryNotFound": "Жоба санаты табылмады",
+    "fundingModelNotFound": "Қаржыландыру моделі табылмады",
+    "invalidProjectStage": "Жобаның кезеңі дұрыс емес",
+    "negativeGoalSum": "Мақсат сомасы теріс болмауы керек",
+    "dateIsNotIsoFormat": "Күн ISO форматында емес",
+    "disallowedSocialPlatform": "Рұқсат етілмеген әлеуметтік платформа",
+    "invalidSocialLink": "Әлеуметтік желі сілтемесі дұрыс емес",
+    "jsonDecodeError": "JSON декодтау қатесі",
+    "invalidPhoneNumber": "Телефон нөмірі дұрыс емес",
+    "invalidDataType": "Дерек түрі жарамсыз",
+    "missingRequiredField": "Міндетті өріс толтырылмаған",
+    "notPdfFile": "Файл PDF форматында болуы керек",
+    "emptyValueNotAllowed": "Бос мәнге рұқсат етілмейді",
+    "firstNameTooLong": "Есім тым ұзын",
+    "lastNameTooLong": "Тегі тым ұзын",
+    "companyNameTooLong": "Компания атауы тым ұзын",
+    "invalidCountryCode": "Ел коды жарамсыз",
+    "dateInFutureNotAllowed": "Болашақ күнге рұқсат етілмейді",
+    "countryNotFound": "Ел табылмады",
+    "countryFindError": "Ел кодын анықтау кезінде қате пайда болды"
   }
 }

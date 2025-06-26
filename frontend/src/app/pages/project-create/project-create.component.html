@@ -11,7 +11,7 @@
         <div class="dsp-flex flex-directionColumn gap-10">
           <h3 class="field-label">{{'project_title' | transloco}}</h3>
           <span class="nameLabel">{{'Придумайте яркое и запоминающееся название'}}</span>
-          <input type="text" formControlName='projectName'>
+          <input type="text" formControlName='projectName' maxlength="255">
           <div *ngIf="formSubmitted && createProjectForm.get('projectName')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
         </div>
         <div>
@@ -118,15 +118,20 @@
             </div>
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
-            <h3 class="field-label">{{'Имя фаундера'}}</h3>
-            <input type="text" formControlName='founderName'>
+            <h3 class="field-label">{{'Данные фаундера'}}</h3>
+            <div class="dsp-flex gap-20 grid-2">
+              <h3 class="field-label-2">{{'Имя'}}</h3>
+              <input type="text" formControlName='founderFirstName' maxlength="50">
+              <h3 class="field-label-2">{{'Фамилия'}}</h3>
+              <input type="text" formControlName='founderSecondName' maxlength="50">
+            </div>
             <div *ngIf="formSubmitted && createProjectForm.get('founderName')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
           </div>
           <div class="dsp-flex flex-directionColumn gap-10">
             <h3 class="field-label">{{'Дата учереждения компании'}}</h3>
             <mat-form-field style="max-width: 60%">
               <mat-label style="color:#000;">{{'Выберите дату'}}</mat-label>
-              <input matInput [matDatepicker]="companyEstablishmentDatePicker" formControlName="companyEstablishmentDate">
+              <input matInput [matDatepicker]="companyEstablishmentDatePicker" [max]="currentDate" formControlName="companyEstablishmentDate">
               <mat-datepicker-toggle matIconSuffix [for]="companyEstablishmentDatePicker"></mat-datepicker-toggle>
               <mat-datepicker #companyEstablishmentDatePicker></mat-datepicker>
             </mat-form-field>
@@ -144,7 +149,7 @@
                   {{ i + 1 }}
                 </ng-container>
                 <ng-template #inputCell>
-                  <input type="text" [value]="element[tableColumn.columnCode]" (input)="inputValueSet(element,$event)" [name]="tableColumn.columnCode + ':' + getUuidValue()"/>
+                  <input type="text"  [value]="element[tableColumn.columnCode]" (input)="inputValueSet(element,tableColumn.columnCode,$event)"/>
                 </ng-template>
               </td>
             </ng-container>
@@ -190,7 +195,7 @@
       </form>
       <div class="btnGroups">
         <button *ngIf="['teamInfo','goalsOnSite'].includes(currentTab)" (click)="nextOrBack('back')">{{'Назад'}}</button>
-        <button class="nextButton" (click)="sendToModeration()" [disabled]="createProjectForm.invalid" [ngStyle]="createProjectForm.invalid ? {'background':'rgba(128,128,128,0.6)','color':'black'} : {'background':'#6034FF','color':'white'}">{{'Отправить на модерацию'}}</button>
+        <button class="nextButton" (click)="sendToModeration()" [disabled]="createProjectForm.invalid || tableData.length === 0 || !createProjectForm.value.businessPlan" [ngStyle]="createProjectForm.invalid || tableData.length === 0 || !createProjectForm.value.businessPlan ? {'background':'rgba(128,128,128,0.6)','color':'black'} : {'background':'#6034FF','color':'white'}">{{'Отправить на модерацию'}}</button>
       </div>
     </ng-container>
 
