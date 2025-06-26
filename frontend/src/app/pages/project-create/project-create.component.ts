@@ -131,8 +131,6 @@ export class ProjectCreateComponent {
         Validators.required,
         Validators.pattern(/^\d{11}$/)
       ]],
-      peopleInStartUp:[[],Validators.required],
-      socialLinks:[[],Validators.required]
     })
     this.createProjectForm.get('companyName')?.clearAsyncValidators();
     this.createProjectForm.get('founderName')?.clearAsyncValidators();
