@@ -126,7 +126,7 @@ export class ProjectCreateComponent {
       founderFirstName:['',Validators.required,Validators.maxLength(50)],
       founderSecondName:['',Validators.required,Validators.maxLength(50)],
       companyEstablishmentDate:['',Validators.required],
-      companyBinIin:['',Validators.required,Validators.minLength(12),Validators.maxLength(12)],
+      companyBinIin:['',Validators.required,Validators.maxLength(12)],
       contactNumber:['', [
         Validators.required,
         Validators.pattern(/^\d{11}$/)
@@ -336,6 +336,8 @@ export class ProjectCreateComponent {
             const foundedError = projectCreateErrorCodes.find(error => error.code === err.error.code)
             if(foundedError){
               this.notification.errorNotif({ errorDescription: foundedError.errorMsg })
+            }else{
+              this.notification.errorNotif({})
             }
             this.loadingCreateProjectRequest = false;
           }
