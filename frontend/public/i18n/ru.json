@@ -333,8 +333,8 @@
     "invalidCountryCode": "Недопустимый код страны",
     "dateInFutureNotAllowed": "Дата в будущем недопустима",
     "countryNotFound": "Страна не найдена",
-    "countryFindError": "Ошибка при нахождении кода страны"
-
+    "countryFindError": "Ошибка при нахождении кода страны",
+    "projectCreateSuccess": "Проект успешно создан!"
   }
 
 

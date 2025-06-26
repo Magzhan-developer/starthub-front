@@ -338,6 +338,7 @@
     "invalidCountryCode": "Ел коды жарамсыз",
     "dateInFutureNotAllowed": "Болашақ күнге рұқсат етілмейді",
     "countryNotFound": "Ел табылмады",
-    "countryFindError": "Ел кодын анықтау кезінде қате пайда болды"
+    "countryFindError": "Ел кодын анықтау кезінде қате пайда болды",
+    "projectCreateSuccess": "Жоба сәтті құрылды!"
   }
 }
