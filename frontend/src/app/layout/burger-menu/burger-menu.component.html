@@ -1,0 +1,25 @@
+<div class="sideBar" [class.open]="isBurgerMenuOpened" id="sidebarBurgerMenuItems">
+  <button class="btn-secondary" [matMenuTriggerFor]="menu">{{currentLanguage}}</button>
+  <mat-menu #menu="matMenu">
+    <button (click)="languageSwitcher($event)" style="color: white" [id]="langItem.langId" *ngFor="let langItem of languageItems" mat-menu-item>{{langItem.langName}}</button>
+  </mat-menu>
+  <div class="user-profile-menu" *ngIf="isUserLoggedIn">
+    <div role="button" [ngClass]="!!userFullName ? 'pd-left' : ''" [matMenuTriggerFor]="userActions">
+      <span *ngIf="!!userFullName">{{userFullName}}</span>
+      <img src="assets/icons/user.png" alt="user-icon" class="user-icon">
+      <mat-menu #userActions="matMenu">
+        <button (click)="navigateByUrl(profileItem.destinationPath)" [id]="profileItem.profileItemId" *ngFor="let profileItem of profileItems" mat-menu-item>
+          <div class="basicFlex">
+            <mat-icon style="color:white">{{profileItem.iconName}}</mat-icon>
+            {{t(profileItem.profileItemName)}}
+          </div>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  <ul class="w100-h100 burgerMenuUl">
+    <li *ngFor="let navchild of navigationChildren" class="burgerMenuLi">
+      <a [href]="navchild.linkToThePage"><span class="burgerMenuLiSpan">{{t(navchild.translationCode)}}</span></a>
+    </li>
+  </ul>
+</div>

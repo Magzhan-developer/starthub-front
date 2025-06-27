@@ -4,32 +4,10 @@
             <img src="assets/icons/startHub-icon.svg" alt="StartHub.kz Logo" class="logo-icon">
             <span class="logo-title">{{'StartHub.kz'}}</span>
         </a>
-        <nav>
-            <ul>
-                <li *ngFor="let navChild of navigationChildren"><a [href]="navChild.linkToThePage">{{t(navChild.translationCode)}}</a></li>
-            </ul>
-        </nav>
         <div class="dsp-flex gap-20" style="align-items: center">
           <div class="auth-buttons">
               <a role="button" *ngIf="!isUserLoggedIn" href="../login" class="btn btn-primary">{{t('login')}}</a>
-              <button class="btn-secondary" mat-button [matMenuTriggerFor]="menu">{{currentLanguage}}</button>
-              <mat-menu #menu="matMenu">
-                <button (click)="languageSwitcher($event)" style="color: white" [id]="langItem.langId" *ngFor="let langItem of languageItems" mat-menu-item>{{langItem.langName}}</button>
-              </mat-menu>
-              <div class="user-profile-menu" *ngIf="isUserLoggedIn">
-                <div role="button" [ngClass]="!!userFullName ? 'pd-left' : ''" [matMenuTriggerFor]="userActions">
-                  <span *ngIf="!!userFullName">{{userFullName}}</span>
-                  <img src="assets/icons/user.png" alt="user-icon" style="width: 1.3vw;aspect-ratio: 1/1">
-                  <mat-menu #userActions="matMenu">
-                    <button (click)="navigateByUrl(profileItem.destinationPath)" [id]="profileItem.profileItemId" *ngFor="let profileItem of profileItems" mat-menu-item>
-                      <div class="basicFlex">
-                        <mat-icon style="color:white">{{profileItem.iconName}}</mat-icon>
-                        {{t(profileItem.profileItemName)}}
-                      </div>
-                    </button>
-                  </mat-menu>
-                </div>
-              </div>
+
             </div>
           <label class="hamburger">
             <input type="checkbox" [(ngModel)]="isBurgerMenuOpened" (change)="onBurgerMenuChanged($event)"/>

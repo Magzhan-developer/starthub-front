@@ -6,9 +6,12 @@ import {filter} from 'rxjs';
 import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {ChatbotComponent} from '../components/chatbot/chatbot.component';
 import {appTranslator} from '../../../public/i18n/translocoExports';
+import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
+import {MatButton} from '@angular/material/button';
+import {BurgerMenuComponent} from './burger-menu/burger-menu.component';
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle, MatMenu, MatMenuItem, MatButton, MatMenuTrigger, BurgerMenuComponent],
   standalone:true,
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'

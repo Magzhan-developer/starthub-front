@@ -1,19 +1,15 @@
 <main class="dir-column-flex w100-h100 pos-rel zIndex-100">
-  <app-header [isBurgerMenuOpened]="isBurgerMenuOpened" (isBurgerMenuExpanded)="onBurgerMenuChanged($event)" class="zIndex-100000"></app-header>
+  <app-header [isBurgerMenuOpened]="isBurgerMenuOpened" (isBurgerMenuExpanded)="onBurgerMenuChanged($event)" class="zIndex-100000 top-0-left-0"></app-header>
 
-  <section class="main-content zIndex-100 w100-h100" style="background: black">
+  <section class="main-content zIndex-100 w100-h100 bottom-0-left-0" style="background: black">
     <router-outlet></router-outlet>
-    <div class="pos-fixed chatbot-positioning">
-      <app-chatbot></app-chatbot>
-    </div>
+<!--    <div class="pos-fixed chatbot-positioning">-->
+<!--      <app-chatbot></app-chatbot>-->
+<!--    </div>-->
   </section>
-  <div class="sideBar" [class.open]="isBurgerMenuOpened" id="sidebarBurgerMenuItems">
-    <ul class="w100-h100 burgerMenuUl">
-      <li *ngFor="let navchild of navigationChildren">
-        <a [href]="navchild.linkToThePage"><span>{{t(navchild.translationCode)}}</span></a>
-      </li>
-    </ul>
-  </div>
+
+  <app-burger-menu [isBurgerMenuOpened]="isBurgerMenuOpened"></app-burger-menu>
+
   <div class="overlay" *ngIf="isBurgerMenuOpened" (click)="onBurgerMenuChanged(false)"></div>
 
   <app-footer style="background: black" *ngIf="isFooterNeeded"></app-footer>
