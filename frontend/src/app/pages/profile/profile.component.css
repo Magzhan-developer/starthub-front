@@ -23,7 +23,7 @@
     justify-content: space-evenly;
     min-width: 100vw;
     width: 100%;
-    padding: 3rem 0;
+    padding: 3rem 0 0 0;
     position: relative;
     overflow: hidden;
     &::before{
@@ -119,6 +119,11 @@
   border-radius: 50%;
   border: 6px solid #3D5437;
 }
+/*.grid-table-2{*/
+/*  display: grid;*/
+/*  grid-template-columns:1fr 2fr;*/
+/*  gap: 10px;*/
+/*}*/
 
 .basicBtn{
   margin-top: 2rem;
@@ -138,16 +143,21 @@
 .basicBtn:active{
   transform: scale(1.05);
 }
-
-.mt-5rem{
-  margin-top: 5rem;
+.userInfoContainer{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2vh;
+}
+.mt-3rem{
+  margin-top:3rem;
 }
 .formInput{
   display: flex;
-  gap: 20px;
-
+  justify-content: flex-start;
   span{
-    font-size: 20px;
+    font-size: 1.2vw;
+    color: white;
   }
 }
 .editProfileForm{

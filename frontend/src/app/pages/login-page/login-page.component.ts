@@ -72,7 +72,7 @@ export class LoginPageComponent{
               successDescription:'weAreHappyToSeeYou_success',
               successTitle:'welcome_success'
             })
-            this.ApiUrlsService.profileApi.getUserProfileInformation().subscribe({
+            this.ApiUrlsService.profileApi.getUserOwnProfile().subscribe({
               next:(res:userProfileInterface) => {
                 if(!(res.first_name && res.last_name)){
                   this._router.navigate(['profile'])

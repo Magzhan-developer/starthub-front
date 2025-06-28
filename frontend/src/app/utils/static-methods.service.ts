@@ -1,0 +1,52 @@
+import { Injectable } from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {FormGroup} from '@angular/forms';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class StaticMethodsService {
+
+  constructor(private _router:Router,
+              private _activatedRoute: ActivatedRoute) { }
+
+  updateQueryParams(filter:any) {
+    this._router.navigate([], {
+      queryParams: filter,
+      queryParamsHandling: 'merge'
+    });
+  }
+
+  getQueryParams(){
+    return this._activatedRoute.snapshot.queryParams;
+  }
+
+  onPhoneInput(form:FormGroup,phoneNumberKey:string,event: any): string {
+    const inputElement = event.target as HTMLInputElement;
+    let digits = inputElement.value.replace(/\D/g, '');
+
+    // Удаляем всё, кроме первых 11 цифр
+    if (digits.startsWith('7')) {
+      digits = digits.slice(1);
+    }
+    digits = digits.slice(0, 10); // без учёта +7
+
+    let formatted = '+7';
+
+    if (digits.length > 0) {
+      formatted += ` (${digits.slice(0, 3)}`;
+    }
+    if (digits.length >= 3) {
+      formatted += `) ${digits.slice(3, 6)}`;
+    }
+    if (digits.length >= 6) {
+      formatted += ` - ${digits.slice(6, 8)}`;
+    }
+    if (digits.length >= 8) {
+      formatted += ` - ${digits.slice(8, 10)}`;
+    }
+    // Записываем только цифры, включая 7
+    form.get(phoneNumberKey)?.setValue('7' + digits);
+    return formatted
+  }
+}

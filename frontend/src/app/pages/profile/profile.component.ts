@@ -1,5 +1,5 @@
 import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
-import {ApiUrlsService} from '../../services/api-urls.service';
+import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
 import {ProfileInfo, ProfileInfoResponse} from '../../interfaces/profileInfoResponse';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
@@ -9,12 +9,14 @@ import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {ProfileEditDialogComponent} from './profile-edit-dialog/profile-edit-dialog.component';
 import {projectsDataTypes, UserProjectsResponse} from '../../interfaces/userProjectsResponse';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
 import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faCancel, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -28,7 +30,8 @@ import {animate, style, transition, trigger} from '@angular/animations';
     MatIconModule,
     TranslocoPipe,
     NgStyle,
-    FaIconComponent
+    FaIconComponent,
+    ContainerWithLoaderComponent
   ],
   templateUrl: './profile.component.html',
   standalone: true,
@@ -112,81 +115,57 @@ export class ProfileComponent implements OnInit{
       tabValue:'chosenProjects',
     },
   ]
-
+  defaultFilter = {
+    currentTab:this.selectedTab,
+  }
+  formattedPhone = ''
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
               private _dialog:MatDialog,
-              private _router:Router) {
+              private _router:Router,
+              private _activatedRoute:ActivatedRoute,
+              private staticMethods:StaticMethodsService) {
       this.profileForm = this.fb.group({
-        user_fullName:['',[Validators.required]],
-        user_name:['',[Validators.required,Validators.email]],
+        first_name:['',[Validators.required]],
+        last_name:['',[Validators.required,Validators.email]],
         user_phoneNumber:['',[Validators.required,Validators.minLength(11)]],
-        user_description:['']
+        user_description:['',Validators.required],
+        picture:['',Validators.required],
+        email:['',Validators.required]
       })
   }
   ngOnInit() {
-    this.isLoadingPage = true
-    this.headerAddRemoveStyleWhenPageLoading('add')
-    // this.reloadProfileData()
-    // this.getUserProjects()
-    if (!this.isFormActive) {
-      this.profileForm.disable();
+    this.reloadProfileData()
+
+    const queryParams = this.staticMethods.getQueryParams()
+    if (queryParams && queryParams['currentTab']) {
+      this.selectedTab = queryParams['currentTab'];
     } else {
-      this.profileForm.enable();
+      this.staticMethods.updateQueryParams(this.defaultFilter);
     }
   }
 
-  // reloadProfileData(){
-  //   this._urlService.profileApi.getUserProfileInformation().subscribe({
-  //     next: (res:ProfileInfoResponse) => {
-  //       if(res?.response_code === 'SUCCESS'  && res.data){
-  //         this.userInfo = res.data
-  //         Object.keys(res.data).forEach(item => {
-  //           this.profileForm.patchValue({[item as keyof typeof res.data]:res?.data?.[item as keyof typeof res.data] })
-  //         })
-  //         if (!res.data.user_description || !res.data.user_fullName || !res.data.user_phoneNumber){
-  //           this.isUserProfileConfigured = false
-  //         }
-  //       }
-  //       this.headerAddRemoveStyleWhenPageLoading('remove')
-  //       this.isLoadingPage = false
-  //     },
-  //     error:(err) => {
-  //       console.error('Ошибка при загрузке профиля:',err)
-  //       this.headerAddRemoveStyleWhenPageLoading('remove')
-  //       this.isLoadingPage = false
-  //     }
-  //   })
-  // }
-
-  getUserProjects(){
-    this._urlService.profileApi.getUserProjects().subscribe({
-      next:(res:UserProjectsResponse) => {
-        if(res.response_code === 'SUCCESS'){
-            this.projectsData = res.data.map(p => ({
-              ...p,
-              uid:this.getUuidValue(p.project_id)
-            }))
-        }
+  reloadProfileData(){
+    this.isLoadingPage = true
+    this._urlService.profileApi.getUserOwnProfile().subscribe({
+      next: (res:userProfileInterface) => {
+        if(res['last_name'] === 'default last name') res['last_name'] = ''
+        if(res['first_name'] === 'default first name') res['first_name'] = ''
+        this.profileForm.patchValue(res)
+        this.isLoadingPage = false
       },
-      error:(error) => {
-        this.userProjectsStatus = error.error.response_code
-        console.error('Ошибка:',error)
-      },
+      error:(err) => {
+        console.error('Ошибка при загрузке профиля:',err)
+        this.isLoadingPage = false
+      }
     })
   }
 
-  headerAddRemoveStyleWhenPageLoading(mode:string){
-    const header = document.querySelector('header');
-    if (header) {
-      if (mode === 'add') {
-        header.classList.add('header-when-isPageLoading');
-      }else header.classList.remove('header-when-isPageLoading')
-    }
-  }
+
 
   changeTab(tabValue:string){
     this.selectedTab = tabValue
+    this.staticMethods.updateQueryParams({...this.defaultFilter,currentTab:tabValue})
   }
   onEdit(){
     this.currentMode = 'edit'
@@ -202,6 +181,10 @@ export class ProfileComponent implements OnInit{
   getUuidValue(id:string | number){
     const additionalString = `_project_${id}`
     return  uuidv4().slice(0,12) + additionalString;
+  }
+
+  onPhoneInput($event:any){
+    this.formattedPhone = this.staticMethods.onPhoneInput(this.profileForm,'user_phoneNumber',$event)
   }
 
   protected readonly CountryISO = CountryISO;

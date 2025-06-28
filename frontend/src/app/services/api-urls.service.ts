@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {loginBodyInterface, registerBodyInterface} from '../interfaces/authBodyInterface';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {catchError, map, Observable, of} from 'rxjs';
 import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
 import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
@@ -33,6 +33,7 @@ export class ApiUrlsService {
   private readonly AUTH_URL = `${ServiceCommonConstants.AUTH_URL}`;
   private readonly PROJECT_URL = `${ServiceCommonConstants.PROJECT_URL}`;
   private readonly COUNTRY_INFO_URL = `${ServiceCommonConstants.COUNTRY_INFO_URL}`;
+  private readonly USER_PERSONAL_INFO = `${ServiceCommonConstants.USER_PERSONAL_INFO}`;
 
 
   constructor(private _httpClient: HttpClient) { }
@@ -64,8 +65,8 @@ export class ApiUrlsService {
 }
 
   profileApi = {
-    getUserProfileInformation : () :Observable<userProfileInterface> => {
-      return this._httpClient.get<userProfileInterface>(`${this.BASIC_URL}users/me/`)
+    getUserOwnProfile : () : Observable<userProfileInterface> => {
+      return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}me/`)
     },
     setUserData: (body: string): Observable<SettedUserInfoResponse> => {
       return this._httpClient.put<SettedUserInfoResponse>(`${this.BASIC_URL}user-info/set-data`, body);
@@ -86,8 +87,8 @@ export class ApiUrlsService {
   }
 
   project = {
-    getProjects: () => {
-      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL)
+    getProjects: (params : HttpParams)  => {
+      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{params})
     },
     createProject : (body:any) => {
       return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)

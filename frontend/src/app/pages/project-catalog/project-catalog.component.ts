@@ -15,6 +15,7 @@ import {SaveButtonComponent} from '../../components/ui/save-button/save-button.c
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faTimesCircle, faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import { DaysLeftPipe } from '../../pipes/days-left.pipe';
+import {log} from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
 export interface projectInfo{
   "id": number,
   "name": string,
@@ -99,6 +100,10 @@ export class ProjectCatalogComponent implements OnInit{
     },
   ]
   isLoadingProjects = false
+  params = new HttpParams()
+  defaultFilter = {
+    limit:10
+  }
   constructor(private ApiUrlsService: ApiUrlsService,
               private fb : FormBuilder,
               private _activatedRoute:ActivatedRoute,
@@ -117,7 +122,13 @@ export class ProjectCatalogComponent implements OnInit{
 
   loadProjects(): void {
     this.isLoadingProjects = true
-    this.ApiUrlsService.project.getProjects().subscribe({
+
+    Object.entries(this.defaultFilter).forEach(([key,value]) => {
+      this.params = this.params.set(key,value)
+    })
+    this.updateQueryParams()
+
+    this.ApiUrlsService.project.getProjects(this.params).subscribe({
       next:data => {
         this.projects = data
         this.isLoadingProjects = false
@@ -128,76 +139,17 @@ export class ProjectCatalogComponent implements OnInit{
     })
   }
 
-  writeToQueryParams(){
-    const queryParamObject:any = {}
-    Object.keys(this.filterForm.value).forEach(item => {
-      const value = this.filterForm.get(item)?.value;
-      if (value && (Array.isArray(value) ? value.length > 0 : value.trim() !== '')) {
-        queryParamObject[item] = value;
-      }
+  updateQueryParams() {
+    this.router.navigate([], {
+      queryParams: this.defaultFilter,
+      queryParamsHandling: 'merge'
     });
-    this.router.navigate([],{
-      relativeTo:this._activatedRoute,
-      queryParams:queryParamObject,
-      queryParamsHandling:'replace',
-      replaceUrl:true
-    })
-
-    return queryParamObject
   }
+
 
   getUuidValue(id:string | number){
     const additionalString = `_project_${id}`
     return  uuidv4().slice(0,12) + additionalString;
-  }
-
-  onSearchProjects(){
-    this.isLoadingProjects = true
-    const queryObject = this.writeToQueryParams()
-    let params = new HttpParams()
-    for(const key in queryObject){
-      if(queryObject[key]){
-        params = params.set(key,queryObject[key])
-      }
-    }
-    this.ApiUrlsService.catalogApi.getCatalogData(params).subscribe({
-      next: (res:any) => {
-        if(res.code === 'SUCCESS_FOUND'){
-          this.projects = res.data
-        }
-        this.isLoadingProjects = false
-      },
-      error:(err:any) => {
-        if(err.error.code === 'PROJECT_NOT_FOUND'){
-          this.projects = []
-        }
-        this.isLoadingProjects = false
-        console.error(err)
-      },
-      complete:() => {
-        this.isLoadingProjects = false
-      }
-    })
-  }
-
-  onFilterChange($event:any,filterField:string){
-    if(filterField === 'category'){
-      const checkBox = $event.target as HTMLInputElement;
-      const value = checkBox.value;
-      const categoryControl = this.filterForm.get('category')
-      const currentValues = categoryControl?.value || []
-      if(checkBox.checked){
-        categoryControl?.setValue([...currentValues,value])
-      }else{
-        categoryControl?.setValue(currentValues.filter((v:string) => v !== value))
-      }
-      categoryControl?.updateValueAndValidity()
-    }else if(filterField === 'status'){
-      const currentValue = this.filterForm.get('project_status')?.value
-      this.filterForm.get('project_status')?.setValue(currentValue === $event.target.value ? '' : $event.target.value)
-    }
-
-    console.log('filterForm:',this.filterForm.value)
   }
 
   protected readonly faUserCircle = faUserCircle;
