@@ -5,7 +5,7 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {Router} from '@angular/router';
-import {ApiUrlsService} from '../../services/api-urls.service';
+import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
 import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../auth/auth.service';
 import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
@@ -60,9 +60,8 @@ export class HeaderComponent implements OnInit {
       destinationPath: 'sign-out'
     }
   ]
-  userFullName: string | undefined = ''
   isUserLoggedIn  = false;
-
+  userData !:userProfileInterface
   constructor(private _router:Router,
               private _urlService:ApiUrlsService,
               private authService:AuthService) {
@@ -75,6 +74,12 @@ export class HeaderComponent implements OnInit {
         this.isUserLoggedIn = data
       }
     })
+    this._urlService.profileApi.getUserOwnProfile().subscribe({
+      next: data => {
+        this.userData = data
+      }
+    })
+
     // this._urlService.profileApi.getUserProfileInformation().subscribe({
     //   next: (res:ProfileInfoResponse) => {
     //     if(res?.response_code === 'SUCCESS'  && res.data){

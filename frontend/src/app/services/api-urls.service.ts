@@ -24,6 +24,13 @@ export interface checkAuthResponseInterface {
   isAuthenticated:boolean
 }
 
+export interface userProfileUpdateBody{
+  first_name:string,
+  last_name:string,
+  description:string,
+  profile_picture:File,
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -68,8 +75,8 @@ export class ApiUrlsService {
     getUserOwnProfile : () : Observable<userProfileInterface> => {
       return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}me/`)
     },
-    setUserData: (body: string): Observable<SettedUserInfoResponse> => {
-      return this._httpClient.put<SettedUserInfoResponse>(`${this.BASIC_URL}user-info/set-data`, body);
+    updateUserProfile: (body: userProfileUpdateBody): Observable<BasicResponse> => {
+      return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body);
     },
     getUserProjects:() => {
     // ,this.tokenInHeader

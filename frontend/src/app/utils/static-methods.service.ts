@@ -49,4 +49,20 @@ export class StaticMethodsService {
     form.get(phoneNumberKey)?.setValue('7' + digits);
     return formatted
   }
+
+  jsonToFormData(data:any) {
+    const formData = new FormData();
+    for (const key in data as Record<string, any>) {
+      const value = data[key as keyof typeof data];
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else if (Array.isArray(value) || typeof value === 'object') {
+        formData.append(key, JSON.stringify(value));
+      } else {
+        formData.append(key, String(value));
+      }
+    }
+
+    return formData
+  }
 }

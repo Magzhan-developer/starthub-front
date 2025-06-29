@@ -308,6 +308,9 @@
       "thisPageIsYours": "Эта страница профиля доступна только вам.",
       "phoneNumber": "Номер телефона",
       "personalInfo": "Личные данные"
+    },
+    "notificationMessages": {
+      "successSaveProfile": "Профиль успешно обновлен!"
     }
   },
 

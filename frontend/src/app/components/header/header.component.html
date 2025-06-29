@@ -17,9 +17,9 @@
                 <button (click)="languageSwitcher($event)" style="color: white" [id]="langItem.langId" *ngFor="let langItem of languageItems" mat-menu-item>{{langItem.langName}}</button>
               </mat-menu>
               <div class="user-profile-menu" *ngIf="isUserLoggedIn">
-                <div role="button" [ngClass]="!!userFullName ? 'pd-left' : ''" [matMenuTriggerFor]="userActions">
-                  <span *ngIf="!!userFullName">{{userFullName}}</span>
-                  <img src="assets/icons/user.png" alt="user-icon" style="width: 1.3vw;aspect-ratio: 1/1">
+                <div role="button" [matMenuTriggerFor]="userActions">
+                  <span *ngIf="!!userData" class="userNames">{{userData.last_name + " " + userData.first_name}}</span>
+                  <img *ngIf="!userData" src="assets/icons/user.png" alt="user-icon" style="width: 1.3vw;aspect-ratio: 1/1">
                   <mat-menu #userActions="matMenu">
                     <button (click)="navigateByUrl(profileItem.destinationPath)" [id]="profileItem.profileItemId" *ngFor="let profileItem of profileItems" mat-menu-item>
                       <div class="basicFlex">

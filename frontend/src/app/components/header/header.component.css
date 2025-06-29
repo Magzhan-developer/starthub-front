@@ -71,7 +71,14 @@ header {
   }
 /*Бургер меню*/
 
-
+.userNames{
+  user-select: none;
+  font-size: 0.7vw;
+  background-color: #1da1f2;
+  color: white;
+  padding: 10px;
+  border-radius: 12px;
+}
 .logo {
     display: flex;
     align-items: center;

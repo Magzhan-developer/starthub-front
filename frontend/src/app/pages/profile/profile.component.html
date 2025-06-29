@@ -14,8 +14,10 @@
       <div class="dsp-flex gap-20 pos-rel"  style="justify-content: center">
         <div @fadeSlide class="profileCard">
           <h2>{{'profilePage.texts.personalInfo' | transloco}}</h2>
-          <input type="file" name="user-avatar" hidden>
-          <div class="fileCircle"></div>
+          <div class="fileCircle">
+            <img *ngIf="!!this.profileForm.get('picture')?.value || imagePreview" [src]="imagePreview || profileForm.get('picture')?.value"
+            alt="preview" class="avatar-preview" />
+          </div>
           <div class="userInfoContainer">
             <div class="formInput grid-table-2 mt-3rem">
               <span>{{'Имя:'}}</span>
@@ -41,18 +43,20 @@
             <fa-icon style="margin: -1rem -1rem 0 0 ;cursor: pointer" (click)="currentMode = 'show'" [icon]="faXmark" size="2x"></fa-icon>
           </div>
           <div class="profileImg">
-            <div class="userIconBlock">
-              <input type="file" hidden>
-              <img *ngIf="!profileForm.get('picture')?.value" src="assets/icons/user-icon.svg" width="150" height="150" alt="user-icon">
+            <div class="avatar-container">
+              <img [src]="imagePreview || profileForm.get('picture')?.value ? imagePreview || profileForm.get('picture')?.value :'assets/icons/user-icon.svg'" alt="avatar" class="avatar-img" />
+              <div class="overlay" (click)="photoInput.click()">
+                <fa-icon [icon]="faImage" size="2x"></fa-icon>
+                <input type="file" id="fileUpload" #photoInput hidden (change)="onEditPhoto($event)"/>
+              </div>
             </div>
             <div class="dsp-flex flex-directionColumn gap-20" style="justify-content: space-evenly;align-items: center">
               <div class="profileImgDesc">
                 <h3>{{'Фото профиля'}}</h3>
                 <span>{{'Загрузите изображения с .png расширением'}}</span>
               </div>
-              <div class="dsp-flex gap-20">
-                <button class="actionBtn bgWhite">{{'Удалить'}}</button>
-                <button class="actionBtn bgBlackBlue">{{'Сохранить'}}</button>
+              <div class="dsp-flex gap-20" style="align-self: flex-start;">
+                <button class="actionBtn bgRed" (click)="deletePhoto()">{{'Удалить'}}</button>
               </div>
             </div>
           </div>
@@ -61,10 +65,12 @@
               <div class="form__group field">
                 <input type="text" maxlength="50" formControlName="first_name" class="form__field" placeholder="Name" required="">
                 <label for="name" class="form__label">{{'Имя'}}</label>
+                <div *ngIf="formSubmitted && profileForm.get('first_name')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
               </div>
               <div class="form__group field">
                 <input type="text" maxlength="50" formControlName="last_name" class="form__field" placeholder="Name" required="">
                 <label for="name" class="form__label">{{'Фамилия'}}</label>
+                <div *ngIf="formSubmitted && profileForm.get('last_name')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
               </div>
             </div>
             <div class="form__group field">
@@ -72,19 +78,23 @@
               <label for="emailAddress" class="form__label">{{'Электронная почта'}}</label>
             </div>
             <div class="form__group field">
-              <input type="number" formControlName="user_phoneNumber" [value]="formattedPhone" id="phoneNumber" (input)="onPhoneInput($event)" class="form__field" placeholder="Name" required="">
+              <input type="text" formControlName="user_phoneNumber" [placeholder]="'+7 (___) ___ - __ - __ '" [value]="formattedPhone" id="phoneNumber" (input)="onPhoneInput($event)" class="form__field">
               <label for="phoneNumber" class="form__label">{{'Номер телефона'}}</label>
+              <div *ngIf="formSubmitted && profileForm.get('user_phoneNumber')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
+              <div *ngIf="formSubmitted && profileForm.get('user_phoneNumber')?.hasError('pattern')" style="color: red">
             </div>
-            <div class="form__group field">
-              <input type="text" formControlName="user_description" class="form__field" id="description" placeholder="Name" required="">
+            <div class="form__group field mt-1rem">
+              <input type="text" formControlName="description" class="form__field" id="description" placeholder="Name" required="">
               <label for="description" class=  "form__label">{{'Опишите себя'}}</label>
+              <div *ngIf="formSubmitted && profileForm.get('description')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
             </div>
-            <button class="basicBtn">{{'Сохранить'}}</button>
+            <button class="basicBtn" (click)="saveProfileEdit()">{{'Сохранить'}}</button>
+            </div>
           </form>
         </div>
       </div>
     </div>
-    <div *ngIf="selectedTab === 'myProjects'" class="w100-h100 myProjects">
+    <div *ngIf="selectedTab === 'myProjects'" class="w100-h100 myProjects basic-desc-part">
       <img src="assets/images/myProject-1image.svg" alt="myProject-1image" id="myProject-1image">
       <div class="dsp-flex flex-directionColumn color-white myProjects-desc">
         <h1>{{'openYourProjectPotential' | transloco}}</h1>
@@ -94,11 +104,24 @@
       </div>
       <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
     </div>
-    <div class="w100-h100" *ngIf="selectedTab === 'supportedProjects'">
-      <span style="color: white">this is supportedProjects tab</span>
+    <div class="w100-h100 supportedProjects" *ngIf="selectedTab === 'supportedProjects'">
+      <div class="dsp-flex flex-directionColumn color-white supportedProjectsDesc basic-desc-part">
+        <h1>{{'Ваш вклад — это старт чего-то большого'}}</h1>
+        <span>{{'Здесь появятся стартапы, которым вы решите дать шанс.\n' +
+        '\n' +
+        'Начните с малого — поддержите идею, которая вам близка. Ваша поддержка может стать тем самым толчком, который поможет проекту вырасти, найти команду и воплотиться в жизнь.'}}</span>
+        <h3>{{'Откройте для себя проекты, которые ждут именно вас.'}}</h3>
+        <button style="margin-top: 3vh">{{'Смотреть проекты'}}</button>
+      </div>
+      <img class="profile-arrow" src="assets/images/profile-arrow.png" alt="">
     </div>
-    <div class="w100-h100" *ngIf="selectedTab === 'chosenProjects'">
-      <span style="color: white">this is chosenProjects tab</span>
+    <div class="w100-h100 chosenProjects" *ngIf="selectedTab === 'chosenProjects'">
+      <div class="dsp-flex flex-directionColumn color-white basic-desc-part max-width-60percent" style="gap:8vh">
+        <h1>{{'Здесь будут ваши избранные проекты'}}</h1>
+        <span>{{'Сохраняйте проекты, которые вас вдохновляют, чтобы вернуться к ним позже. Это могут быть идеи, которые вы хотите поддержать, изучить глубже или просто не потерять из виду.'}}</span>
+        <button style="align-self: flex-start">{{'Перейти'}}</button>
+      </div>
+      <img src="assets/images/favourite-profile.png" alt="" class="favourite-profile">
     </div>
   </app-container-with-loader>
 </div>

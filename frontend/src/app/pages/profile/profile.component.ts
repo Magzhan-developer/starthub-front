@@ -6,17 +6,17 @@ import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CountryISO, NgxIntlTelInputModule, SearchCountryField} from 'ngx-intl-tel-input';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
-import {ProfileEditDialogComponent} from './profile-edit-dialog/profile-edit-dialog.component';
 import {projectsDataTypes, UserProjectsResponse} from '../../interfaces/userProjectsResponse';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {ActivatedRoute, Router} from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
 import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faCancel, faXmark} from '@fortawesome/free-solid-svg-icons';
+import {faCancel, faImage, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {StaticMethodsService} from '../../utils/static-methods.service';
+import {NotificationService} from '../../components/notification/notification';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -54,7 +54,7 @@ export class ProfileComponent implements OnInit{
     user_name:'',
     user_fullName:'',
     user_phoneNumber:'',
-    user_description:''
+    description:''
   }as ProfileInfo;
   isLoadingPage = false
   isUserProfileConfigured = true
@@ -74,7 +74,7 @@ export class ProfileComponent implements OnInit{
     },
     {
       labelStr:'Опишите себя',
-      formControlName:'user_description',
+      formControlName:'description',
     },
   ]
   isFormActive = false
@@ -119,20 +119,25 @@ export class ProfileComponent implements OnInit{
     currentTab:this.selectedTab,
   }
   formattedPhone = ''
+  formSubmitted = false
+  imagePreview: string | null = null;
+  selectedFile: File | null = null;
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
               private _dialog:MatDialog,
               private _router:Router,
               private _activatedRoute:ActivatedRoute,
-              private staticMethods:StaticMethodsService) {
+              private staticMethods:StaticMethodsService,
+              private notification:NotificationService) {
       this.profileForm = this.fb.group({
         first_name:['',[Validators.required]],
-        last_name:['',[Validators.required,Validators.email]],
-        user_phoneNumber:['',[Validators.required,Validators.minLength(11)]],
-        user_description:['',Validators.required],
+        last_name:['',[Validators.required]],
+        user_phoneNumber:['',[Validators.required,Validators.minLength(11)], Validators.pattern(/^\d{11}$/)],
+        description:['',Validators.required],
         picture:['',Validators.required],
         email:['',Validators.required]
       })
+    this.profileForm.get('user_phoneNumber')?.clearAsyncValidators();
   }
   ngOnInit() {
     this.reloadProfileData()
@@ -153,6 +158,7 @@ export class ProfileComponent implements OnInit{
         if(res['first_name'] === 'default first name') res['first_name'] = ''
         this.profileForm.patchValue(res)
         this.isLoadingPage = false
+        console.log('profileForm::',this.profileForm.value)
       },
       error:(err) => {
         console.error('Ошибка при загрузке профиля:',err)
@@ -171,6 +177,25 @@ export class ProfileComponent implements OnInit{
     this.currentMode = 'edit'
   }
 
+
+  onEditPhoto($event:any){
+    const input = $event.target as HTMLInputElement
+    if(input.files && input.files[0]){
+      this.selectedFile = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreview = reader.result as string;
+        input.value = ''
+      };
+      this.profileForm.get('picture')?.setValue(this.selectedFile)
+      reader.readAsDataURL(this.selectedFile);
+    }
+  }
+  deletePhoto(){
+    this.imagePreview = ''
+    this.profileForm.get('picture')?.setValue('');
+  }
+
   navigateByRoute(route:string,id?:string){
     if(route === 'project'){
      return this._router.navigate([route,id])
@@ -185,6 +210,35 @@ export class ProfileComponent implements OnInit{
 
   onPhoneInput($event:any){
     this.formattedPhone = this.staticMethods.onPhoneInput(this.profileForm,'user_phoneNumber',$event)
+    console.log('this.formattedPhone:',this.profileForm.get('user_phoneNumber')?.value)
+  }
+
+  saveProfileEdit(){
+    this.formSubmitted = true
+    if(this.profileForm.invalid){
+      console.log('invalid!',this.profileForm.value)
+      return
+    }
+    this.isLoadingPage = true
+    let body:any = {
+      first_name:this.profileForm.value['first_name'],
+      last_name:this.profileForm.value['last_name'],
+      phone_number:this.profileForm.value['user_phoneNumber'],
+      profile_picture:this.profileForm.value['picture'],
+      description:this.profileForm.value['description'],
+    }
+    body = this.staticMethods.jsonToFormData(body)
+    this._urlService.profileApi.updateUserProfile(body).subscribe({
+      next:res => {
+        if(res.code === 'SUCCESS'){
+          this.notification.success({successDescription:'profilePage.notificationMessages.successSaveProfile'})
+        }
+        this.isLoadingPage = false
+      },
+      error:err => {
+        this.isLoadingPage = false
+      }
+    })
   }
 
   protected readonly CountryISO = CountryISO;
@@ -192,4 +246,5 @@ export class ProfileComponent implements OnInit{
   protected readonly String = String;
   protected readonly faCancel = faCancel;
   protected readonly faXmark = faXmark;
+  protected readonly faImage = faImage;
 }

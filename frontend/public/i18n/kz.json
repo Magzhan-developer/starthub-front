@@ -313,6 +313,9 @@
       "thisPageIsYours": "Бұл профиль беті сізге ғана қол жетімді.",
       "phoneNumber": "Телефон нөмірі",
       "personalInfo": "Жеке ақпарат"
+    },
+    "notificationMessages": {
+      "successSaveProfile": "Профиль сәтті жаңартылды!"
     }
   },
 
