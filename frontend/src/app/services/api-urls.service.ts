@@ -19,9 +19,15 @@ export interface userProfileInterface {
 }
 
 export interface checkAuthResponseInterface {
-  code:string,
-  details:string,
-  isAuthenticated:boolean
+  sub: string,
+  email: string,
+  iat: bigint,
+  exp: bigint,
+  type: string,
+  code?:string
+}
+export interface checkAuthResponseToGuard extends checkAuthResponseInterface {
+  isAuthenticated:boolean;
 }
 
 export interface userProfileUpdateBody{
@@ -52,13 +58,14 @@ export class ApiUrlsService {
     register:(body:registerBodyInterface) => {
       return this._httpClient.post<baseAuthResponseInterface>(`${this.AUTH_URL}register/`,body)
     },
-    checkAuth: (): Observable<checkAuthResponseInterface> => {
+    checkAuth: (): Observable<checkAuthResponseToGuard> => {
       return this._httpClient.post<checkAuthResponseInterface>(
         `${this.AUTH_URL}verify-access/`,
         {},
         { withCredentials: true }
       ).pipe(
         map((res: checkAuthResponseInterface) => {
+          // тут не проверяется ответ потому что с бэка положительный ответ приходит только тогда когда запрос успешен,тип данных смотреть в интерфейсе checkAuthResponseInterface
           return {...res,isAuthenticated:true};
         }),
         catchError((err) => {

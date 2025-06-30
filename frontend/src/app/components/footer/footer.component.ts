@@ -55,18 +55,33 @@ export class FooterComponent {
     },{
       columnHeadDefinition:'social_networks',
       columnItems:[
-        {name:'Twitter', link:'https://facebook.com',iconPath:'twitter.png'},
-        {name:'GitHub', link:'https://instagram.com',iconPath:'github.png'},
-        {name:'YouTube', link:'https://twitter.com',iconPath:'youtube.png'},
+        {name:'Twitter', link:'https://twitter.com',iconPath:'twitter.png'},
+        {name:'GitHub', link:'https://github.com',iconPath:'github.png'},
+        {name:'YouTube', link:'https://www.youtube.com/',iconPath:'youtube.png'},
         {name:'LinkedIn', link:'https://linkedin.com',iconPath:'linkedin.png'}
       ]
     }
   ]
+  allowedIcons = ['twitter.png', 'github.png', 'youtube.png', 'linkedin.png'];
+  allowedLinkPrefixes = ['https://', '../', '#'];
+  allowedHosts = ['https://twitter.com', 'https://github.com','https://facebook.com','https://instagram.com','https://linkedin.com','https://www.youtube.com/'];
 
-  navigateByUrl(url:string){
+  isSafeIcon(iconPath: string): boolean {
+    return this.allowedIcons.includes(iconPath);
+  }
+
+  isSafeLink(link: string): boolean {
+    return this.allowedLinkPrefixes.some(prefix => link.startsWith(prefix));
+  }
+
+
+  navigateByUrl(url: string) {
     if (url.startsWith('http')) {
-      window.open(url, '_blank');
-    } else {
+      const isAllowed = this.allowedHosts.some(host => url.startsWith(host));
+      if (isAllowed) {
+        window.open(url, '_blank');
+      }
+    } else if (url.startsWith('/')) {
       this._router.navigate([url]);
     }
   }

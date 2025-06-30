@@ -65,4 +65,22 @@ export class StaticMethodsService {
 
     return formData
   }
+
+  isSafeInternalUrl(url: string): boolean {
+    return url.startsWith('/') || url.startsWith('./') || url.startsWith('../');
+  }
+
+  isSafeExternalUrl(url: string): boolean {
+    // Белый список внешних URL
+    const allowedDomains = ['https://twitter.com', 'https://github.com', 'https://linkedin.com'];
+    return allowedDomains.some(domain => url.startsWith(domain));
+  }
+
+  saveNavigate(url:string){
+    if (this.isSafeInternalUrl(url)) {
+      this._router.navigate([url]);
+    } else if (this.isSafeExternalUrl(url)) {
+      window.open(url, '_blank');
+    }
+  }
 }

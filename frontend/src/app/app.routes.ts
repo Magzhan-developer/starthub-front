@@ -22,7 +22,7 @@ export const routes: Routes = [
   {
     path: 'sign-out',
     loadComponent : () => import('./pages/sign-out/sign-out.component').then((m) => m.SignOutComponent),
-    canActivate: [NoAuthGuard]
+    canActivate: [AuthGuard]
   },
   {
     path: '',

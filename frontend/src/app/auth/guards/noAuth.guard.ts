@@ -3,8 +3,9 @@ import {
   CanActivate,
   Router,
 } from '@angular/router';
+import { Observable } from 'rxjs';
+import {AuthUtils} from '../auth.utils';
 import {AuthService} from '../auth.service';
-import {catchError, map, Observable, of} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -12,22 +13,14 @@ import {catchError, map, Observable, of} from 'rxjs';
 
 export class NoAuthGuard implements CanActivate {
 
-  constructor(private _router: Router, private _authService: AuthService) {}
+  constructor(
+    private _authService:AuthService
+  ) {}
+
+
+
   canActivate(): Observable<boolean> {
-    return this._authService.checkAuth().pipe(
-      map((isAuthenticated) => {
-        if (isAuthenticated) {
-          // Если уже авторизован — перенаправить
-          this._router.navigate(['']);
-          return false;
-        }
-        return true;
-      }),
-      catchError(() => {
-        // Если ошибка (токен отсутствует, недействителен) — пропустить
-        return of(true);
-      })
-    );
+    return this._authService.canActivateRoute('noAuth');
   }
 
 }

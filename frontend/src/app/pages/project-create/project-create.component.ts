@@ -18,8 +18,6 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faChevronCircleRight, faCirclePlus, faClose, faInfoCircle} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
-import {MatDialog} from '@angular/material/dialog';
-import {NotificationService} from '../../components/notification/notification';
 import {
   MatCell,
   MatCellDef, MatColumnDef,
@@ -33,6 +31,7 @@ import {v4 as uuidv4} from 'uuid';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {Router} from '@angular/router';
 import {projectCreateErrorCodes} from '../../error-codes';
+import {NotificationService} from '../../components/notification/notification.service';
 
 interface collectionModel{
   collectionModelLabel:string,

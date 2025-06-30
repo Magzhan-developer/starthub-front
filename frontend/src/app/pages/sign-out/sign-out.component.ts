@@ -3,6 +3,8 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardImage} from '@angular/mat
 import {MatButtonModule} from '@angular/material/button';
 import {Router} from '@angular/router';
 import {TranslocoService} from '@ngneat/transloco';
+import {StaticMethodsService} from '../../utils/static-methods.service';
+import {ApiUrlsService} from '../../services/api-urls.service';
 
 @Component({
   selector: 'app-sign-out',
@@ -23,7 +25,7 @@ export class SignOutComponent implements OnInit{
   t = (key: string) => this.translocoService.translate(key);
 
   seconds = 5
-  constructor(private _router:Router){}
+  constructor(private staticMethods:StaticMethodsService, private apiUrlService:ApiUrlsService) {}
   ngOnInit() {
     this.secondTaker()
   }
@@ -34,13 +36,15 @@ export class SignOutComponent implements OnInit{
         this.seconds -= 1;
       } else {
         clearInterval(interval);
-        this.navigateToLogin( )
+        this.navigateToLogin()
       }
     }, 1000);
   }
 
   navigateToLogin(){
-    this._router.navigate(['login'])
+    this.staticMethods.saveNavigate('login')
   }
+
+
 
 }

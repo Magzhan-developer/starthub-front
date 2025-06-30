@@ -11,5 +11,5 @@ import {NgIf} from '@angular/common';
   styleUrl: './container-with-loader.component.css'
 })
 export class ContainerWithLoaderComponent {
-  @Input() loading = false;
+  @Input() loading!:boolean;
 }

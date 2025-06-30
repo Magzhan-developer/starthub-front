@@ -10,6 +10,7 @@ import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../auth/auth.service';
 import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 
 @Component({
   selector: 'app-header',
@@ -64,7 +65,8 @@ export class HeaderComponent implements OnInit {
   userData !:userProfileInterface
   constructor(private _router:Router,
               private _urlService:ApiUrlsService,
-              private authService:AuthService) {
+              private authService:AuthService,
+              private staticMethods:StaticMethodsService) {
   }
   @HostListener('window:resize', ['$event'])
 
@@ -79,17 +81,6 @@ export class HeaderComponent implements OnInit {
         this.userData = data
       }
     })
-
-    // this._urlService.profileApi.getUserProfileInformation().subscribe({
-    //   next: (res:ProfileInfoResponse) => {
-    //     if(res?.response_code === 'SUCCESS'  && res.data){
-    //       this.userFullName = res.data.user_fullName
-    //     }
-    //   },
-    //   error:(err) => {
-    //     console.error('Ошибка при загрузке профиля:',err)
-    //   }
-    // })
   }
 
   languageSwitcher($event:any){
@@ -99,6 +90,14 @@ export class HeaderComponent implements OnInit {
     this.currentLanguage = this.translocoService.getActiveLang() === 'ru' ? 'РУС' : 'ҚАЗ'
   }
 
+  isSafeUrl(url: string): boolean {
+    return url.startsWith('/') || url.startsWith('./') || url.startsWith('../');
+  }
+
+  sanitizeId(id: string): string {
+    return id.replace(/[^a-zA-Z0-9\-_:.]/g, '');
+  }
+
   onBurgerMenuChanged(event: Event) {
     const input = event.target as HTMLInputElement;
     this.isBurgerMenuOpened = input.checked;
@@ -106,7 +105,7 @@ export class HeaderComponent implements OnInit {
   }
 
   navigateByUrl(url:string){
-    this._router.navigate([url])
+    this.staticMethods.saveNavigate(url)
   }
 
   protected readonly faUserCircle = faUserCircle;

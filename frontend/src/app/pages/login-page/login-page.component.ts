@@ -12,8 +12,9 @@ import {Router} from '@angular/router';
 import {MatProgressBar} from '@angular/material/progress-bar';
 import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
 import {TranslocoPipe} from '@ngneat/transloco';
-import {NotificationService} from '../../components/notification/notification';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
+import {StaticMethodsService} from '../../utils/static-methods.service';
+import {NotificationService} from '../../components/notification/notification.service';
 
 export interface authResponseInterface {
   detail:string,
@@ -49,7 +50,8 @@ export class LoginPageComponent{
   constructor(private fb:FormBuilder,
                 private _router:Router,
               private ApiUrlsService:ApiUrlsService,
-              private notification: NotificationService) {
+              private notification: NotificationService,
+              private staticMethods:StaticMethodsService,) {
       this.loginForm = this.fb.group({
         email:['',[Validators.required,Validators.email]],
         password:['',[Validators.required,Validators.minLength(6)]],
@@ -75,11 +77,11 @@ export class LoginPageComponent{
             this.ApiUrlsService.profileApi.getUserOwnProfile().subscribe({
               next:(res:userProfileInterface) => {
                 if(!(res.first_name && res.last_name)){
-                  this._router.navigate(['profile'])
-                }else this._router.navigate(['/'])
+                  this.staticMethods.saveNavigate('profile')
+                }else this.staticMethods.saveNavigate('')
               },
               error :(err) => {
-                this._router.navigate(['/'])
+                this.staticMethods.saveNavigate('')
                 console.log(err)
               }
             })

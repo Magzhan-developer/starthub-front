@@ -11,7 +11,8 @@ import {TranslocoHttpLoader} from './core/transloco.loader';
 import {RequestHeadersInterceptor} from './interceptors/RequestHeadersInterceptor';
 import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
-import {NgxMaskOptions, provideEnvironmentNgxMask, provideNgxMask} from 'ngx-mask';
+import {NgxMaskOptions,provideNgxMask} from 'ngx-mask';
+import {errorInterceptor} from './interceptors/ErrorInterceptor';
 
 const maskConfig: NgxMaskOptions = {
   showMaskTyped: true,
@@ -20,7 +21,10 @@ const maskConfig: NgxMaskOptions = {
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
-    provideHttpClient(withInterceptors([RequestHeadersInterceptor])),
+    provideHttpClient(withInterceptors([
+      RequestHeadersInterceptor,
+      errorInterceptor
+    ])),
     provideAnimations(),
     provideToastr({
       positionClass: 'toast-bottom-right',

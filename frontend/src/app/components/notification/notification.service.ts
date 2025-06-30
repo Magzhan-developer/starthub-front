@@ -1,8 +1,8 @@
-import {Component, inject, Injectable} from '@angular/core';
-import {ToastrService} from 'ngx-toastr';
+import {inject, Injectable} from '@angular/core';
 import {appTranslator} from '../../../../public/i18n/translocoExports';
-import {forkJoin, take} from 'rxjs';
 import {TranslocoService} from '@ngneat/transloco';
+import {ToastrService} from 'ngx-toastr';
+import {forkJoin, take} from 'rxjs';
 
 interface notificationMessagesCodesInterface{
   successTitle?:string
@@ -15,15 +15,9 @@ interface notificationMessagesCodesInterface{
   infoDescription?:string
 }
 
-@Component({
-  selector: 'app-notification',
-  imports: [],
-  standalone:true,
-  templateUrl: './notification.component.html',
-  styleUrl: './notification.component.css'
+@Injectable({
+  providedIn: 'root'
 })
-
-@Injectable({providedIn:'root'})
 export class NotificationService  {
   t = appTranslator()
   translocoService = inject(TranslocoService)

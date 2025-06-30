@@ -16,7 +16,7 @@ import {faCancel, faImage, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {StaticMethodsService} from '../../utils/static-methods.service';
-import {NotificationService} from '../../components/notification/notification';
+import {NotificationService} from '../../components/notification/notification.service';
 @Component({
   selector: 'app-profile',
   imports: [

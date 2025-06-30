@@ -2,13 +2,17 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {catchError, map, Observable, of, switchMap, tap} from 'rxjs';
 import {ApiUrlsService} from '../services/api-urls.service';
+import {Router} from '@angular/router';
+import {StaticMethodsService} from '../utils/static-methods.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService{
   constructor(private http: HttpClient,
-              private apiUrlsService:ApiUrlsService){}
+              private apiUrlsService:ApiUrlsService,
+              private _router:Router,
+              private staticMethodsService:StaticMethodsService){}
 
   checkAuth(): Observable<boolean> {
     return this.apiUrlsService.authApi.checkAuth().pipe(
@@ -33,6 +37,37 @@ export class AuthService{
       map(data => data.code === 'SUCCESS'),
       catchError(err => of(false))
     )
+  }
+
+  canActivateRoute(authType: 'auth' | 'noAuth'): Observable<boolean> {
+    return this.checkAuth().pipe(
+      map((isAuthenticated) => {
+        if (authType === 'auth') {
+          if (!isAuthenticated) {
+            this.staticMethodsService.saveNavigate('/login');
+            return false;
+          }
+          return true;
+        }
+
+        if (authType === 'noAuth') {
+          if (isAuthenticated) {
+            this.staticMethodsService.saveNavigate('/');
+            return false;
+          }
+          return true;
+        }
+
+        return false;
+      }),
+      catchError(() => {
+        if (authType === 'auth') {
+          this.staticMethodsService.saveNavigate('/login');
+          return of(false);
+        }
+        return of(true);
+      })
+    );
   }
 
 }

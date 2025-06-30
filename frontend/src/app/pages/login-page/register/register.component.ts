@@ -16,7 +16,7 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {ApiUrlsService} from '../../../services/api-urls.service';
 import {ContainerWithLoaderComponent} from '../../../components/container-with-loader/container-with-loader.component';
-import {NotificationService} from '../../../components/notification/notification';
+import {NotificationService} from '../../../components/notification/notification.service';
 
 interface labelTextRegistration{
   labelText:string,

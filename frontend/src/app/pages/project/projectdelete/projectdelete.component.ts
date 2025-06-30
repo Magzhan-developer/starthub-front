@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject } from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -8,13 +8,12 @@ import {
 } from '@angular/material/dialog';
 import {MatButton} from '@angular/material/button';
 import {appTranslator} from '../../../../../public/i18n/translocoExports';
-import {NgForOf, NgIf, NgStyle} from '@angular/common';
+import {NgIf, NgStyle} from '@angular/common';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatDivider} from '@angular/material/divider';
 import {ApiUrlsService} from '../../../services/api-urls.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {NotificationService} from '../../../components/notification/notification';
+import {NotificationService} from '../../../components/notification/notification.service';
 
 @Component({
   selector: 'app-projectdelete',
