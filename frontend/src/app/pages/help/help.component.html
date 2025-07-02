@@ -9,37 +9,40 @@
 
     <!-- Поисковая строка -->
     <section class="search-section">
-      <mat-form-field appearance="outline" class="search-field">
-        <mat-label>{{ t("search_questions") }}</mat-label>
+      <div class="search-field">
         <input
-          matInput
-          [(ngModel)]="searchQuery"
-          (keyup.enter)="searchFAQ()"
-          [placeholder]="t('search_questions_placeholder')"
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Введите запрос..."
         />
-        <button mat-icon-button matSuffix (click)="searchFAQ()">
-          <mat-icon>search</mat-icon>
+        <button class="search-button" onclick="searchFAQ()">
+          <span class="material-icons">search</span>
         </button>
-      </mat-form-field>
+      </div>
     </section>
 
     <!-- Навигация по категориям -->
     <nav class="category-nav">
       <ul>
         <li *ngFor="let category of categories">
-          <a [href]="'#' + category">{{
-            t(
-              category === "Создание проектов"
-                ? "project_creation"
-                : category === "Поддержка и инвестиции"
-                ? "support_and_investment"
-                : category === "Платежи и безопасность"
-                ? "payments_and_security"
-                : category === "Профиль и настройки"
-                ? "profile_and_settings"
-                : "technical_issues"
-            )
-          }}</a>
+          <a
+            href="#"
+            (click)="onCategoryClick(category); $event.preventDefault()"
+            >{{
+              t(
+                category === "Создание проектов"
+                  ? "project_creation"
+                  : category === "Поддержка и инвестиции"
+                  ? "support_and_investment"
+                  : category === "Платежи и безопасность"
+                  ? "payments_and_security"
+                  : category === "Профиль и настройки"
+                  ? "profile_and_settings"
+                  : "technical_issues"
+              )
+            }}</a
+          >
         </li>
       </ul>
     </nav>
@@ -70,6 +73,7 @@
         <mat-accordion>
           <mat-expansion-panel
             *ngFor="let item of filteredFAQItems | filterByCategory : category"
+            [expanded]="isFirstInCategory(item, category)"
           >
             <mat-expansion-panel-header>
               <mat-panel-title>{{
