@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import {TranslocoService} from '@ngneat/transloco';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {ApiUrlsService} from '../../services/api-urls.service';
+import {NotificationService} from '../../components/notification/notification.service';
 
 @Component({
   selector: 'app-sign-out',
@@ -25,7 +26,7 @@ export class SignOutComponent implements OnInit{
   t = (key: string) => this.translocoService.translate(key);
 
   seconds = 5
-  constructor(private staticMethods:StaticMethodsService, private apiUrlService:ApiUrlsService) {}
+  constructor(private staticMethods:StaticMethodsService, private apiUrlService:ApiUrlsService,private notification:NotificationService) {}
   ngOnInit() {
     this.secondTaker()
   }
@@ -42,7 +43,16 @@ export class SignOutComponent implements OnInit{
   }
 
   navigateToLogin(){
-    this.staticMethods.saveNavigate('login')
+    this.apiUrlService.authApi.logout().subscribe({
+      next:(res) => {
+        if(res.detail === 'SUCCESS'){
+          this.staticMethods.saveNavigate('/login')
+        }
+      },
+      error:(err) => {
+        this.notification.errorNotif({})
+      }
+    })
   }
 
 

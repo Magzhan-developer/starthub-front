@@ -13,6 +13,7 @@ import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {NgxMaskOptions,provideNgxMask} from 'ngx-mask';
 import {errorInterceptor} from './interceptors/ErrorInterceptor';
+import {appInitializerProvider} from './APP_INITIALIZER';
 
 const maskConfig: NgxMaskOptions = {
   showMaskTyped: true,
@@ -25,6 +26,7 @@ export const appConfig: ApplicationConfig = {
       RequestHeadersInterceptor,
       errorInterceptor
     ])),
+    appInitializerProvider,
     provideAnimations(),
     provideToastr({
       positionClass: 'toast-bottom-right',

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {loginBodyInterface, registerBodyInterface} from '../interfaces/authBodyInterface';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {catchError, map, Observable, of} from 'rxjs';
 import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
 import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
@@ -9,13 +9,15 @@ import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
 import {projectInfo} from '../pages/project-catalog/project-catalog.component';
+import {TokenService} from './token-service';
 
 export interface userProfileInterface {
   email:string,
   first_name:string
   id:number
   last_name:string,
-  picture:null
+  picture:null,
+  phone_numbers:string[]
 }
 
 export interface checkAuthResponseInterface {
@@ -49,7 +51,15 @@ export class ApiUrlsService {
   private readonly USER_PERSONAL_INFO = `${ServiceCommonConstants.USER_PERSONAL_INFO}`;
 
 
-  constructor(private _httpClient: HttpClient) { }
+  constructor(private _httpClient: HttpClient,
+              private tokenService: TokenService) { }
+
+  getBasicHeader(): HttpHeaders {
+    return new HttpHeaders({
+      'Authorization': `Bearer ${this.tokenService.getToken()}`
+    });
+  }
+
 
   authApi = {
     login: (body:loginBodyInterface) => {
@@ -62,7 +72,9 @@ export class ApiUrlsService {
       return this._httpClient.post<checkAuthResponseInterface>(
         `${this.AUTH_URL}verify-access/`,
         {},
-        { withCredentials: true }
+        {
+          headers: this.getBasicHeader()
+        }
       ).pipe(
         map((res: checkAuthResponseInterface) => {
           // тут не проверяется ответ потому что с бэка положительный ответ приходит только тогда когда запрос успешен,тип данных смотреть в интерфейсе checkAuthResponseInterface
@@ -74,16 +86,19 @@ export class ApiUrlsService {
       );
     },
     reissueAccess: () => {
-      return this._httpClient.post<checkAuthResponseInterface>(`${this.AUTH_URL}reissue-access/`,{},{withCredentials:true})
+      return this._httpClient.post<authResponseInterface>(`${this.AUTH_URL}reissue-access/`,{},{withCredentials:true})
+    },
+    logout : () => {
+      return this._httpClient.post<baseAuthResponseInterface>(`${this.AUTH_URL}logout/`,{})
     }
 }
 
   profileApi = {
     getUserOwnProfile : () : Observable<userProfileInterface> => {
-      return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}me/`)
+      return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}me/`,{headers: this.getBasicHeader()})
     },
     updateUserProfile: (body: userProfileUpdateBody): Observable<BasicResponse> => {
-      return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body);
+      return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body,{headers: this.getBasicHeader()});
     },
     getUserProjects:() => {
     // ,this.tokenInHeader

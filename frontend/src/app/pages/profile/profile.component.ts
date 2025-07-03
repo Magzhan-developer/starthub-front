@@ -156,9 +156,9 @@ export class ProfileComponent implements OnInit{
       next: (res:userProfileInterface) => {
         if(res['last_name'] === 'default last name') res['last_name'] = ''
         if(res['first_name'] === 'default first name') res['first_name'] = ''
+        if(res['phone_numbers'].length > 0) this.profileForm.patchValue({user_phoneNumber:res['phone_numbers'][0]})
         this.profileForm.patchValue(res)
         this.isLoadingPage = false
-        console.log('profileForm::',this.profileForm.value)
       },
       error:(err) => {
         console.error('Ошибка при загрузке профиля:',err)
@@ -223,7 +223,7 @@ export class ProfileComponent implements OnInit{
     let body:any = {
       first_name:this.profileForm.value['first_name'],
       last_name:this.profileForm.value['last_name'],
-      phone_number:this.profileForm.value['user_phoneNumber'],
+      add_phone:'+' + this.profileForm.value['user_phoneNumber'],
       profile_picture:this.profileForm.value['picture'],
       description:this.profileForm.value['description'],
     }
@@ -237,6 +237,7 @@ export class ProfileComponent implements OnInit{
       },
       error:err => {
         this.isLoadingPage = false
+        this.notification.errorNotif({})
       }
     })
   }

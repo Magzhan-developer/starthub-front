@@ -52,13 +52,13 @@ export class HeaderComponent implements OnInit {
       profileItemId:'view_profile_button',
       profileItemName:'view_profile',
       iconName:'perm_identity',
-      destinationPath:'profile'
+      destinationPath:'/profile'
     },
     {
       profileItemId:'log_out_button',
       profileItemName:'log_out',
       iconName:'logout',
-      destinationPath: 'sign-out'
+      destinationPath: '/sign-out'
     }
   ]
   isUserLoggedIn  = false;
@@ -68,8 +68,6 @@ export class HeaderComponent implements OnInit {
               private authService:AuthService,
               private staticMethods:StaticMethodsService) {
   }
-  @HostListener('window:resize', ['$event'])
-
   ngOnInit() {
     this.authService.checkAuth().subscribe({
       next: data => {

@@ -15,10 +15,12 @@ import {TranslocoPipe} from '@ngneat/transloco';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
+import {TokenService} from '../../services/token-service';
 
 export interface authResponseInterface {
   detail:string,
-  code:string
+  code:string,
+  access_token:string
 }
 
 
@@ -51,7 +53,8 @@ export class LoginPageComponent{
                 private _router:Router,
               private ApiUrlsService:ApiUrlsService,
               private notification: NotificationService,
-              private staticMethods:StaticMethodsService,) {
+              private staticMethods:StaticMethodsService,
+              private tokenService:TokenService) {
       this.loginForm = this.fb.group({
         email:['',[Validators.required,Validators.email]],
         password:['',[Validators.required,Validators.minLength(6)]],
@@ -69,22 +72,24 @@ export class LoginPageComponent{
       this.ApiUrlsService.authApi.login(this.loginForm.value).subscribe({
         next:(res:authResponseInterface) => {
           if(res.code === 'SUCCESS'){
+            this.tokenService.setToken(res.access_token)
             this.loading = false
             this.notification.success({
               successDescription:'weAreHappyToSeeYou_success',
               successTitle:'welcome_success'
             })
-            this.ApiUrlsService.profileApi.getUserOwnProfile().subscribe({
-              next:(res:userProfileInterface) => {
-                if(!(res.first_name && res.last_name)){
-                  this.staticMethods.saveNavigate('profile')
-                }else this.staticMethods.saveNavigate('')
-              },
-              error :(err) => {
-                this.staticMethods.saveNavigate('')
-                console.log(err)
-              }
-            })
+            this.staticMethods.saveNavigate('/')
+            // this.ApiUrlsService.profileApi.getUserOwnProfile().subscribe({
+            //   next:(res:userProfileInterface) => {
+            //     if(!(res.first_name && res.last_name)){
+            //       this.staticMethods.saveNavigate('profile')
+            //     }else this.staticMethods.saveNavigate('')
+            //   },
+            //   error :(err) => {
+            //     this.staticMethods.saveNavigate('')
+            //     console.log(err)
+            //   }
+            // })
           }
         },
         error:err => {

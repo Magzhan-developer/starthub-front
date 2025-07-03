@@ -4,6 +4,7 @@ import {catchError, map, Observable, of, switchMap, tap} from 'rxjs';
 import {ApiUrlsService} from '../services/api-urls.service';
 import {Router} from '@angular/router';
 import {StaticMethodsService} from '../utils/static-methods.service';
+import {TokenService} from '../services/token-service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,8 @@ export class AuthService{
   constructor(private http: HttpClient,
               private apiUrlsService:ApiUrlsService,
               private _router:Router,
-              private staticMethodsService:StaticMethodsService){}
+              private staticMethodsService:StaticMethodsService,
+              private tokenService:TokenService){}
 
   checkAuth(): Observable<boolean> {
     return this.apiUrlsService.authApi.checkAuth().pipe(
@@ -34,7 +36,13 @@ export class AuthService{
 
   updateToken(): Observable<boolean>{
     return this.apiUrlsService.authApi.reissueAccess().pipe(
-      map(data => data.code === 'SUCCESS'),
+      map(data => {
+        if(data.code === 'SUCCESS'){
+          this.tokenService.setToken(data.access_token);
+          return true
+        }
+        return false
+      }),
       catchError(err => of(false))
     )
   }
