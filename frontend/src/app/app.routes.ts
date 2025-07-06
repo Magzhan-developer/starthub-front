@@ -43,6 +43,7 @@ export const routes: Routes = [
       { path: 'create-project', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },
       { path: 'project/:id', loadComponent : () => import('./pages/project/project.component').then((m) => m.ProjectComponent)},
       { path: 'catalog', loadComponent : () => import('./pages/project-catalog/project-catalog.component').then((m) => m.ProjectCatalogComponent)},
+      {path: 'blog-create', loadComponent : () => import('./pages/blog/blog-create/blog-create.component').then((m) => m.BlogCreateComponent)},
     ],
 
   },

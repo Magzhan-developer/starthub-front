@@ -25,6 +25,7 @@
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@ngneat/transloco": "^6.0.4",
     "force": "^0.0.3",
+    "ngx-editor": "^19.0.0-beta.1",
     "ngx-intl-tel-input": "^17.0.0",
     "ngx-mask": "^19.0.7",
     "ngx-toastr": "^19.0.0",

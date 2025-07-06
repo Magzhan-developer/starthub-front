@@ -1,0 +1,87 @@
+
+*{
+  font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.create-blog-container{
+  margin-top: 2vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2vw;
+}
+
+.action-block{
+  display: flex;
+  justify-content: space-between;
+}
+.action-btns{
+  display: flex;
+  gap: 1vw ;
+
+  button{
+    background: transparent;
+    color: white;
+    border-radius: 0.8vw;
+    border: 1px solid white;
+    padding: 0.7vw 1vw;
+    font-size: 0.7vw;
+  }
+}
+.action-settings-info{
+  display: flex;
+  gap: 10px;
+  button{
+    background: transparent;
+    padding: 0.7vw 1.1vw;
+    border:2px solid white;
+    border-radius: 50%;
+    color: white;
+  }
+}
+
+.edit-article-container{
+  display: flex;
+  padding: 5vh 10vw 0 10vw;
+}
+.edit-article-tool{
+  flex: 1;
+
+}
+
+.dark-editor ngx-editor {
+  background-color: #000;
+  color: white;
+}
+
+::ng-deep .NgxEditor__Content {
+  background-color: #000;
+  color: white;
+  padding: 20px;
+  font-size: 16px;
+  min-height: 300px;
+}
+
+
+
+::ng-deep .NgxEditor__MenuBar {
+  background-color: transparent !important;
+  border: none;
+}
+
+::ng-deep .NgxEditor__MenuItem-button {
+  color: #ccc;
+}
+::ng-deep .NgxEditor__MenuItem.NgxEditor__MenuItem--IconContainer{
+  color: white; !important;
+  width: 3vw;
+  aspect-ratio: 1/1;
+
+  &hover{
+    background-color:  black !important;
+  }
+}
+
+::ng-deep .NgxEditor__MenuItem-button:hover {
+  background-color: #333;
+  color: #fff;
+}
