@@ -1,5 +1,5 @@
-import {ApplicationConfig, LOCALE_ID, provideZoneChangeDetection} from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {ApplicationConfig, ErrorHandler, LOCALE_ID, provideZoneChangeDetection} from '@angular/core';
+import {provideRouter, withRouterConfig} from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors} from '@angular/common/http';
@@ -8,22 +8,25 @@ import {provideToastr} from 'ngx-toastr';
 import {provideTransloco, TRANSLOCO_MISSING_HANDLER} from '@ngneat/transloco';
 import {translocoConfigOptions} from './core/transloco.config';
 import {TranslocoHttpLoader} from './core/transloco.loader';
-import {RequestHeadersInterceptor} from './interceptors/RequestHeadersInterceptor';
 import {CustomMissingHandler} from './core/customMissingHandler';
 import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {NgxMaskOptions,provideNgxMask} from 'ngx-mask';
 import {errorInterceptor} from './interceptors/ErrorInterceptor';
 import {appInitializerProvider} from './APP_INITIALIZER';
+import {GlobalErrorHandler} from './utils/errorHandlers/GlobalErrorHandler';
 
 const maskConfig: NgxMaskOptions = {
   showMaskTyped: true,
-  // clearIfNotMatch: true,
 };
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
+  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(
+    routes,
+    withRouterConfig({
+      onSameUrlNavigation:'reload',
+    })
+  ),
     provideHttpClient(withInterceptors([
-      RequestHeadersInterceptor,
       errorInterceptor
     ])),
     appInitializerProvider,
@@ -38,6 +41,10 @@ export const appConfig: ApplicationConfig = {
       config: translocoConfigOptions,
       loader: TranslocoHttpLoader,
     }),
+    {
+      provide:ErrorHandler,
+      useClass:GlobalErrorHandler
+    },
     {
       provide:TRANSLOCO_MISSING_HANDLER,
       useClass:CustomMissingHandler

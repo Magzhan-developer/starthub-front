@@ -7,19 +7,19 @@ import {
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Router } from '@angular/router';
+import {StaticMethodsService} from '../utils/static-methods.service';
 
 
 export const errorInterceptor: HttpInterceptorFn = (
   req: HttpRequest<unknown>,
   next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> => {
-  const router = inject(Router);
+  const staticMethods = inject(StaticMethodsService)
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 403) {
-        router.navigate(['access-denied']);
+        staticMethods.saveNavigate('access-denied');
       }
       return throwError(() => error);
     })

@@ -6,6 +6,7 @@ import {filter} from 'rxjs';
 import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {ChatbotComponent} from '../components/chatbot/chatbot.component';
 import {appTranslator} from '../../../public/i18n/translocoExports';
+import {StaticMethodsService} from '../utils/static-methods.service';
 @Component({
   selector: 'app-layout',
   imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle],
@@ -19,7 +20,7 @@ export class LayoutComponent{
   footerIsNotNeededRoutes = ['create-project','profile','catalog']
   isBurgerMenuOpened = false
 
-  navigationChildren = [
+  readonly navigationChildren = [
     {
       translationCode:'projects',
       linkToThePage:'../catalog',
@@ -32,7 +33,7 @@ export class LayoutComponent{
     }
   ]
 
-  constructor(private router: Router) {
+  constructor(private router: Router,private StaticMethodsService:StaticMethodsService) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
@@ -40,11 +41,20 @@ export class LayoutComponent{
         this.isFooterNeeded = !pathname.some(path => this.footerIsNotNeededRoutes.includes(path))
     })
   }
+  resizeTimeout!:number;
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
-    if(window.innerWidth >= 768){
-      this.isBurgerMenuOpened = false
-    }
+    clearTimeout(this.resizeTimeout);
+    // @ts-ignore
+    this.resizeTimeout = setTimeout(() => {
+      if (window.innerWidth >= 768) {
+        this.isBurgerMenuOpened = false;
+      }
+    }, 200);
+  }
+
+  checkForValidInternalUrl(url:string){
+    return this.StaticMethodsService.isSafeInternalUrl(url)
   }
 
   onBurgerMenuChanged(expanded: boolean){
