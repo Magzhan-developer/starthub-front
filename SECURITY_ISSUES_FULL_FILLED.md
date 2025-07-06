@@ -1469,6 +1469,320 @@ isValidCategory(cat: any): boolean {
 }
 ```
 
+## 42 - sign-out.component.html
+
+### Проблема 1: Текстовые значения напрямую в шаблоне без перевода
+
+```html
+<span class="starthubTitle">{{'Start\nhub'}}</span>
+<h1>{{'Вы вышли из\nсистемы!'}}</h1>
+<span>{{'Перенаправление через ' + seconds}}</span>
+<button (click)="navigateToLogin()">{{'Войти'}}</button>
+```
+
+**Риск:**
+Нарушение локализации и масштабируемости: строки не обрабатываются системой перевода (TranslocoService).
+
+Проблемы с интернационализацией при поддержке других языков.
+
+**Решение:**
+Использовать переводы:
+
+```html
+<span class="starthubTitle">{{ t('signout_title') }}</span>
+<h1>{{ t('signout_message') }}</h1>
+<span>{{ t('redirecting_in') }} {{ seconds }}</span>
+<button (click)="navigateToLogin()">{{ t('login') }}</button>
+```
+
+### Проблема 2: Отсутствие экранирования HTML в переводах
+**Риск:**
+
+Если строки перевода включают HTML или пользовательские данные, это создаёт риск XSS.
+
+**Решение:**
+
+Убедиться, что все ключи в JSON — только текст (без HTML).
+
+### Проблема 3: Переносы строк через \n не интерпретируются в HTML
+
+```html
+<h1>{{'Вы вышли из\nсистемы!'}}</h1>
+```
+
+**Риск:**
+
+В HTML \n не обрабатывается как перенос. Это приведёт к отображению строки как есть.
+
+**Решение:**
+
+Либо использовать <br>, либо использовать CSS (white-space: pre-line) и оставить \n в переводах:
+
+```html
+<h1 [style.white-space]="'pre-line'">{{ t('signout_message') }}</h1>
+```
+
+```java
+"signout_message": "Вы вышли из\nсистемы!"
+```
+
+## 43 - sign-out.component.ts
+
+### Проблема 1: Уязвимость — отсутствие проверки `res.detail`
+
+```ts
+if (res.detail === 'SUCCESS') {
+  this.staticMethods.saveNavigate('/login')
+}
+```
+
+**Риск:**
+
+При изменении ответа сервера (например, res.detail = null) перенаправление может не произойти.
+
+Нет fallback'а, нет логирования/уведомления об ошибке.
+
+**Решение:**
+
+```ts
+if (res?.detail === 'SUCCESS') {
+  this.staticMethods.saveNavigate('/login');
+} else {
+  this.notification.errorNotif({ errorDescription: 'logout_failed' });
+}
+```
+
+### Проблема 2: Метод logout() вызывается после отображения "Вы вышли"
+**Риск:**
+
+Пользователь видит сообщение о выходе, но запрос logout() может упасть (например, из-за потери сессии), и пользователь не будет разлогинен на сервере.
+
+**Решение:**
+Переместить вызов logout() в ngOnInit(), до запуска таймера:
+
+```ts
+ngOnInit() {
+  this.apiUrlService.authApi.logout().subscribe({
+    next: (res) => {
+      if (res?.detail === 'SUCCESS') {
+        this.secondTaker();
+      } else {
+        this.notification.errorNotif({ errorDescription: 'logout_failed' });
+      }
+    },
+    error: () => {
+      this.notification.errorNotif({});
+    }
+  });
+}
+```
+
+### Проблема 3: Нет обработки ошибок при вызове logout()
+
+```ts
+error:(err) => {
+  this.notification.errorNotif({})
+}
+```
+
+**Риск:**
+
+Не показывается, что именно пошло не так.
+
+Нет логирования или retry.
+
+**Решение:**
+Уточнить причину ошибки:
+
+```ts
+error: (err) => {
+  console.error('Ошибка при выходе:', err);
+  this.notification.errorNotif({
+    errorTitle: 'logout_error_title',
+    errorDescription: 'logout_error_desc'
+  });
+}
+```
+
+### Проблема 4: Отсутствие очистки токена и сессионных данных
+**Риск:**
+
+После logout() access token остаётся в localStorage, если сервер не принудительно инвалидирует токен.
+
+**Решение:**
+Добавить очистку:
+
+```ts
+localStorage.removeItem('accessToken');
+sessionStorage.clear();
+```
+
+### Проблема 5: Потенциальная XSS/DOM access через TranslocoService.translate()
+**Риск:**
+
+Если ключ перевода или содержимое строк не экранируется при выводе (см. .html), это может быть использовано как вектор XSS, особенно при асинхронной подгрузке переводов с сервера.
+
+**Решение:**
+
+Никогда не использовать .translate() для вставки HTML без явного DomSanitizer.
+
+Предпочтительно использовать selectTranslate() + async.
+
+## 44 - api-urls.service.ts
+
+### Проблема 1: Потенциальная утечка токена через заголовки
+
+```ts
+getBasicHeader(): HttpHeaders {
+  return new HttpHeaders({
+    'Authorization': `Bearer ${this.tokenService.getToken()}`
+  });
+}
+```
+
+**Риск:**
+
+Если tokenService.getToken() возвращает null, в заголовке может появиться Authorization: Bearer null, что даст злоумышленнику возможность угадывать поведение API.
+
+**Решение:**
+Добавить проверку:
+
+```ts
+getBasicHeader(): HttpHeaders {
+  const token = this.tokenService.getToken();
+  return token
+    ? new HttpHeaders({ 'Authorization': `Bearer ${token}` })
+    : new HttpHeaders();
+}
+```
+
+### Проблема 2: Нет обработки ошибки на стороне клиента в createProject, getProjects, getProjectDetail, getNews
+
+**Риск:**
+
+Если сервер упадет или вернёт 500, подписчик останется без обработки ошибки.
+
+**Решение:**
+Добавить catchError:
+
+```ts
+getNews(): Observable<any> {
+  return this._httpClient.get<any>(`${this.BASIC_URL}blog/get_news`)
+    .pipe(
+      catchError((error) => {
+        console.error('Ошибка при загрузке новостей:', error);
+        return of([]);
+      })
+    );
+}
+```
+
+### Проблема 3: Небезопасное использование withCredentials
+
+```ts
+reissueAccess: () => {
+  return this._httpClient.post<authResponseInterface>(`${this.AUTH_URL}reissue-access/`, {}, { withCredentials: true })
+}
+```
+
+**Риск:**
+
+Без строгой настройки CORS сервер может обработать чужой cookie, что создаёт угрозу CSRF.
+
+**Решение:**
+
+На сервере настроить строгий CORS и удостовериться, что только проверенные Origin могут использовать withCredentials.
+
+На клиенте: использовать sameSite: 'strict' cookies, если возможно.
+
+### роблема 4: Возможность SSR/XSS при возврате error.error в checkAuth
+
+```ts
+catchError((err) => {
+  return of({...err.error, isAuthenticated:false});
+})
+```
+
+**Риск:**
+
+Если сервер в ответе отдаёт данные с потенциально вредоносными полями (<script> и т.д.), они напрямую попадают в клиентский код.
+
+**Решение:**
+Ограничить поля ответа:
+
+```ts
+catchError(() => {
+  return of({
+    sub: '',
+    email: '',
+    iat: BigInt(0),
+    exp: BigInt(0),
+    type: '',
+    isAuthenticated: false
+  });
+});
+```
+
+## 45 - token-service.ts
+
+### Проблема 1: Токен хранится только в оперативной памяти (BehaviorSubject)
+
+```ts
+private tokenSubject = new BehaviorSubject<string | null>(null);
+```
+
+**Риск:**
+
+После перезагрузки страницы или закрытия вкладки пользовательская сессия сбрасывается.
+
+Это снижает UX и требует повторной авторизации даже при валидном accessToken в localStorage или cookie.
+
+**Решение:**
+
+Добавить поддержку localStorage или sessionStorage при установке/получении токена:
+
+```ts
+constructor() {
+  const storedToken = localStorage.getItem('accessToken');
+  if (storedToken) {
+    this.tokenSubject.next(storedToken);
+  }
+}
+
+setToken(token: string): void {
+  localStorage.setItem('accessToken', token);
+  this.tokenSubject.next(token);
+}
+
+getToken(): string | null {
+  return this.tokenSubject.getValue() || localStorage.getItem('accessToken');
+}
+
+clearToken(): void {
+  localStorage.removeItem('accessToken');
+  this.tokenSubject.next(null);
+}
+```
+
+### Проблема 2: Отсутствие валидации токена
+**Риск:**
+
+В setToken() можно записать пустую строку или заведомо невалидный токен.
+
+**Решение:**
+Добавить валидацию:
+
+```ts
+setToken(token: string): void {
+  if (!token || token.trim().length < 10) {
+    console.warn('Пустой или подозрительно короткий токен. Запись отменена.');
+    return;
+  }
+  localStorage.setItem('accessToken', token);
+  this.tokenSubject.next(token);
+}
+```
+
 
 
 
