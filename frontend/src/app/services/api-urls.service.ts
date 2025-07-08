@@ -63,7 +63,7 @@ export class ApiUrlsService {
 
   authApi = {
     login: (body:loginBodyInterface) => {
-        return this._httpClient.post<authResponseInterface>(`${this.AUTH_URL}login/`,body,{withCredentials:true})
+        return this._httpClient.post<authResponseInterface>(`${this.AUTH_URL}login/`,body,{withCredentials:true} )
     },
     register:(body:registerBodyInterface) => {
       return this._httpClient.post<baseAuthResponseInterface>(`${this.AUTH_URL}register/`,body)
