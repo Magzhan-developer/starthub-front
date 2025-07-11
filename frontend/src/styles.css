@@ -19,6 +19,10 @@
     --white-blue-included-purple:#B2D0E3
 }
 
+.mat-expansion-panel-header {
+  --mat-expansion-header-indicator-color: white;
+}
+
 /* You can add global styles to this file, and also import other style files */
 
 
