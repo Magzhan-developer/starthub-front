@@ -27,6 +27,10 @@
      'opsz' 24
  }
 
+.mat-expansion-panel-header {
+  --mat-expansion-header-indicator-color: white;
+}
+
 /* You can add global styles to this file, and also import other style files */
 
 
@@ -71,7 +75,6 @@ mat-icon {
 .basicFlex{
   display: flex;
   align-items: center;
-  color: white;
 }
 .jc-center{
   justify-content: center;
@@ -94,7 +97,7 @@ mat-icon {
 
 .w100-h100{
   width: 100%;
-  /*height: 100%;*/
+  height: 100%;
   min-height: 100vh;
   min-width: 100vw;
 }
