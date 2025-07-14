@@ -3,7 +3,7 @@
     <button *ngFor="let profileTab of profileTabs"  [ngStyle]="selectedTab === profileTab.tabValue ? {'border-bottom-color':'white'} : {}" (click)="changeTab(profileTab.tabValue)">{{profileTab.tabName | transloco}}</button>
   </div>
   <app-container-with-loader [loading]="isLoadingPage">
-    <div *ngIf="selectedTab === 'profile'" class="w100-h100 dsp-flex flex-directionColumn">
+    <div *ngIf="selectedTab === 'profile'" class="w100-h100 dsp-flex flex-directionColumn marginBottom1rem">
       <div  class="thisIsOnlyYourPage">
         <div class="thisPageIsYoursWithIcon">
           <img src="assets/icons/eyeIcon.svg" width="40" height="40" alt="">

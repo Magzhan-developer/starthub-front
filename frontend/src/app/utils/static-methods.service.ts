@@ -2,11 +2,17 @@ import { Injectable } from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormGroup} from '@angular/forms';
 
+type AllowedFileFormats = 'pdf' | 'png' | 'jpg'
+
 @Injectable({
   providedIn: 'root'
 })
 export class StaticMethodsService {
-
+  magicNumbers: Record<AllowedFileFormats, number[]> = {
+    'png': [0x89, 0x50, 0x4E, 0x47],
+    'pdf': [0x25, 0x50, 0x44, 0x46],
+    'jpg': [0xFF, 0xD8, 0xFF],
+  };
   constructor(private _router:Router,
               private _activatedRoute: ActivatedRoute) { }
 
@@ -82,5 +88,22 @@ export class StaticMethodsService {
     } else if (this.isSafeExternalUrl(url)) {
       window.open(url, '_blank');
     }
+  }
+
+  checkIfOneFormat(file: File, format: AllowedFileFormats): Promise<boolean> {
+    return new Promise((resolve, reject) => {
+      const expectedSignature = this.magicNumbers[format];
+      const blob = file.slice(0, expectedSignature.length);
+      const reader = new FileReader();
+
+      reader.onloadend = () => {
+        const arr = new Uint8Array(reader.result as ArrayBuffer);
+        const isMatch = expectedSignature.every((byte, i) => arr[i] === byte);
+        resolve(isMatch);
+      };
+
+      reader.onerror = () => reject(reader.error);
+      reader.readAsArrayBuffer(blob);
+    });
   }
 }

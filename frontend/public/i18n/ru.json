@@ -187,6 +187,7 @@
   "symbols": "символов",
   "passwords_do_not_match": "Пароли не совпадают",
   "onlyPdfAllowed": "Загружайте только PDF файл!",
+  "onlyPngAllowed": "Загружайте только PNG файл!",
   "title_warning": "Предупреждение",
   "unableToOpenFile": "Невозможно открыть файл!",
 

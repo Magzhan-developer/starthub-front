@@ -75,6 +75,7 @@ mat-icon {
 .basicFlex{
   display: flex;
   align-items: center;
+  color: white;
 }
 .jc-center{
   justify-content: center;

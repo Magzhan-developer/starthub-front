@@ -110,6 +110,10 @@
     z-index: -1; /* чтобы быть за содержимым */
   }
 }
+.marginBottom1rem{
+  margin-bottom: 1rem;
+}
+
 .fileCircle{
   width: 10vw;
   background-color: white;
@@ -294,7 +298,6 @@
 .profileImgDesc{
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 
   h3{
     font-weight: 600;

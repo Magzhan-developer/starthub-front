@@ -200,6 +200,7 @@
   "symbols": "символ",
   "passwords_do_not_match": "Құпия сөздер сәйкес келмейді!",
   "onlyPdfAllowed": "Тек ғана PDF файл жүктеңіз!",
+  "onlyPngAllowed": "Тек ғана PNG файл жүктеңіз!",
   "title_warning": "Ескерту",
   "unableToOpenFile": "Файлды ашу мүмкін емес!",
 

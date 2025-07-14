@@ -183,12 +183,22 @@ export class ProfileComponent implements OnInit{
     if(input.files && input.files[0]){
       this.selectedFile = input.files[0];
       const reader = new FileReader();
-      reader.onload = () => {
-        this.imagePreview = reader.result as string;
-        input.value = ''
-      };
-      this.profileForm.get('picture')?.setValue(this.selectedFile)
-      reader.readAsDataURL(this.selectedFile);
+      this.staticMethods.checkIfOneFormat(input.files[0],"png").then(isPNG => {
+        if (isPNG) {
+          reader.onload = () => {
+            this.imagePreview = reader.result as string;
+            input.value = ''
+          };
+          this.profileForm.get('picture')?.setValue(this.selectedFile)
+          // @ts-ignore
+          reader.readAsDataURL(this.selectedFile);
+        } else {
+          this.notification.warning({
+            warningDescription:'onlyPngAllowed'
+          })
+        }
+      });
+
     }
   }
   deletePhoto(){
@@ -223,7 +233,7 @@ export class ProfileComponent implements OnInit{
     let body:any = {
       first_name:this.profileForm.value['first_name'],
       last_name:this.profileForm.value['last_name'],
-      add_phone:'+' + this.profileForm.value['user_phoneNumber'],
+      add_phone:this.profileForm.value['user_phoneNumber'].startsWith('+') ? this.profileForm.value['user_phoneNumber'] : '+' + this.profileForm.value['user_phoneNumber'],
       profile_picture:this.profileForm.value['picture'],
       description:this.profileForm.value['description'],
     }

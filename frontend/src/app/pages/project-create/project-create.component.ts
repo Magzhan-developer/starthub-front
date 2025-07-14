@@ -32,6 +32,7 @@ import {ContainerWithLoaderComponent} from '../../components/container-with-load
 import {Router} from '@angular/router';
 import {projectCreateErrorCodes} from '../../error-codes';
 import {NotificationService} from '../../components/notification/notification.service';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 
 interface collectionModel{
   collectionModelLabel:string,
@@ -110,7 +111,8 @@ export class ProjectCreateComponent {
     private ApiUrlsService: ApiUrlsService,
     private fb:FormBuilder,
     private notification:NotificationService,
-    private _router:Router
+    private _router:Router,
+    private staticMethods:StaticMethodsService
   ) {
     this.createProjectForm = this.fb.group({
       projectName:['',[Validators.required,Validators.maxLength(255)]],
@@ -447,7 +449,7 @@ export class ProjectCreateComponent {
 
     if (!file) return;
 
-    this.checkIfPDF(file).then(isPDF => {
+    this.staticMethods.checkIfOneFormat(file,"pdf").then(isPDF => {
       if (isPDF) {
         this.createProjectForm.get('businessPlan')?.setValue(file)
       } else {
@@ -479,60 +481,6 @@ export class ProjectCreateComponent {
     }
   }
 
-  checkIfPDF(file: File): Promise<boolean> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      const blob = file.slice(0, 4);
-      reader.onloadend = () => {
-        const arr = new Uint8Array(reader.result as ArrayBuffer);
-        const header = String.fromCharCode(...arr);
-        resolve(header === '%PDF');
-      };
-      reader.onerror = () => {
-        reject(reader.error);
-      };
-      reader.readAsArrayBuffer(blob);
-    });
-  }
-
-  createProject() {
-    const st = !this.project.category || !this.project.deadline || !this.project.description || !this.project.title;
-    const deadlineDate = new Date(this.project.deadline);
-    const formattedDeadline = deadlineDate.toISOString().split('T')[0]; // Форматируем дату
-
-    const payload = {
-      ...this.project,
-      deadline: formattedDeadline,
-    };
-
-    console.log('Отправляем данные:', payload, st);
-
-    this.ApiUrlsService.createProject(payload).subscribe(  // Отправляем payload, а не this.project
-      (response: any) => {
-        if (response.success) {
-          console.log('Проект успешно создан:', response);
-          alert(response.message); // Покажет "Успех"
-
-          // Сброс формы
-          this.project = {
-            title: '',
-            description: '',
-            user_id: 0,
-            category: '',
-            target_funds: 0,
-            deadline: '',
-          };
-        } else {
-          console.error('Ошибка при создании проекта:', response.message);
-          alert(response.message); // Покажет "Ошибка: ..."
-        }
-      },
-      error => {
-        console.error('Ошибка сети или сервера:', error);
-        alert('Ошибка сети или сервера');
-      }
-    );
-  }
 
   protected readonly faChevronCircleRight = faChevronCircleRight;
   protected readonly faCirclePlus = faCirclePlus;
