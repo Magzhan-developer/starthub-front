@@ -7,12 +7,15 @@
   margin-top: 2vh;
   display: flex;
   flex-direction: column;
-  padding: 0 2vw;
+  padding: 0 2vw 0 0;
 }
 
 .action-block{
   display: flex;
   justify-content: space-between;
+  border-bottom: 1px solid white;
+  width: 100vw;
+  padding: 0 0 1vw 1.5vw;
 }
 .action-btns{
   display: flex;
@@ -45,32 +48,64 @@
 }
 .edit-article-tool{
   flex: 1;
-
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .dark-editor ngx-editor {
   background-color: #000;
   color: white;
 }
+::ng-deep .dark-editor {
+  background-color: #000;
+  color: #fff;
+}
+
+.title-input,
+.subtitle-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #fff;
+  font-family: inherit;
+}
+
+.title-input {
+  font-size: 2.2vw;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.subtitle-input {
+  font-size: 1.6vw;
+  color: #aaa;
+  margin-bottom: 20px;
+}
 
 ::ng-deep .NgxEditor__Content {
   background-color: #000;
   color: white;
-  padding: 20px;
-  font-size: 16px;
+  font-size: 1.3vw;
   min-height: 300px;
 }
 
-
+::ng-deep ngx-editor-menu button {
+  width: 32px;       /* или auto */
+  height: 32px;
+  font-size: 14px;   /* размер иконок или текста */
+  padding: 4px;
+}
 
 ::ng-deep .NgxEditor__MenuBar {
   background-color: transparent !important;
   border: none;
 }
 
-::ng-deep .NgxEditor__MenuItem-button {
-  color: #ccc;
-}
+/*::ng-deep .NgxEditor__MenuItem-button {*/
+/*  color: #ccc;*/
+/*}*/
 ::ng-deep .NgxEditor__MenuItem.NgxEditor__MenuItem--IconContainer{
   color: white; !important;
   width: 3vw;
@@ -80,8 +115,17 @@
     background-color:  black !important;
   }
 }
+::ng-deep ngx-editor-menu button:hover,
+::ng-deep ngx-editor-menu button:focus {
+  background-color: #333 !important;
+  color: #fff !important;
+}
 
-::ng-deep .NgxEditor__MenuItem-button:hover {
-  background-color: #333;
-  color: #fff;
+::ng-deep ngx-editor-menu button svg {
+  width: 40vw !important;
+  height: 40vw !important;
+}
+
+::ng-deep .NgxEditor__Content{
+  padding: 0 !important;
 }

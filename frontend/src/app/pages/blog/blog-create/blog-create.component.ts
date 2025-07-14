@@ -3,6 +3,7 @@ import {NgForOf} from '@angular/common';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faEllipsisVertical, faInfo} from '@fortawesome/free-solid-svg-icons';
 import {Editor, NgxEditorComponent, NgxEditorMenuComponent, Toolbar} from 'ngx-editor';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-blog-create',
@@ -10,7 +11,8 @@ import {Editor, NgxEditorComponent, NgxEditorMenuComponent, Toolbar} from 'ngx-e
     NgForOf,
     FaIconComponent,
     NgxEditorComponent,
-    NgxEditorMenuComponent
+    NgxEditorMenuComponent,
+    FormsModule
   ],
   standalone:true,
   templateUrl: './blog-create.component.html',
@@ -36,9 +38,12 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     ['code', 'blockquote'],
     ['ordered_list', 'bullet_list'],
     ['align_left', 'align_center', 'align_right', 'align_justify'],
-    ['link', 'image'],
+    ['indent','outdent'],
+    ['subscript','superscript'],
+    ['image'],
   ];
-
+  articleTitle = '';
+  articleSubtitle = '';
 
   constructor() {}
 

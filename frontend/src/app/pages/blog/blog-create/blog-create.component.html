@@ -14,7 +14,22 @@
   </div>
   <div class="edit-article-container">
     <div class="edit-article-tool">
-      <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar"></ngx-editor-menu>
+      <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
+      <input
+        type="text"
+        placeholder="Добавьте заголовок"
+        [(ngModel)]="articleTitle"
+        class="title-input"
+      />
+
+      <!-- Подзаголовок -->
+      <input
+        type="text"
+        placeholder="Добавить подзаголовок"
+        [(ngModel)]="articleSubtitle"
+        class="subtitle-input"
+      />
+
         <ngx-editor
         [editor]="articleEditor"
         [placeholder]="'Начните писать...'"
