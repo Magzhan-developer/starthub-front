@@ -40,11 +40,13 @@ export class HeaderComponent implements OnInit {
   languageItems = [
     {
       langId:'lang_ru',
-      langName:'РУС'
+      langName:'РУС',
+      iconPath:'ru-flag.png'
     },
     {
       langId:'lang_kz',
-      langName:'ҚАЗ'
+      langName:'ҚАЗ',
+      iconPath:'kz-flag.png'
     }
   ]
   profileItems = [

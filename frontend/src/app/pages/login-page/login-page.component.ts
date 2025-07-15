@@ -16,6 +16,9 @@ import {ContainerWithLoaderComponent} from '../../components/container-with-load
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {TokenService} from '../../services/token-service';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faEye, faEyeSlash} from '@fortawesome/free-solid-svg-icons';
+import {defer} from 'rxjs';
 
 export interface authResponseInterface {
   detail:string,
@@ -39,6 +42,7 @@ export interface authResponseInterface {
     FormsModule,
     TranslocoPipe,
     ContainerWithLoaderComponent,
+    FaIconComponent,
   ],
   standalone:true,
   templateUrl: './login-page.component.html',
@@ -49,6 +53,7 @@ export class LoginPageComponent{
     authorizationStatus:string | 'login' | 'register';
     formSubmitted = false;
     loading = false
+    showPassword = false
   constructor(private fb:FormBuilder,
                 private _router:Router,
               private ApiUrlsService:ApiUrlsService,
@@ -94,8 +99,25 @@ export class LoginPageComponent{
         },
         error:err => {
           this.loading = false
-          this.notification.errorNotif({})
+          switch (err.error.code){
+            case "UNAUTHORIZED":
+              this.notification.errorNotif({errorDescription:'wrongEmailOrPassword'})
+              break
+            case "INVALID_PASSWORD_FORMAT":
+              this.notification.errorNotif({errorDescription:'incorrectPasswordFormat'})
+              break
+            default:
+              this.notification.errorNotif({})
+
+          }
         }
       })
     }
+
+  togglePassword(){
+      this.showPassword = !this.showPassword;
+  }
+
+  protected readonly faEye = faEye;
+  protected readonly faEyeSlash = faEyeSlash;
 }

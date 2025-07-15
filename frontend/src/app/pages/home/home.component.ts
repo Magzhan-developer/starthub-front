@@ -20,7 +20,7 @@ interface wealthItem{
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent {
+export class HomeComponent{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
   cardItems = [
@@ -198,7 +198,6 @@ export class HomeComponent {
       index:4
     },
   ]
-
   protected readonly faUserCircle = faUserCircle;
   protected readonly faCircleUser = faCircleUser;
   protected readonly document = document;

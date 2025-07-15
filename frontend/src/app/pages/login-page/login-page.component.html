@@ -15,7 +15,12 @@
               </div>
               <div class="inputElem">
                 <span>{{'password' | transloco}}</span>
-                <input type="password" formControlName="password" [placeholder]="'enter_password' | transloco" autocomplete="off">
+                <div class="password-container">
+                  <input [type]="showPassword ? 'text' : 'password'" formControlName="password" [placeholder]="'enter_password' | transloco" autocomplete="off">
+                  <button type="button" (click)="togglePassword()" class="toggle-btn">
+                    <fa-icon [icon]="showPassword ? faEye : faEyeSlash" style="font-size: 2vh;color: rgba(0,0,0,0.5)"></fa-icon>
+                  </button>
+                </div>
               </div >
               <a href="/password-forget">{{'Забыли пароль?'}}</a>
               <button style="font-size: 0.9vw">{{'log_in' | transloco}}</button>

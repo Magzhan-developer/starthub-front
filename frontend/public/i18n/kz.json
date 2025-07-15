@@ -202,8 +202,10 @@
   "onlyPdfAllowed": "Тек ғана PDF файл жүктеңіз!",
   "onlyPngAllowed": "Тек ғана PNG файл жүктеңіз!",
   "title_warning": "Ескерту",
+  "title_info": "Жаңалықтар",
   "unableToOpenFile": "Файлды ашу мүмкін емес!",
-
+  "wrongEmailOrPassword": "Электронды пошта немесе құпия сөз қате!",
+  "incorrectPasswordFormat": "Құпиясөз дұрыс форматта емес. Кемінде 6 таңбадан тұруы керек, кем дегенде 1 бас әріп, 1 сан болуы қажет.",
   "edit": "Профильді өңдеу",
   "save_btn": "Сақтау",
   "just_edit": "Өңдеу",
