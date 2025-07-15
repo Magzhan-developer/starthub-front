@@ -1,0 +1,71 @@
+::ng-deep .toast-container .ngx-toastr{
+  box-shadow: none !important;
+}
+::ng-deep .ngx-toastr{
+  background: transparent !important;
+}
+
+.notification-container{
+  display: flex;
+  gap: 1rem;
+  padding: 1vw;
+  color:white;
+  box-shadow: 0 0 12px #999999;
+  border-radius: 15px;
+  align-items: center;
+  img{
+    width: 1.4vw;
+    height: 3vh;
+  }
+
+  &:hover{
+  box-shadow: none;
+}
+
+}
+.notif-message{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  strong{
+    font-size: 1vw;
+  }
+  .notification-body{
+    font-size: 0.8vw;
+  }
+}
+.notification-body{
+  white-space: pre-line;
+}
+.closeBtn{
+  background: transparent;
+  border: none;
+  border-radius: 20px;
+  padding: 0 10px;
+
+
+  &:hover{
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:active{
+    transform: scale(1.05);
+  }
+}
+
+.notification-container.success {
+  background-color: #4CAF50;
+}
+
+.notification-container.error {
+  background-color: #FB4414;
+}
+
+.notification-container.info {
+  background-color: #20315C;
+}
+
+.notification-container.warning {
+  background-color: #FDC848;
+}

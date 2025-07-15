@@ -1,4 +1,4 @@
-import {Component, inject, Injectable} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {appTranslator} from '../../../../public/i18n/translocoExports';
 import {TranslocoService} from '@ngneat/transloco';
 import {ToastrService} from 'ngx-toastr';
