@@ -1,7 +1,6 @@
-<div class="sideBar" [class.open]="isBurgerMenuOpened" id="sidebarBurgerMenuItems">
+<div class="sideBar" [class.open]="isBurgerMenuOpened">
   <div class="userInfoContainerSidebar" *ngIf="isUserAuthorized">
     <div class="fileCircle">
-  <!--    *ngIf="!!this.profileForm.get('picture')?.value || imagePreview" [src]="imagePreview || profileForm.get('picture')?.value"-->
       <img [src]="userInfo.picture" alt="preview" class="avatar-preview" />
     </div>
     <div class="userInfo">
@@ -10,10 +9,24 @@
     </div>
   </div>
 
-  <ul class="w100-h100 burgerMenuUl">
+  <ul class="burgerMenuUl">
     <li *ngFor="let navchild of navigationChildren">
       <img [src]="'assets/icons/' + navchild.iconPath" alt="">
       <a [href]="checkForValidInternalUrl(navchild.linkToThePage) ? navchild.linkToThePage : '/'"><span>{{navchild.translationCode | transloco}}</span></a>
     </li>
+    <li (click)="onClickQuit()" *ngIf="isUserAuthorized">
+      <fa-icon [icon]="faArrowRightFromBracket" style="font-size: 1.5vw;color: red"></fa-icon>
+      <a [href]="checkForValidInternalUrl('/sign-out') ? '/sign-out' : '/'"><span style="color: red">{{'sidebarTranslations.quitSystem' | transloco}}</span></a>
+    </li>
   </ul>
+
+<!--  <div class="toggleBtnBlock">-->
+<!--    <label class="ui-switch">-->
+<!--      <input type="checkbox">-->
+<!--      <div class="slider">-->
+<!--        <div class="circle"></div>-->
+<!--      </div>-->
+<!--    </label>-->
+
+<!--  </div>-->
 </div>

@@ -354,8 +354,9 @@
     "faq": "FAQ",
     "profile": "Профиль",
     "contactUs": "Бізбен байланысу",
-    "settings": "Баптаулар"
+    "settings": "Баптаулар",
+    "quitSystem": "Шығу"
   },
 
-  "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады және BHS-ке дұрыс салынбады,разработчик қарауы қажет!!!"
+  "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!"
 }

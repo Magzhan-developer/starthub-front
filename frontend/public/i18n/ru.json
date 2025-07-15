@@ -349,10 +349,11 @@
     "faq": "FAQ",
     "profile": "Профиль",
     "contactUs": "Связаться с нами",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "quitSystem": "Выйти"
   },
 
-  "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно установить данные пользователя в BHS,разработчик должен проверить!!!"
+  "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!"
 
 
 }
