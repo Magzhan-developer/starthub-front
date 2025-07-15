@@ -346,5 +346,16 @@
     "countryNotFound": "Ел табылмады",
     "countryFindError": "Ел кодын анықтау кезінде қате пайда болды",
     "projectCreateSuccess": "Жоба сәтті құрылды!"
-  }
+  },
+
+  "sidebarTranslations": {
+    "mainPanel": "Басты панель",
+    "projects": "Жобалар",
+    "faq": "FAQ",
+    "profile": "Профиль",
+    "contactUs": "Бізбен байланысу",
+    "settings": "Баптаулар"
+  },
+
+  "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады және BHS-ке дұрыс салынбады,разработчик қарауы қажет!!!"
 }

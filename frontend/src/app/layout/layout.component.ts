@@ -7,9 +7,10 @@ import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {ChatbotComponent} from '../components/chatbot/chatbot.component';
 import {appTranslator} from '../../../public/i18n/translocoExports';
 import {StaticMethodsService} from '../utils/static-methods.service';
+import {SidebarComponent} from '../components/header/sidebar/sidebar.component';
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle, SidebarComponent],
   standalone:true,
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
@@ -19,20 +20,7 @@ export class LayoutComponent{
   isFooterNeeded = true
   footerIsNotNeededRoutes = ['create-project','profile','catalog']
   isBurgerMenuOpened = false
-
-  readonly navigationChildren = [
-    {
-      translationCode:'projects',
-      linkToThePage:'../catalog',
-    },{
-      translationCode:'faq',
-      linkToThePage:'../help',
-    },{
-      translationCode:'blog',
-      linkToThePage:'../blog',
-    }
-  ]
-
+  isUserAuthorized = false
   constructor(private router: Router,private StaticMethodsService:StaticMethodsService) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -41,24 +29,22 @@ export class LayoutComponent{
         this.isFooterNeeded = !pathname.some(path => this.footerIsNotNeededRoutes.includes(path))
     })
   }
-  resizeTimeout!:number;
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    // @ts-ignore
-    this.resizeTimeout = setTimeout(() => {
-      if (window.innerWidth >= 768) {
-        this.isBurgerMenuOpened = false;
-      }
-    }, 200);
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    if (this.isBurgerMenuOpened) {
+      this.isBurgerMenuOpened = false;
+    }
   }
 
-  checkForValidInternalUrl(url:string){
-    return this.StaticMethodsService.isSafeInternalUrl(url)
-  }
 
   onBurgerMenuChanged(expanded: boolean){
     this.isBurgerMenuOpened = expanded;
+  }
+
+  checkUserAuthorization(isLoggedIn:boolean){
+    this.isUserAuthorized = isLoggedIn
+
   }
 
 }

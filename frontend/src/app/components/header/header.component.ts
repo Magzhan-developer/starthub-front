@@ -22,6 +22,7 @@ import {StaticMethodsService} from '../../utils/static-methods.service';
 export class HeaderComponent implements OnInit {
   private translocoService = inject(TranslocoService);
   @Output() isBurgerMenuExpanded = new EventEmitter<boolean>();
+  @Output() isUserAuthorized = new EventEmitter<boolean>();
   @Input() isBurgerMenuOpened!:boolean
   t = (key: string) => this.translocoService.translate(key);
   navigationChildren = [
@@ -74,6 +75,7 @@ export class HeaderComponent implements OnInit {
     this.authService.checkAuth().subscribe({
       next: data => {
         this.isUserLoggedIn = data
+        this.isUserAuthorized.emit(data)
       }
     })
     this._urlService.profileApi.getUserOwnProfile().subscribe({

@@ -13,6 +13,7 @@ import {TokenService} from './token-service';
 
 export interface userProfileInterface {
   email:string,
+  description:string,
   first_name:string
   id:number
   last_name:string,

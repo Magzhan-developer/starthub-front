@@ -1,0 +1,19 @@
+<div class="sideBar" [class.open]="isBurgerMenuOpened" id="sidebarBurgerMenuItems">
+  <div class="userInfoContainerSidebar" *ngIf="isUserAuthorized">
+    <div class="fileCircle">
+  <!--    *ngIf="!!this.profileForm.get('picture')?.value || imagePreview" [src]="imagePreview || profileForm.get('picture')?.value"-->
+      <img [src]="userInfo.picture" alt="preview" class="avatar-preview" />
+    </div>
+    <div class="userInfo">
+      <span id="sidebarInfoUserName">{{userInfo.first_name + ' ' + userInfo.last_name}}</span>
+      <span id="sidebarInfoEmail">{{userInfo.email}}</span>
+    </div>
+  </div>
+
+  <ul class="w100-h100 burgerMenuUl">
+    <li *ngFor="let navchild of navigationChildren">
+      <img [src]="'assets/icons/' + navchild.iconPath" alt="">
+      <a [href]="checkForValidInternalUrl(navchild.linkToThePage) ? navchild.linkToThePage : '/'"><span>{{navchild.translationCode | transloco}}</span></a>
+    </li>
+  </ul>
+</div>

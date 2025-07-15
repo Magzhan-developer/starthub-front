@@ -341,7 +341,18 @@
     "countryNotFound": "Страна не найдена",
     "countryFindError": "Ошибка при нахождении кода страны",
     "projectCreateSuccess": "Проект успешно создан!"
-  }
+  },
+
+  "sidebarTranslations": {
+    "mainPanel": "Главная панель",
+    "projects": "Проекты",
+    "faq": "FAQ",
+    "profile": "Профиль",
+    "contactUs": "Связаться с нами",
+    "settings": "Настройки"
+  },
+
+  "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно установить данные пользователя в BHS,разработчик должен проверить!!!"
 
 
 }

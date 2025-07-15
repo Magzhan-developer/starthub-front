@@ -4,11 +4,11 @@
             <img src="assets/icons/startHub-icon.svg" alt="StartHub.kz Logo" class="logo-icon">
             <span class="logo-title">{{'StartHub.kz'}}</span>
         </a>
-        <nav>
-            <ul>
-                <li *ngFor="let navChild of navigationChildren"><a *ngIf="isSafeUrl(navChild.linkToThePage)" [href]="navChild.linkToThePage">{{t(navChild.translationCode)}}</a></li>
-            </ul>
-        </nav>
+<!--        <nav>-->
+<!--            <ul>-->
+<!--                <li *ngFor="let navChild of navigationChildren"><a *ngIf="isSafeUrl(navChild.linkToThePage)" [href]="navChild.linkToThePage">{{t(navChild.translationCode)}}</a></li>-->
+<!--            </ul>-->
+<!--        </nav>-->
         <div class="dsp-flex gap-20" style="align-items: center">
           <div class="auth-buttons">
               <a role="button" *ngIf="!isUserLoggedIn" href="../login" class="btn btn-primary">{{t('login')}}</a>
@@ -21,20 +21,20 @@
                   <span>{{langItem.langName}}</span>
                 </button>
               </mat-menu>
-              <div class="user-profile-menu" *ngIf="isUserLoggedIn">
-                <div role="button" [matMenuTriggerFor]="userActions">
-                  <span *ngIf="!!userData" class="userNames">{{userData.last_name + " " + userData.first_name}}</span>
-                  <img *ngIf="!userData" src="assets/icons/user.png" alt="user-icon" style="width: 1.3vw;aspect-ratio: 1/1">
-                  <mat-menu #userActions="matMenu">
-                    <button (click)="navigateByUrl(profileItem.destinationPath)" [id]="profileItem.profileItemId" *ngFor="let profileItem of profileItems" mat-menu-item>
-                      <div class="basicFlex">
-                        <mat-icon style="color:white">{{profileItem.iconName}}</mat-icon>
-                        {{t(profileItem.profileItemName)}}
-                      </div>
-                    </button>
-                  </mat-menu>
-                </div>
-              </div>
+<!--              <div class="user-profile-menu" *ngIf="isUserLoggedIn">-->
+<!--                <div role="button" [matMenuTriggerFor]="userActions">-->
+<!--                  <span *ngIf="!!userData" class="userNames">{{userData.last_name + " " + userData.first_name}}</span>-->
+<!--                  <img *ngIf="!userData" src="assets/icons/user.png" alt="user-icon" style="width: 1.3vw;aspect-ratio: 1/1">-->
+<!--                  <mat-menu #userActions="matMenu">-->
+<!--                    <button (click)="navigateByUrl(profileItem.destinationPath)" [id]="profileItem.profileItemId" *ngFor="let profileItem of profileItems" mat-menu-item>-->
+<!--                      <div class="basicFlex">-->
+<!--                        <mat-icon style="color:white">{{profileItem.iconName}}</mat-icon>-->
+<!--                        {{t(profileItem.profileItemName)}}-->
+<!--                      </div>-->
+<!--                    </button>-->
+<!--                  </mat-menu>-->
+<!--                </div>-->
+<!--              </div>-->
             </div>
           <label class="hamburger">
             <input type="checkbox" [(ngModel)]="isBurgerMenuOpened" (change)="onBurgerMenuChanged($event)"/>

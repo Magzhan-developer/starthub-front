@@ -30,7 +30,6 @@ header {
   }
 
   .hamburger {
-    display: none;
     cursor: pointer;
   }
 
@@ -257,10 +256,6 @@ input:checked+.radio-tile label {
 }
 
 @media (max-width: 768px) {
-  .hamburger{
-    display: block;
-  }
-
   nav{
     display: none;
   }

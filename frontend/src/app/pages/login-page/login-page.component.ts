@@ -10,7 +10,7 @@ import {NgForOf, NgIf, NgStyle} from '@angular/common';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {Router} from '@angular/router';
 import {MatProgressBar} from '@angular/material/progress-bar';
-import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
+import {ApiUrlsService,} from '../../services/api-urls.service';
 import {TranslocoPipe} from '@ngneat/transloco';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {StaticMethodsService} from '../../utils/static-methods.service';
@@ -18,7 +18,6 @@ import {NotificationService} from '../../components/notification/notification.se
 import {TokenService} from '../../services/token-service';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faEye, faEyeSlash} from '@fortawesome/free-solid-svg-icons';
-import {defer} from 'rxjs';
 
 export interface authResponseInterface {
   detail:string,
@@ -59,7 +58,8 @@ export class LoginPageComponent{
               private ApiUrlsService:ApiUrlsService,
               private notification: NotificationService,
               private staticMethods:StaticMethodsService,
-              private tokenService:TokenService) {
+              private tokenService:TokenService,
+              ) {
       this.loginForm = this.fb.group({
         email:['',[Validators.required,Validators.email]],
         password:['',[Validators.required,Validators.minLength(6)]],
@@ -84,17 +84,6 @@ export class LoginPageComponent{
               successTitle:'welcome_success'
             })
             this.staticMethods.saveNavigate('/')
-            // this.ApiUrlsService.profileApi.getUserOwnProfile().subscribe({
-            //   next:(res:userProfileInterface) => {
-            //     if(!(res.first_name && res.last_name)){
-            //       this.staticMethods.saveNavigate('profile')
-            //     }else this.staticMethods.saveNavigate('')
-            //   },
-            //   error :(err) => {
-            //     this.staticMethods.saveNavigate('')
-            //     console.log(err)
-            //   }
-            // })
           }
         },
         error:err => {
