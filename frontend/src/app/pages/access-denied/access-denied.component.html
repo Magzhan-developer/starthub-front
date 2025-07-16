@@ -1,0 +1,17 @@
+<div class="access-denied-container">
+  <div class="access-denied-content">
+    <div class="access-denied-info">
+      <h1>{{loadingText}}</h1>
+      <span class="youAreNotAllowedThisPage">{{'Вам эта страница недоступна!'}}</span>
+    </div>
+
+    <button (click)="goBack()">
+      <fa-icon [icon]="faArrowLeft"></fa-icon>
+      <span>{{'Вернуться назад'}}</span>
+    </button>
+  </div>
+  <div class="image-block">
+    <img src="assets/icons/cuate.png"  alt="404-icon" class="access-denied-cuate">
+<!--    <img src="assets/icons/access-denied.png" alt="404-icon" class="access-denied-icon">-->
+  </div>
+</div>

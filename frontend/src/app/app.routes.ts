@@ -3,6 +3,8 @@ import {LayoutComponent} from './layout/layout.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import {NoAuthGuard} from './auth/guards/noAuth.guard';
 import {AuthGuard} from './auth/guards/auth.guard';
+import {AccessDeniedComponent} from './pages/access-denied/access-denied.component';
+import {accessDeniedGuard} from './auth/guards/access-denied.guard';
 
 
 export const routes: Routes = [
@@ -46,5 +48,7 @@ export const routes: Routes = [
     ],
 
   },
-  { path: '**', component: NotFoundComponent },
+  // { path:'access-denied',component:AccessDeniedComponent,canActivate:[accessDeniedGuard]},
+  { path:'access-denied',component:AccessDeniedComponent},
+  { path: '**', component: NotFoundComponent }
 ];

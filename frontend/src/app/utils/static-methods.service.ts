@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable, NgZone} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormGroup} from '@angular/forms';
 
@@ -13,8 +13,11 @@ export class StaticMethodsService {
     'pdf': [0x25, 0x50, 0x44, 0x46],
     'jpg': [0xFF, 0xD8, 0xFF],
   };
+  private allowAccessDenied = false;
+
   constructor(private _router:Router,
-              private _activatedRoute: ActivatedRoute) { }
+              private _activatedRoute: ActivatedRoute,
+              private zone:NgZone) { }
 
   updateQueryParams(filter:any) {
     this._router.navigate([], {
@@ -83,11 +86,23 @@ export class StaticMethodsService {
   }
 
   saveNavigate(url:string){
-    if (this.isSafeInternalUrl(url)) {
-      this._router.navigate([url]);
-    } else if (this.isSafeExternalUrl(url)) {
-      window.open(url, '_blank');
+    if (url === '/access-denied') {
+      this.allowAccessDenied = true;
     }
+    this.zone.run(() => {
+      if (this.isSafeInternalUrl(url)) {
+        this._router.navigate([url]).then(() => {
+          this.allowAccessDenied = false;
+        });
+      } else if (this.isSafeExternalUrl(url)) {
+        window.open(url, '_blank');
+      }
+    });
+
+  }
+
+  isAccessDeniedAllowed(): boolean {
+    return this.allowAccessDenied;
   }
 
   checkIfOneFormat(file: File, format: AllowedFileFormats): Promise<boolean> {

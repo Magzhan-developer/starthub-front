@@ -1,5 +1,17 @@
-<div class="not-found-fullscreen">
-    <h1>404</h1>
-    <p>Страница не найдена</p>
-    <button (click)="goBack()">← Вернуться назад</button>
+<div class="not-found-container">
+  <div class="not-found-content">
+    <div class="not-found-info">
+      <h1>{{loadingText}}</h1>
+      <span class="pageNotFound">{{'Страница не найдена'}}</span>
+      <span class="moreInfo">{{'Эта страница не существует или была удалена!\n' +
+      'Предлагаем вам вернуться на главную страницу.'}}</span>
+    </div>
+
+    <button (click)="goBack()">
+      <fa-icon [icon]="faArrowLeft"></fa-icon>
+      <span>{{'Вернуться назад'}}</span>
+    </button>
   </div>
+
+  <img src="assets/icons/404-logo.svg" alt="404-icon" class="not-found-icon">
+</div>

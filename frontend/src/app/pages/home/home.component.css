@@ -496,6 +496,13 @@ header {
 
 @media (max-width: 576px) {
   .success-desc > h2{
-    padding-left: 10vw;
+    text-align: center;
+  }
+  .successHistoryImg{
+    display: none;
+  }
+  .wannaFollowUs{
+    flex-direction: column;
+    gap: 1rem;
   }
 }
