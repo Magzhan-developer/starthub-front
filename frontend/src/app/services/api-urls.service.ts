@@ -120,6 +120,9 @@ export class ApiUrlsService {
     getProjects: (params : HttpParams)  => {
       return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{params})
     },
+    getProjectById: (id:number) => {
+      return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`)
+    },
     createProject : (body:any) => {
       return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
     },

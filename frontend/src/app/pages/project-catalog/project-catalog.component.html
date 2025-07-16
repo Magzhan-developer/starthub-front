@@ -29,7 +29,7 @@
   </div>
   <app-container-with-loader [loading]="isLoadingProjects">
     <div class="founded-projects">
-        <div class="project-card" *ngFor="let project of projects">
+        <div class="project-card" *ngFor="let project of projects" (click)="goToProjectPage(project.id)">
           <img class="projectImg" [src]="project.projectImg ? project.projectImg : 'assets/images/default-project-photo.png'" alt="">
           <div class="project-card-title">
             <h2>{{project.name}}</h2>

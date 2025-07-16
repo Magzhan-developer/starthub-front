@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import { CommonModule } from '@angular/common';
-import {HttpClientModule, HttpParams} from '@angular/common/http';
+import {HttpParams} from '@angular/common/http';
 import {TranslocoService} from '@ngneat/transloco';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {MatSelectModule} from '@angular/material/select';
@@ -13,9 +13,10 @@ import {catalogConstants} from '../../constants';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {SaveButtonComponent} from '../../components/ui/save-button/save-button.component';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faTimesCircle, faUserCircle} from '@fortawesome/free-solid-svg-icons';
+import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import { DaysLeftPipe } from '../../pipes/days-left.pipe';
-import {log} from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
+import {StaticMethodsService} from '../../utils/static-methods.service';
+
 export interface projectInfo{
   "id": number,
   "name": string,
@@ -53,7 +54,7 @@ export interface projectInfo{
 
 @Component({
   selector: 'app-project-catalog',
-  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent,DaysLeftPipe],
+  imports: [CommonModule,ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent,DaysLeftPipe],
   standalone:true,
   templateUrl: './project-catalog.component.html',
   styleUrls: ['./project-catalog.component.css']
@@ -107,7 +108,8 @@ export class ProjectCatalogComponent implements OnInit{
   constructor(private ApiUrlsService: ApiUrlsService,
               private fb : FormBuilder,
               private _activatedRoute:ActivatedRoute,
-              private router:Router) {
+              private router:Router,
+              private staticMethodsService:StaticMethodsService) {
       this.filterForm = this.fb.group({
         enteredProjectName:[''],
         category:[[]],
@@ -144,6 +146,11 @@ export class ProjectCatalogComponent implements OnInit{
       queryParams: this.defaultFilter,
       queryParamsHandling: 'merge'
     });
+  }
+
+  goToProjectPage(projectId:number){
+    const strictedId = this.getUuidValue(projectId)
+    this.staticMethodsService.saveNavigate(`/project/${strictedId}`)
   }
 
 

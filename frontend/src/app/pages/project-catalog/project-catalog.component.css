@@ -97,6 +97,7 @@
   padding: 2vh 1vw;
   transition: background-color 0.4s ease;
   height: fit-content;
+  cursor: pointer;
   .projectImg{
     width: 100%;
   }

@@ -57,6 +57,6 @@ export const appConfig: ApplicationConfig = {
       provide:MAT_DATE_LOCALE,
       useValue:'ru-RU'
     },
-    provideNgxMask(maskConfig)
+    provideNgxMask(maskConfig),
   ]
 };
