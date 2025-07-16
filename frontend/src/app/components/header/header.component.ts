@@ -101,6 +101,10 @@ export class HeaderComponent implements OnInit {
   }
 
   onBurgerMenuChanged(event: Event) {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    })
     const input = event.target as HTMLInputElement;
     this.isBurgerMenuOpened = input.checked;
     this.isBurgerMenuExpanded.emit(this.isBurgerMenuOpened);
