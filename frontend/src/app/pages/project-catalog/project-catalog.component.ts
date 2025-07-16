@@ -16,6 +16,8 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import { DaysLeftPipe } from '../../pipes/days-left.pipe';
 import {StaticMethodsService} from '../../utils/static-methods.service';
+import {log} from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
+import {NotificationService} from '../../components/notification/notification.service';
 
 export interface projectInfo{
   "id": number,
@@ -101,6 +103,7 @@ export class ProjectCatalogComponent implements OnInit{
     },
   ]
   isLoadingProjects = false
+  isLoadingSaveButton = false
   params = new HttpParams()
   defaultFilter = {
     limit:10
@@ -109,7 +112,8 @@ export class ProjectCatalogComponent implements OnInit{
               private fb : FormBuilder,
               private _activatedRoute:ActivatedRoute,
               private router:Router,
-              private staticMethodsService:StaticMethodsService) {
+              private staticMethodsService:StaticMethodsService,
+              private notification:NotificationService) {
       this.filterForm = this.fb.group({
         enteredProjectName:[''],
         category:[[]],
@@ -139,6 +143,30 @@ export class ProjectCatalogComponent implements OnInit{
         this.isLoadingProjects = false
       }
     })
+  }
+
+  onClickSaveButton($event:any){
+    $event.stopPropagation()
+  }
+  onChangeSaveButtonValue = ($event:any,cardId:number) => {
+    const input = $event.currentTarget as HTMLInputElement;
+    if (input?.checked) {
+      this.isLoadingProjects = true
+      this.ApiUrlsService.project.addToFavourites(cardId).subscribe({
+        next:data => {
+          this.notification.success({successDescription:"successAddToFavourites"})
+          this.isLoadingProjects = false
+        },
+        error:err => {
+          if(err.error.code === 'USER_FAVORITE_ALREADY_EXISTS'){
+            this.notification.errorNotif({errorDescription:'projectAlreadyInFavourites'})
+          }
+          this.loadProjects()
+        }
+      })
+    } else {
+
+    }
   }
 
   updateQueryParams() {

@@ -353,7 +353,8 @@
     "quitSystem": "Выйти"
   },
 
-  "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!"
-
+  "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",
+  "projectAlreadyInFavourites": "Проект уже добавлен в ваши Избранные!",
+  "successAddToFavourites": "Проект успешно добавлен в Избранные!"
 
 }

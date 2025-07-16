@@ -358,5 +358,7 @@
     "quitSystem": "Шығу"
   },
 
-  "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!"
+  "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",
+  "projectAlreadyInFavourites": "Жоба бұрыннан сіздің Таңдаулыларыңызға қосылған!",
+  "successAddToFavourites": "Жоба сәтті Таңдаулыларға қосылды!"
 }

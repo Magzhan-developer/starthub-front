@@ -113,7 +113,7 @@ export class ApiUrlsService {
     },
     deleteProjectById : (id:number) => {
       return this._httpClient.delete<BasicResponse>(`${this.BASIC_URL}api/projects/${id}`)
-    }
+    },
   }
 
   project = {
@@ -128,6 +128,9 @@ export class ApiUrlsService {
     },
     getCountryCode : () => {
       return this._httpClient.get(this.COUNTRY_INFO_URL)
+    },
+    addToFavourites : (projectId:number) => {
+      return this._httpClient.post(`${this.USER_PERSONAL_INFO}me/favorites/${projectId}/`,{},{headers: this.getBasicHeader()})
     }
 
   }
