@@ -18,16 +18,20 @@ import {SidebarComponent} from '../components/header/sidebar/sidebar.component';
 export class LayoutComponent{
   t = appTranslator()
   isFooterNeeded = true
-  footerIsNotNeededRoutes = ['create-project','profile','catalog']
+  footerIsNotNeededRoutes = ['create-project','profile','catalog','profile','catalog']
   isBurgerMenuOpened = false
   isUserAuthorized = false
   constructor(private router: Router,private StaticMethodsService:StaticMethodsService) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        const pathname = event.urlAfterRedirects.split('/').filter(path => path !== "")
-        this.isFooterNeeded = !pathname.some(path => this.footerIsNotNeededRoutes.includes(path))
-    })
+        const urlTree = this.router.parseUrl(event.urlAfterRedirects);
+        const pathSegments = urlTree.root.children['primary']?.segments.map(s => s.path) || [];
+
+        this.isFooterNeeded = !pathSegments.some(segment =>
+          this.footerIsNotNeededRoutes.includes(segment)
+        );
+      });
   }
 
   @HostListener('window:scroll', [])

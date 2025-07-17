@@ -148,6 +148,14 @@
 @media (max-width: 1200px) {
 
 }
+@media (max-width: 910px) {
+  .searchPanelContainer{
+    flex-direction: column;
+  }
+  .searchInputContainer{
+    width: 100%;
+  }
+}
 
 @media (max-width: 768px) {
 

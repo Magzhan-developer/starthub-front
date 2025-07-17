@@ -48,7 +48,6 @@ export const routes: Routes = [
     ],
 
   },
-  // { path:'access-denied',component:AccessDeniedComponent,canActivate:[accessDeniedGuard]},
-  { path:'access-denied',component:AccessDeniedComponent},
+  { path:'access-denied',component:AccessDeniedComponent,canActivate:[accessDeniedGuard]},
   { path: '**', component: NotFoundComponent }
 ];

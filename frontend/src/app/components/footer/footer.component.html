@@ -1,18 +1,54 @@
-<footer>
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-column" *ngFor="let footerItem of footerItems">
-                <h3>{{t(footerItem.columnHeadDefinition)}}</h3>
-                <ul>
-                    <li *ngFor="let columnItem of footerItem.columnItems">
-                        <img style="color: white" *ngIf="columnItem.iconPath && isSafeIcon(columnItem.iconPath)"  [src]="'assets/icons/' + columnItem.iconPath" width="30" height="30" alt="">
-                        <a *ngIf="isSafeLink(columnItem.link)"  (click)="navigateByUrl(columnItem.link)">{{(footerItem.columnHeadDefinition === 'social_networks' ? columnItem.name : columnItem.name | transloco)}}</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 StartHub.kz. {{t('all_rights_reserved')}}</p>
-        </div>
+<!--<footer>-->
+<!--    <div class="container">-->
+<!--        <div class="footer-grid">-->
+<!--            <div class="footer-column" *ngFor="let footerItem of footerItems">-->
+<!--                <h3>{{t(footerItem.columnHeadDefinition)}}</h3>-->
+<!--                <ul>-->
+<!--                    <li *ngFor="let columnItem of footerItem.columnItems">-->
+<!--                        <img style="color: white" *ngIf="columnItem.iconPath && isSafeIcon(columnItem.iconPath)"  [src]="'assets/icons/' + columnItem.iconPath" width="30" height="30" alt="">-->
+<!--                        <a *ngIf="isSafeLink(columnItem.link)"  (click)="navigateByUrl(columnItem.link)">{{(footerItem.columnHeadDefinition === 'social_networks' ? columnItem.name : columnItem.name | transloco)}}</a>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="footer-bottom">-->
+<!--            <p>&copy; 2024 StartHub.kz. {{t('all_rights_reserved')}}</p>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</footer>-->
+
+
+<div class="footer-mainContainer">
+  <div class="makeDreams-systemIcon">
+    <p>
+      <span>Воплощайте</span> мечты в<br>
+      реальность вместе <span>с нами !</span>
+    </p>
+
+    <img src="assets/icons/startHub-icon.svg" oncontextmenu="return false;" alt="startHub-icon">
+  </div>
+  <div class="links-block">
+    <div class="links-block-with-icon flex1">
+      <span>{{'Социальные сети'}}</span>
+      <div class="socialLinksBlock">
+        <img *ngFor="let iconedLinks of withIconLinks.columnItems" [src]="'assets/icons/' + iconedLinks.iconPath" (click)="navigateByUrl(iconedLinks.link)" [alt]="'social link of ' + iconedLinks.name">
+      </div>
     </div>
-</footer>
+    <div class="help-info flex1">
+      <div class="help-info-column" *ngFor="let helpInfoColumn of footerItems">
+        <h3>{{helpInfoColumn.columnHeadDefinition | transloco}}</h3>
+        <div class="help-info-column-items">
+          <span *ngFor="let item of helpInfoColumn.columnItems" (click)="navigateByUrl(item.link)">{{item.name | transloco}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="legal-notice">
+    <div class="allRightsReserved">
+                  <p>&copy; 2024 StartHub.kz. {{t('all_rights_reserved')}}</p>
+    </div>
+    <div class="usePolitics">
+      <a *ngFor="let politic of usePolitics" [href]="politic.link">{{politic.label}}</a>
+    </div>
+  </div>
+</div>

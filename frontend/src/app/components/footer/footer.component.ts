@@ -52,19 +52,38 @@ export class FooterComponent {
         {name:'privacy_policy', link:'../about'},
         {name:'platform_rules', link:'../about'}
       ]
-    },{
-      columnHeadDefinition:'social_networks',
-      columnItems:[
-        {name:'Twitter', link:'https://twitter.com',iconPath:'twitter.png'},
-        {name:'GitHub', link:'https://github.com',iconPath:'github.png'},
-        {name:'YouTube', link:'https://www.youtube.com/',iconPath:'youtube.png'},
-        {name:'LinkedIn', link:'https://linkedin.com',iconPath:'linkedin.png'}
-      ]
     }
   ]
+  withIconLinks = {
+    columnHeadDefinition:'social_networks',
+    columnItems:[
+      {name:'Twitter', link:'https://twitter.com',iconPath:'twitter.png'},
+      {name:'GitHub', link:'https://github.com',iconPath:'github.png'},
+      {name:'YouTube', link:'https://www.youtube.com/',iconPath:'youtube.png'},
+      {name:'LinkedIn', link:'https://linkedin.com',iconPath:'linkedin.png'}
+    ]
+  }
   allowedIcons = ['twitter.png', 'github.png', 'youtube.png', 'linkedin.png'];
   allowedLinkPrefixes = ['https://', '../', '#'];
   allowedHosts = ['https://twitter.com', 'https://github.com','https://facebook.com','https://instagram.com','https://linkedin.com','https://www.youtube.com/'];
+  usePolitics = [
+    {
+      link:'#',
+      label:'Политика конфиденциальности'
+    },
+    {
+      link:'#',
+      label:'Пользовательское соглашение'
+    },
+    {
+      link:'#',
+      label:'Условия использования'
+    },
+    {
+      link:'#',
+      label:'Политика использования файлов cookie'
+    },
+  ]
 
   isSafeIcon(iconPath: string): boolean {
     return this.allowedIcons.includes(iconPath);
