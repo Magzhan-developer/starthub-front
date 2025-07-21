@@ -18,7 +18,7 @@ import {SidebarComponent} from '../components/header/sidebar/sidebar.component';
 export class LayoutComponent{
   t = appTranslator()
   isFooterNeeded = true
-  footerIsNotNeededRoutes = ['create-project','profile','catalog','profile','catalog']
+  footerIsNotNeededRoutes = ['create-project','profile','catalog','profile','catalog','project','help']
   isBurgerMenuOpened = false
   isUserAuthorized = false
   constructor(private router: Router,private StaticMethodsService:StaticMethodsService) {
