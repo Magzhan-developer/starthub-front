@@ -15,18 +15,8 @@
       <a [href]="checkForValidInternalUrl(navchild.linkToThePage) ? navchild.linkToThePage : '/'"><span>{{navchild.translationCode | transloco}}</span></a>
     </li>
     <li (click)="onClickQuit()" *ngIf="isUserAuthorized">
-      <fa-icon [icon]="faArrowRightFromBracket" style="font-size: 1.5vw;color: red"></fa-icon>
+      <fa-icon [icon]="faArrowRightFromBracket" style="font-size: clamp(1.5rem,1.4vw,5rem);color: red"></fa-icon>
       <a [href]="checkForValidInternalUrl('/sign-out') ? '/sign-out' : '/'"><span style="color: red">{{'sidebarTranslations.quitSystem' | transloco}}</span></a>
     </li>
   </ul>
-
-<!--  <div class="toggleBtnBlock">-->
-<!--    <label class="ui-switch">-->
-<!--      <input type="checkbox">-->
-<!--      <div class="slider">-->
-<!--        <div class="circle"></div>-->
-<!--      </div>-->
-<!--    </label>-->
-
-<!--  </div>-->
 </div>
