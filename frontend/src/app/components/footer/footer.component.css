@@ -1,5 +1,6 @@
 .footer-mainContainer{
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   padding: 0 10vw;
   color: white;
   font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -13,7 +14,7 @@
   display: flex;
   justify-content: space-between;
   p{
-    font-size: clamp(1vw,3vw, 4vw);
+    font-size: clamp(2rem,3vw, 4rem);
     font-weight: bold;
 
     span{
@@ -22,7 +23,7 @@
   }
 
   img{
-    width: clamp(8vw, 10vw,20vw);
+    width: clamp(6rem, 10vw,12rem);
     aspect-ratio: 1/1;
     user-select: none;
   }
@@ -36,14 +37,14 @@
   flex-direction: column;
   gap: 10px;
   span{
-    font-size: clamp(1vw,1.5vw, 4vw);
+    font-size: clamp(1rem,1.5vw, 1.7rem);
   }
 }
 .socialLinksBlock{
   display: flex;
   gap: 20px;
   img{
-    width: clamp(1vw,1.8vw, 4vw);
+    width: clamp(1rem,3vw,3rem);
     aspect-ratio: 1/1;
   }
 }
@@ -55,11 +56,11 @@
   display: flex;
   flex-direction: column;
   span{
-    font-size: clamp(0vw,0.8vw,2vw);
+    font-size: clamp(0.8rem,1vw,1.2rem);
   }
 
   h3{
-    font-size: clamp(1vw,1.2vw,3vw);
+    font-size: clamp(0.9rem,1.2vw,1.3rem);
   }
 }
 .help-info-column-items{
@@ -77,6 +78,38 @@
   grid-template-columns: repeat(2,1fr);
 }
 .allRightsReserved,.usePolitics > a{
-  font-size: clamp(1vw,1vw,4vw);
+  font-size: clamp(1rem,1.5vw,1.5rem);
   color: white;
+}
+
+
+@media (max-width: 1800px) {
+  .links-block{
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+@media (max-width: 750px) {
+  .legal-notice{
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .help-info{
+    flex-direction: column;
+  }
+  .help-info-column{
+    width: 100%;
+  }
+  .help-info-column-items{
+    flex-direction: row;
+  }
+}
+@media (max-width: 640px) {
+  .usePolitics{
+    display: flex;
+    flex-direction: column;
+  }
 }

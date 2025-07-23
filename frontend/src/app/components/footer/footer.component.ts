@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, HostListener} from '@angular/core';
 import {TranslocoModule} from '@ngneat/transloco';
 import {NgForOf, NgIf} from '@angular/common';
 import {Router} from '@angular/router';
@@ -84,6 +84,12 @@ export class FooterComponent {
       label:'Политика использования файлов cookie'
     },
   ]
+  @HostListener('window:resize',['$event'])
+    onResize(event: Event) {
+        if(window.innerWidth <= 700){
+         this.footerItems = this.footerItems.filter(item => item.columnHeadDefinition !== 'contacts')
+        }
+  }
 
   isSafeIcon(iconPath: string): boolean {
     return this.allowedIcons.includes(iconPath);
