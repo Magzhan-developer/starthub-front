@@ -6,7 +6,7 @@
     "changeOrigin": true
   },
   {
-    "context":[ "/ai" ],
+    "context":[ "/copilot" ],
     "target": "http://46.149.69.209:8005/",
     "secure": false,
     "changeOrigin": true

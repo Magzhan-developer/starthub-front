@@ -1,0 +1,72 @@
+<!-- Иконка Copilot -->
+<div
+  *ngIf="iconVisible"
+  class="copilot-icon"
+  (click)="openCopilot()"
+  style="
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 10000;
+    cursor: pointer;
+  "
+>
+  <img
+    src="assets/icons/startHub-icon.svg"
+    alt="Copilot"
+    width="56"
+    height="56"
+  />
+</div>
+
+<!-- Popup Copilot -->
+<div
+  *ngIf="copilotVisible"
+  #copilotBox
+  class="copilot-box"
+  [ngStyle]="{
+    top: copilotPosition.top + 'px',
+    left: copilotPosition.left + 'px'
+  }"
+  style="position: absolute; z-index: 10001"
+>
+  <button
+    (click)="closeCopilot()"
+    class="copilot-box-close"
+    title="Закрыть"
+    type="button"
+    aria-label="Закрыть"
+    style="
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      background: var(--primary-color, #101828);
+      color: var(--white, #fff);
+      border: none;
+      box-shadow: 0 1px 4px rgba(16, 24, 40, 0.08);
+    "
+  >
+    <span style="font-size: 1.3rem">&#10005;</span>
+  </button>
+  <p class="copilot-selected-text" *ngIf="selectedText">«{{ selectedText }}»</p>
+  <textarea
+    [(ngModel)]="copilotQuestion"
+    placeholder="Введите вопрос про выделенный текст..."
+  ></textarea>
+  <button (click)="askCopilot()" [disabled]="isLoading || !copilotQuestion">
+    Отправить
+  </button>
+  <div *ngIf="isLoading" class="copilot-loading"><em>Загрузка...</em></div>
+  <div *ngIf="copilotAnswer" class="copilot-answer">
+    <strong>Ответ:</strong> {{ copilotAnswer }}
+  </div>
+</div>
