@@ -26,7 +26,7 @@ interface footerItem{
 })
 export class FooterComponent {
   t = appTranslator()
-
+  date = new Date()
   constructor(private _router:Router) {}
 
   footerItems:footerItem[] = [
