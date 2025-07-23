@@ -13,8 +13,9 @@
   box-shadow: 0 0 12px #999999;
   border-radius: 15px;
   align-items: center;
+
   img{
-    width: 1.4vw;
+    width: clamp(2rem,1.4vw,3rem);
     height: 3vh;
   }
 
@@ -27,16 +28,15 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-
   strong{
-    font-size: 1vw;
+    font-size: clamp(1rem,1vw,2rem);
   }
   .notification-body{
-    font-size: 0.8vw;
+    font-size: clamp(1rem,0.8vw,2rem);
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 50vw;
   }
-}
-.notification-body{
-  white-space: pre-line;
 }
 .closeBtn{
   background: transparent;

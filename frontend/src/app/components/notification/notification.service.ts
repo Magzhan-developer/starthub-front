@@ -39,7 +39,8 @@ export class NotificationService  {
         {
           toastComponent: CustomNotificationComponent,
           positionClass: 'toast-top-right',
-          toastClass: 'ngx-toastr custom-toast-wrapper'
+          toastClass: 'ngx-toastr custom-toast-wrapper',
+          timeOut:4000
         },
         'success'
       );
