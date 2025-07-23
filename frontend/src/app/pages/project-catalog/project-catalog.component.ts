@@ -16,47 +16,13 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import { DaysLeftPipe } from '../../pipes/days-left.pipe';
 import {StaticMethodsService} from '../../utils/static-methods.service';
-import {log} from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
 import {NotificationService} from '../../components/notification/notification.service';
-
-export interface projectInfo{
-  "id": number,
-  "name": string,
-  "slug": string,
-  "description": string,
-  "category": {
-    "id": number,
-    "name": string,
-    "slug": string
-  },
-  "company": {
-    "name": string,
-    "slug": string,
-    "founder": {
-      "name": string,
-      "surname": string,
-      "description": string
-    },
-    "country_code": string,
-    "business_id": string,
-    "established_date": string
-  },
-  "creator_id": number,
-  "funding_model": {
-    "id": number,
-    "name": string,
-    "slug": string
-  },
-  "goal_sum": number,
-  "current_sum": number,
-  "deadline": string,
-  "stage": string,
-  "projectImg":string
-}
+import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
+import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
 
 @Component({
   selector: 'app-project-catalog',
-  imports: [CommonModule,ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent,DaysLeftPipe],
+  imports: [CommonModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent, DaysLeftPipe, BasicProjectCardComponent],
   standalone:true,
   templateUrl: './project-catalog.component.html',
   styleUrls: ['./project-catalog.component.css']
@@ -64,7 +30,7 @@ export interface projectInfo{
 export class ProjectCatalogComponent implements OnInit{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  projects:projectInfo[] = [];
+  projects!:projectInfo[];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
   categoriesList = [

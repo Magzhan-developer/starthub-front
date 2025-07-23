@@ -82,6 +82,7 @@ export class ProfileComponent implements OnInit{
   currentMode = 'show'
   projectsData:Array<projectsDataTypes> = []
   userProjectsStatus:string = ''
+  userFavouriteProjects!:any
   projectCardsActionButtons = [
     {
       btn_code:'just_edit',
@@ -167,11 +168,34 @@ export class ProfileComponent implements OnInit{
     })
   }
 
+  getProjects(projectType:'chosenProjects' | 'myProjects'){
+    this.isLoadingPage = true
+    this._urlService.profileApi.getUserFavouriteProjects().subscribe({
+      next: (res) => {
+        this.userFavouriteProjects = res
+        this.isLoadingPage = false
+      },
+      error:(err) => {
+        console.error(err)
+        this.isLoadingPage = false
+      }
+    })
+  }
 
 
   changeTab(tabValue:string){
     this.selectedTab = tabValue
     this.staticMethods.updateQueryParams({...this.defaultFilter,currentTab:tabValue})
+    switch (tabValue){
+      case 'profile':
+        this.reloadProfileData()
+        break
+      case 'chosenProjects':
+        this.getProjects('chosenProjects')
+        break
+      default:
+        console.log('just log')
+    }
   }
   onEdit(){
     this.currentMode = 'edit'

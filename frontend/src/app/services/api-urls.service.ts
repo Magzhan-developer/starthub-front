@@ -8,8 +8,8 @@ import {BasicResponse} from '../interfaces/basicResponse';
 import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
-import {projectInfo} from '../pages/project-catalog/project-catalog.component';
 import {TokenService} from './token-service';
+import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
 
 export interface userProfileInterface {
   email:string,
@@ -100,6 +100,9 @@ export class ApiUrlsService {
     },
     updateUserProfile: (body: userProfileUpdateBody): Observable<BasicResponse> => {
       return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body,{headers: this.getBasicHeader()});
+    },
+    getUserFavouriteProjects: () : Observable<BasicResponse> => {
+      return this._httpClient.get<BasicResponse>(`${this.USER_PERSONAL_INFO}me/favorites/`,{headers: this.getBasicHeader()})
     },
     getUserProjects:() => {
     // ,this.tokenInHeader

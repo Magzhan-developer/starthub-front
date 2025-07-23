@@ -104,7 +104,7 @@
       </div>
       <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
     </div>
-    <div class="w100-h100 supportedProjects" *ngIf="selectedTab === 'supportedProjects'">
+    <div *ngIf="selectedTab === 'supportedProjects'" class="w100-h100 supportedProjects">
       <div class="dsp-flex flex-directionColumn color-white supportedProjectsDesc basic-desc-part">
         <h1>{{'Ваш вклад — это старт чего-то большого'}}</h1>
         <span>{{'Здесь появятся стартапы, которым вы решите дать шанс.\n' +
@@ -115,7 +115,7 @@
       </div>
       <img class="profile-arrow" src="assets/images/profile-arrow.png" alt="">
     </div>
-    <div class="w100-h100 chosenProjects" *ngIf="selectedTab === 'chosenProjects'">
+    <div *ngIf="selectedTab === 'chosenProjects'" class="w100-h100 chosenProjects">
       <div class="dsp-flex flex-directionColumn color-white basic-desc-part max-width-60percent" style="gap:8vh">
         <h1>{{'Здесь будут ваши избранные проекты'}}</h1>
         <span>{{'Сохраняйте проекты, которые вас вдохновляют, чтобы вернуться к ним позже. Это могут быть идеи, которые вы хотите поддержать, изучить глубже или просто не потерять из виду.'}}</span>

@@ -21,7 +21,7 @@ interface wealthItem{
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent implements OnInit{
+export class HomeComponent{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
   cardItems = [
@@ -199,12 +199,6 @@ export class HomeComponent implements OnInit{
       index:4
     },
   ]
-  constructor(private notification:NotificationService) {
-  }
-
-  ngOnInit() {
-    this.notification.success({successDescription:'successAddToFavourites'});
-  }
 
   protected readonly faUserCircle = faUserCircle;
   protected readonly faCircleUser = faCircleUser;
