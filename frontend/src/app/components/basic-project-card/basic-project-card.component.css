@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 1vw;
-  padding: 2vh 1vw;
+  padding: 2rem;
   transition: background-color 0.4s ease;
   height: fit-content;
   cursor: pointer;
@@ -23,7 +23,7 @@
   align-items: center;
 
   h2{
-    font-size: 2vw;
+    font-size: clamp(1.7rem, 1.8vw, 3rem);
   }
 }
 
@@ -44,10 +44,19 @@
     aspect-ratio: 1/1;
   }
 }
+.sborPercentage .ostalosDney{
+  span{
+    font-size: clamp(1.3rem, 1vw, 2rem);
+  }
+}
 
 .shareBtn{
   padding: 1vh 1vw;
   color: black;
   background-color: white;
-  border-radius: 0.6vw;
+  border-radius: 10px;
+  font-size: clamp(1.16rem, 1vw, 2rem);
+}
+.companyFounderName{
+  font-size: clamp(1.16rem, 1vw, 2rem);
 }

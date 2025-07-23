@@ -6,17 +6,17 @@
   </div>
   <div class="progress-line"></div>
   <div class="dsp-flex ai-center jc-sb mt-2vh">
-    <span class="fs-1vw">{{'0% собрано'}}</span>
+    <span class="sborPercentage">{{'0% собрано'}}</span>
     <div class="ostalosDney">
-      <span class="material-symbols-outlined" style="font-size: 1.3vw">schedule</span>
-      <span class="fs-1vw">{{project.deadline | daysLeft}}</span>
+      <span class="material-symbols-outlined">schedule</span>
+      <span>{{project.deadline | daysLeft}}</span>
     </div>
   </div>
   <div class="dsp-flex jc-sb ai-center mt-2vh">
     <div class="dsp-flex gap-10 ai-center">
-      <fa-icon [icon]="faUserCircle" style="font-size: 1.5vw"></fa-icon>
-      <span class="fs-1vw">{{project.company.founder.surname + " " + project.company.founder.name}}</span>
+      <fa-icon [icon]="faUserCircle" size="2x"></fa-icon>
+      <span class="companyFounderName">{{project.company.founder.surname + " " + project.company.founder.name}}</span>
     </div>
-    <button class="shareBtn fs-1vw">{{'Поделиться'}}</button>
+    <button class="shareBtn">{{'Поделиться'}}</button>
   </div>
 </div>

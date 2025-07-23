@@ -32,28 +32,6 @@
       <ng-container *ngFor="let project of projects">
         <app-basic-project-card [project]="project" [saveButtonNeed]="true" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-basic-project-card>
       </ng-container>
-<!--        <div class="project-card" *ngFor="let project of projects" (click)="goToProjectPage(project.id)">-->
-<!--          <img class="projectImg" [src]="project.projectImg ? project.projectImg : 'assets/images/default-project-photo.png'" alt="">-->
-<!--          <div class="project-card-title">-->
-<!--            <h2>{{project.name}}</h2>-->
-<!--            <app-save-button [cardId]="project.id" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-save-button>-->
-<!--          </div>-->
-<!--          <div class="progress-line"></div>-->
-<!--          <div class="dsp-flex ai-center jc-sb mt-2vh">-->
-<!--            <span class="fs-1vw">{{'0% собрано'}}</span>-->
-<!--            <div class="ostalosDney">-->
-<!--              <span class="material-symbols-outlined" style="font-size: 1.3vw">schedule</span>-->
-<!--              <span class="fs-1vw">{{project.deadline | daysLeft}}</span>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--          <div class="dsp-flex jc-sb ai-center mt-2vh">-->
-<!--            <div class="dsp-flex gap-10 ai-center">-->
-<!--              <fa-icon [icon]="faUserCircle" style="font-size: 1.5vw"></fa-icon>-->
-<!--              <span class="fs-1vw">{{project.company.founder.surname + " " + project.company.founder.name}}</span>-->
-<!--            </div>-->
-<!--            <button class="shareBtn fs-1vw">{{'Поделиться'}}</button>-->
-<!--          </div>-->
-<!--        </div>-->
     </div>
     </app-container-with-loader>
 
