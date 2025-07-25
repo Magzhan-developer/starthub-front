@@ -101,12 +101,11 @@ export class ApiUrlsService {
     updateUserProfile: (body: userProfileUpdateBody): Observable<BasicResponse> => {
       return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body,{headers: this.getBasicHeader()});
     },
-    getUserFavouriteProjects: () : Observable<BasicResponse> => {
-      return this._httpClient.get<BasicResponse>(`${this.USER_PERSONAL_INFO}me/favorites/`,{headers: this.getBasicHeader()})
+    getUserFavouriteProjects: () : Observable<projectInfo[]> => {
+      return this._httpClient.get<projectInfo[]>(`${this.USER_PERSONAL_INFO}me/favorites/`,{headers: this.getBasicHeader()})
     },
-    getUserProjects:() => {
-    // ,this.tokenInHeader
-      return this._httpClient.get<UserProjectsResponse>(`${this.BASIC_URL}user-info/get-user-projects`);
+    getUserProjects:(params:HttpParams) => {
+      return this._httpClient.get<projectInfo[]>(`${this.PROJECT_URL}me`,{headers: this.getBasicHeader(),params})
     }
   }
 
@@ -134,8 +133,10 @@ export class ApiUrlsService {
     },
     addToFavourites : (projectId:number) => {
       return this._httpClient.post(`${this.USER_PERSONAL_INFO}me/favorites/${projectId}/`,{},{headers: this.getBasicHeader()})
-    }
-
+    },
+    removeFromFavourites: (projectId:number) => {
+      return this._httpClient.delete(`${this.USER_PERSONAL_INFO}me/favorites/${projectId}/`,{headers: this.getBasicHeader()})
+    },
   }
 
   createProject(projectData: any): Observable<any> {

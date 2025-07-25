@@ -1,6 +1,6 @@
 <div style="position: relative" (click)="onClickSaveButton($event)">
   <label class="container">
-    <input type="checkbox" (change)="onChangeSaveButtonValue($event,cardId)"/>
+    <input type="checkbox" [checked]="isChecked" (change)="onChangeSaveButtonValue($event,cardId)"/>
     <svg
       class="save-regular"
       xmlns="http://www.w3.org/2000/svg"

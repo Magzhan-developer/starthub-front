@@ -2,7 +2,7 @@
   <img class="projectImg" [src]="project.projectImg ? project.projectImg : 'assets/images/default-project-photo.png'" alt="">
   <div class="project-card-title">
     <h2>{{project.name}}</h2>
-    <app-save-button *ngIf="saveButtonNeed" [cardId]="project.id" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-save-button>
+    <app-save-button *ngIf="saveButtonNeed" [isChecked]="isChecked" [cardId]="project.id" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-save-button>
   </div>
   <div class="progress-line"></div>
   <div class="dsp-flex ai-center jc-sb mt-2vh">

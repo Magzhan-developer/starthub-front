@@ -115,13 +115,20 @@
       </div>
       <img class="profile-arrow" src="assets/images/profile-arrow.png" alt="">
     </div>
-    <div *ngIf="selectedTab === 'chosenProjects'" class="w100-h100 chosenProjects">
-      <div class="dsp-flex flex-directionColumn color-white basic-desc-part max-width-60percent" style="gap:8vh">
-        <h1>{{'Здесь будут ваши избранные проекты'}}</h1>
-        <span>{{'Сохраняйте проекты, которые вас вдохновляют, чтобы вернуться к ним позже. Это могут быть идеи, которые вы хотите поддержать, изучить глубже или просто не потерять из виду.'}}</span>
-        <button style="align-self: flex-start">{{'Перейти'}}</button>
-      </div>
-      <img src="assets/images/favourite-profile.png" alt="" class="favourite-profile">
+    <div *ngIf="selectedTab === 'chosenProjects'" class="w100-h100" [ngClass]="userFavouriteProjects.length === 0 ? 'chosenProjects' : 'griddedChosenProjects'">
+      <ng-container *ngIf="userFavouriteProjects.length === 0;else favouriteProjects">
+        <div class="dsp-flex flex-directionColumn color-white basic-desc-part max-width-60percent" style="gap:8vh">
+          <h1>{{'Здесь будут ваши избранные проекты'}}</h1>
+          <span>{{'Сохраняйте проекты, которые вас вдохновляют, чтобы вернуться к ним позже. Это могут быть идеи, которые вы хотите поддержать, изучить глубже или просто не потерять из виду.'}}</span>
+          <button style="align-self: flex-start">{{'Перейти'}}</button>
+        </div>
+        <img src="assets/images/favourite-profile.png" alt="" class="favourite-profile">
+      </ng-container>
+      <ng-template #favouriteProjects>
+        <ng-container *ngFor="let project of userFavouriteProjects">
+          <app-basic-project-card [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue" [isChecked]="project.isFavourite" [project]="project" [saveButtonNeed]="true"></app-basic-project-card>
+        </ng-container>
+      </ng-template>
     </div>
   </app-container-with-loader>
 </div>

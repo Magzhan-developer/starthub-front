@@ -17,6 +17,9 @@ import {animate, style, transition, trigger} from '@angular/animations';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
+import {HttpParams} from '@angular/common/http';
+import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
+import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -31,7 +34,8 @@ import {NotificationService} from '../../components/notification/notification.se
     TranslocoPipe,
     NgStyle,
     FaIconComponent,
-    ContainerWithLoaderComponent
+    ContainerWithLoaderComponent,
+    BasicProjectCardComponent
   ],
   templateUrl: './profile.component.html',
   standalone: true,
@@ -50,57 +54,11 @@ import {NotificationService} from '../../components/notification/notification.se
 
 })
 export class ProfileComponent implements OnInit{
-  userInfo?  :ProfileInfo = {
-    user_name:'',
-    user_fullName:'',
-    user_phoneNumber:'',
-    description:''
-  }as ProfileInfo;
   isLoadingPage = false
-  isUserProfileConfigured = true
   profileForm: FormGroup;
-  profileItems = [
-    {
-      labelStr:'Ваше имя',
-      formControlName:'user_fullName',
-    },
-    {
-      labelStr:'Ваша электронная почта',
-      formControlName:'user_name',
-    },
-    {
-      labelStr:'Ваш номер телефона',
-      formControlName:'user_phoneNumber',
-    },
-    {
-      labelStr:'Опишите себя',
-      formControlName:'description',
-    },
-  ]
-  isFormActive = false
   selectedTab = 'profile'
   currentMode = 'show'
-  projectsData:Array<projectsDataTypes> = []
-  userProjectsStatus:string = ''
-  userFavouriteProjects!:any
-  projectCardsActionButtons = [
-    {
-      btn_code:'just_edit',
-      onBtnClick:($event:any) => {
-        this.navigateByRoute('project',$event.currentTarget.parentElement.parentElement.id)
-      }
-    },
-    {
-      btn_code:'update',
-      onBtnClick:($event:any) => {
-        this.navigateByRoute('project',$event.currentTarget.parentElement.parentElement.id)
-      }
-    },
-    {
-      btn_code:'statistics',
-      onBtnClick:() => {}
-    }
-  ]
+  userFavouriteProjects:projectInfo[] = []
   profileTabs = [
     {
       tabName:'profilePage.tabs.profile',
@@ -123,6 +81,7 @@ export class ProfileComponent implements OnInit{
   formSubmitted = false
   imagePreview: string | null = null;
   selectedFile: File | null = null;
+  params = new HttpParams()
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
               private _dialog:MatDialog,
@@ -141,13 +100,16 @@ export class ProfileComponent implements OnInit{
     this.profileForm.get('user_phoneNumber')?.clearAsyncValidators();
   }
   ngOnInit() {
-    this.reloadProfileData()
-
     const queryParams = this.staticMethods.getQueryParams()
     if (queryParams && queryParams['currentTab']) {
       this.selectedTab = queryParams['currentTab'];
     } else {
       this.staticMethods.updateQueryParams(this.defaultFilter);
+    }
+    if(this.selectedTab === 'profile'){
+      this.reloadProfileData()
+    }else if(['chosenProjects','myProjects'].includes(this.selectedTab)){
+      this.getProjects(this.selectedTab as 'chosenProjects' | 'myProjects')
     }
   }
 
@@ -170,31 +132,83 @@ export class ProfileComponent implements OnInit{
 
   getProjects(projectType:'chosenProjects' | 'myProjects'){
     this.isLoadingPage = true
-    this._urlService.profileApi.getUserFavouriteProjects().subscribe({
-      next: (res) => {
-        this.userFavouriteProjects = res
-        this.isLoadingPage = false
-      },
-      error:(err) => {
-        console.error(err)
-        this.isLoadingPage = false
-      }
-    })
+    //избранные проекты пользователя
+    if(projectType === 'chosenProjects'){
+      this._urlService.profileApi.getUserFavouriteProjects().subscribe({
+        next: (res) => {
+          this.userFavouriteProjects = res
+          this.isLoadingPage = false
+        },
+        error:(err) => {
+          console.error(err)
+          this.isLoadingPage = false
+        }
+      })
+    }else{
+      this.params.set('limit',10)
+      this._urlService.profileApi.getUserProjects(this.params).subscribe({
+        next:data => {
+          alert(data)
+          this.isLoadingPage = false
+        },
+        error:err => {
+          alert(err.error)
+          this.isLoadingPage = false
+        }
+      })
+    }
   }
+
+  onClickSaveButton($event:any){
+    $event.stopPropagation()
+  }
+  onChangeSaveButtonValue = ($event:any,cardId:number) => {
+    const input = $event.currentTarget as HTMLInputElement;
+    this.isLoadingPage = true
+    if (input?.checked) {
+      this._urlService.project.addToFavourites(cardId).subscribe({
+        next:data => {
+          this.notification.success({successDescription:"successAddToFavourites"})
+          this.isLoadingPage = false
+        },
+        error:err => {
+          if(err.error.code === 'USER_FAVORITE_ALREADY_EXISTS'){
+            this.notification.errorNotif({errorDescription:'projectAlreadyInFavourites'})
+          }
+          // this.loadProjects()
+        },
+        complete:() => {
+          this.getProjects(this.selectedTab as 'chosenProjects' | 'myProjects')
+        }
+      })
+    } else {
+      this._urlService.project.removeFromFavourites(cardId).subscribe({
+        next:data => {
+          this.notification.success({successDescription:"successAddToFavourites"})
+          this.isLoadingPage = false
+        },
+        error:err => {
+          if(err.error.code === 'USER_FAVORITE_ALREADY_EXISTS'){
+            this.notification.errorNotif({errorDescription:'projectAlreadyInFavourites'})
+          }
+          // this.loadProjects()
+        },
+        complete:() => {
+          this.getProjects(this.selectedTab as 'chosenProjects' | 'myProjects')
+        }
+      })
+    }
+  }
+
 
 
   changeTab(tabValue:string){
     this.selectedTab = tabValue
     this.staticMethods.updateQueryParams({...this.defaultFilter,currentTab:tabValue})
-    switch (tabValue){
-      case 'profile':
-        this.reloadProfileData()
-        break
-      case 'chosenProjects':
-        this.getProjects('chosenProjects')
-        break
-      default:
-        console.log('just log')
+    if(tabValue === 'profile'){
+      this.reloadProfileData()
+    }else if(['chosenProjects','myProjects'].includes(tabValue)){
+      this.getProjects(tabValue as 'chosenProjects' | 'myProjects')
     }
   }
   onEdit(){

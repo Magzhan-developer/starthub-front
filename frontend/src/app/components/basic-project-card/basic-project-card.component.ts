@@ -22,6 +22,7 @@ import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
   styleUrl: './basic-project-card.component.css'
 })
 export class BasicProjectCardComponent {
+  @Input() isChecked!:boolean
   @Input() project!:projectInfo
   @Input() saveButtonNeed!:boolean;
   @Input() onClickSaveButton!:(...args:any[]) => any;

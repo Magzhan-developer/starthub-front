@@ -30,5 +30,6 @@ export interface projectInfo{
   "current_sum": number,
   "deadline": string,
   "stage": string,
-  "projectImg":string
+  "projectImg":string,
+  "isFavourite":boolean
 }
