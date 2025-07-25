@@ -97,7 +97,61 @@ export interface teamMemberInfo {
   ]
 })
 export class ProjectCreateComponent {
+  moderationResult: { verdict: string; explanation: string } | null = null;
+  moderationLoading: boolean = false;
   private translocoService = inject(TranslocoService);
+  @ViewChild('projectImageInput') projectImageInput: any;
+  projectImagePreview: string | null = null;
+  projectImageFile: File | null = null;
+
+  onProjectImageChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      this.projectImageFile = file;
+      this.moderationResult = null;
+      this.moderationLoading = true;
+      // Отправка на /copilot/moderate-image
+      const formData = new FormData();
+      formData.append('image', file);
+      fetch('/copilot/moderate-image/', {
+        method: 'POST',
+        body: formData
+      })
+        .then(async (response) => {
+          this.moderationLoading = false;
+          if (!response.ok) throw new Error('Ошибка модерации');
+          const data = await response.json();
+          this.moderationResult = {
+            verdict: data.verdict,
+            explanation: data.explanation
+          };
+        })
+        .catch(() => {
+          this.moderationLoading = false;
+          this.moderationResult = {
+            verdict: 'error',
+            explanation: 'Ошибка при модерации изображения.'
+          };
+        });
+      // Для предпросмотра
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.projectImagePreview = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeProjectImage(): void {
+    this.projectImageFile = null;
+    this.projectImagePreview = null;
+    this.moderationResult = null;
+    this.moderationLoading = false;
+    if (this.projectImageInput && this.projectImageInput.nativeElement) {
+      this.projectImageInput.nativeElement.value = '';
+    }
+  }
   t = (key: string) => this.translocoService.translate(key);
   @ViewChild('picker') collectionDatePicker!: MatDatepicker<Date>;
   @ViewChild('picker') companyEstablishmentDatePicker!: MatDatepicker<Date>;
@@ -141,7 +195,7 @@ export class ProjectCreateComponent {
   collectionModels:collectionModel[] = [
     {
       collectionModelLabel:'All In',
-      collectionModelDescription:'"Всё или ничего" Как это работает? Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
+      collectionModelDescription:'"Всё или ничего"Как это работает?Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
       collectionModelCode:'allIn',
       funding_model_id:1
     },{

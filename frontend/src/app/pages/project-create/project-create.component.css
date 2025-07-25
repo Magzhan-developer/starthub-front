@@ -1,3 +1,62 @@
+/* Стили для статуса модерации изображения */
+.moderation-status {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.moderation-status .safe {
+  color: #27ae60;
+  font-weight: bold;
+}
+.moderation-status .unsafe {
+  color: #e74c3c;
+  font-weight: bold;
+}
+.moderation-status .potentially-unsafe {
+  color: #f39c12;
+  font-weight: bold;
+}
+.moderation-status .error {
+  color: #c0392b;
+  font-weight: bold;
+}
+.moderation-explanation {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #444;
+}
+/* Стили для блока загрузки и предпросмотра изображения проекта */
+.project-image-upload {
+  margin: 20px 0;
+}
+.image-upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.upload-btn {
+  background: #6034FF;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.preview-img {
+  max-width: 120px;
+  max-height: 120px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.remove-img-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
 
 *{
   color: white;
