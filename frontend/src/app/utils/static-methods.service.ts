@@ -121,4 +121,18 @@ export class StaticMethodsService {
       reader.readAsArrayBuffer(blob);
     });
   }
+
+  cleanObject(obj: Record<string, any>) {
+    return Object.fromEntries(
+      Object.entries(obj).filter(([_, value]) => {
+          console.log('value:', value)
+          return value !== null && value !== '' && value !== undefined && value !== '{}'
+        }
+      )
+    );
+  }
+
+  cloneObject(obj:any){
+    return JSON.parse(JSON.stringify(obj))
+  }
 }

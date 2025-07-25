@@ -3,7 +3,7 @@ import {ApiUrlsService} from '../../services/api-urls.service';
 import { CommonModule } from '@angular/common';
 import {HttpParams} from '@angular/common/http';
 import {TranslocoService} from '@ngneat/transloco';
-import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatSelectModule} from '@angular/material/select';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -19,10 +19,19 @@ import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
 import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {debounceTime, distinctUntilChanged, filter} from 'rxjs';
+
+export interface filterInterface{
+  limit:number,
+  enteredProjectName?:string,
+  category?:string,
+  status?:string,
+  sortBy?:string,
+}
 
 @Component({
   selector: 'app-project-catalog',
-  imports: [CommonModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent, DaysLeftPipe, BasicProjectCardComponent],
+  imports: [CommonModule, ReactiveFormsModule, MatSelectModule, MatProgressSpinnerModule, RouterModule, ContainerWithLoaderComponent, SaveButtonComponent, FaIconComponent, DaysLeftPipe, BasicProjectCardComponent, FormsModule],
   standalone:true,
   templateUrl: './project-catalog.component.html',
   styleUrls: ['./project-catalog.component.css']
@@ -33,47 +42,12 @@ export class ProjectCatalogComponent implements OnInit{
   projects!:projectInfo[];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
-  categoriesList = [
-    {
-      code:'technology'
-    },
-    {
-      code:'culture'
-    },
-    {
-      code:'echology'
-    },
-    {
-      code:'social_projects'
-    },
-  ]
-  sortOptions = [
-    {
-      code:'by_addition_date'
-    },
-    {
-      code:'by_popularity'
-    },
-    {
-      code:'by_raised_funds'
-    },
-    {
-      code:'by_time_to_finish'
-    },
-  ]
-  projectStatuses = [
-    {
-      code:'status_active'
-    },{
-      code:'status_finished'
-    },
-  ]
   isLoadingProjects = false
-  isLoadingSaveButton = false
   params = new HttpParams()
   defaultFilter = {
     limit:10
   }
+
   constructor(private ApiUrlsService: ApiUrlsService,
               private fb : FormBuilder,
               private _activatedRoute:ActivatedRoute,
@@ -82,23 +56,45 @@ export class ProjectCatalogComponent implements OnInit{
               private notification:NotificationService) {
       this.filterForm = this.fb.group({
         enteredProjectName:[''],
-        category:[[]],
-        project_status:[''],
-        projects_sort:[''],
+        category:[''],
+        status:[''],
+        sortBy:[''],
       })
   }
 
   ngOnInit(): void {
-    this.loadProjects();
+    this.filterForm.valueChanges.pipe(debounceTime(300),distinctUntilChanged()).subscribe((filters) => {
+      const filterBody:any = {...this.defaultFilter}
+      if(Object.keys(this.staticMethodsService.cleanObject(filters)).length !== 0){
+        filterBody.filters = JSON.stringify(this.staticMethodsService.cleanObject(filters))
+      }
+      this.updateQueryParams(filterBody)
+      let bodyToRequest = this.defaultFilter;
+      if(filterBody.filters){
+        bodyToRequest = {...bodyToRequest,...JSON.parse(filterBody['filters'])}
+      }
+      this.loadProjects(this.getFilterBodyToLoadProjects(bodyToRequest,'notFirstRender'))
+    })
+
+    const queryParamsObject = this._activatedRoute.snapshot.queryParams
+    let bodyToRequest = this.defaultFilter;
+    if(Object.keys(queryParamsObject).length === 0){
+      this.updateQueryParams(this.defaultFilter)
+    }else{
+      if(queryParamsObject['filters']){
+        this.filterForm.patchValue(JSON.parse(queryParamsObject['filters']))
+        bodyToRequest = this.getFilterBodyToLoadProjects({...this.defaultFilter,...queryParamsObject['filters']},'notFirstRender')
+      }
+    }
+    this.loadProjects(bodyToRequest)
+
   }
 
-  loadProjects(): void {
+  loadProjects(filterObjects:filterInterface): void {
     this.isLoadingProjects = true
-
-    Object.entries(this.defaultFilter).forEach(([key,value]) => {
+    Object.entries(filterObjects).forEach(([key,value]) => {
       this.params = this.params.set(key,value)
     })
-    this.updateQueryParams()
 
     this.ApiUrlsService.project.getProjects(this.params).subscribe({
       next:data => {
@@ -127,7 +123,7 @@ export class ProjectCatalogComponent implements OnInit{
           if(err.error.code === 'USER_FAVORITE_ALREADY_EXISTS'){
             this.notification.errorNotif({errorDescription:'projectAlreadyInFavourites'})
           }
-          this.loadProjects()
+          // this.loadProjects()
         }
       })
     } else {
@@ -135,10 +131,24 @@ export class ProjectCatalogComponent implements OnInit{
     }
   }
 
-  updateQueryParams() {
+  getFilterBodyToLoadProjects(queryBody:filterInterface,renderType:'firstRender' | 'notFirstRender'){
+    console.log('queryBody:',queryBody)
+    const filterBodyForRequest = this.staticMethodsService.cloneObject(queryBody)
+    if(renderType === 'notFirstRender'){
+      if(filterBodyForRequest['category']){
+        filterBodyForRequest['category_slug'] = filterBodyForRequest['category']
+        delete filterBodyForRequest['category']
+      }
+    }
+    console.log('filterBodyForRequest:',filterBodyForRequest)
+    return filterBodyForRequest
+  }
+
+  updateQueryParams(filterObject:any) {
+    console.log('in updateQueryParams:',filterObject)
     this.router.navigate([], {
-      queryParams: this.defaultFilter,
-      queryParamsHandling: 'merge'
+      queryParams: filterObject,
+      queryParamsHandling: 'replace'
     });
   }
 
@@ -147,6 +157,9 @@ export class ProjectCatalogComponent implements OnInit{
     this.staticMethodsService.saveNavigate(`/project/${strictedId}`)
   }
 
+  onChangeSearchInput(){
+    console.log('')
+  }
 
   getUuidValue(id:string | number){
     const additionalString = `_project_${id}`
