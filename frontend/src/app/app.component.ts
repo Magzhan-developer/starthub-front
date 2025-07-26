@@ -8,7 +8,7 @@ import { TokenService } from './services/token-service';
 
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { CopilotPopupComponent } from './components/copilot-popup/copilot-popup.component'; // путь укажите свой
+import { CopilotPopupComponent } from './components/copilot-popup/copilot-popup.component'; 
 
 @Component({
   selector: 'app-root',

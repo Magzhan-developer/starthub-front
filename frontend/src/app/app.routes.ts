@@ -11,15 +11,15 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent : () => import('./pages/login-page/login-page.component').then((m) => m.LoginPageComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },{
     path: 'password-forget',
     loadComponent : () => import('./pages/login-page/password-forget/password-forget.component').then((m) => m.PasswordForgetComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },{
     path: 'register',
     loadComponent : () => import('./pages/login-page/register/register.component').then((m) => m.RegisterComponent),
-    // canActivate: [NoAuthGuard]
+    canActivate: [NoAuthGuard]
   },
   {
     path: 'sign-out',
@@ -39,7 +39,7 @@ export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: 'profile', loadComponent : () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent)},
       { path: 'create-project', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },

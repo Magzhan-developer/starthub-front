@@ -164,6 +164,8 @@ export class ProjectCreateComponent {
       this.moderationResult = null;
       this.moderationLoading = true;
       // Отправка на /copilot/moderate-image
+      // В будущем можно будет вместе с картинкой отправлять и другие данные, 
+      // например описание проекта
       const formData = new FormData();
       formData.append('file', file); // file — это объект File
 
