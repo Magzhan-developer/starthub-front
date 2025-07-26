@@ -1,47 +1,61 @@
-import {Component, inject, ViewChild} from '@angular/core';
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import { Component, inject, ViewChild } from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { AuthService } from '../../auth/auth.service';
-import {ApiUrlsService} from '../../services/api-urls.service';
+import { ApiUrlsService } from '../../services/api-urls.service';
 import { CommonModule } from '@angular/common';
-import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
+import { TranslocoPipe, TranslocoService } from '@ngneat/transloco';
 import {
   MatDatepicker,
   MatDatepickerInput,
   MatDatepickerModule,
-  MatDatepickerToggle
+  MatDatepickerToggle,
 } from '@angular/material/datepicker';
-import {MatInputModule, MatLabel} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatNativeDateModule} from '@angular/material/core';
-import {MatButtonModule} from '@angular/material/button';
-import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faChevronCircleRight, faCirclePlus, faClose, faInfoCircle} from '@fortawesome/free-solid-svg-icons';
-import {animate, style, transition, trigger} from '@angular/animations';
-import {NgxMaskDirective, provideNgxMask} from 'ngx-mask';
+import { MatInputModule, MatLabel } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatButtonModule } from '@angular/material/button';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import {
+  faChevronCircleRight,
+  faCirclePlus,
+  faClose,
+  faInfoCircle,
+} from '@fortawesome/free-solid-svg-icons';
+import { animate, style, transition, trigger } from '@angular/animations';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import {
   MatCell,
-  MatCellDef, MatColumnDef,
-  MatHeaderCell, MatHeaderCellDef,
+  MatCellDef,
+  MatColumnDef,
+  MatHeaderCell,
+  MatHeaderCellDef,
   MatHeaderRow,
   MatHeaderRowDef,
   MatRow,
-  MatRowDef, MatTable
+  MatRowDef,
+  MatTable,
 } from '@angular/material/table';
-import {v4 as uuidv4} from 'uuid';
-import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
-import {Router} from '@angular/router';
-import {projectCreateErrorCodes} from '../../error-codes';
-import {NotificationService} from '../../components/notification/notification.service';
-import {StaticMethodsService} from '../../utils/static-methods.service';
+import { v4 as uuidv4 } from 'uuid';
+import { ContainerWithLoaderComponent } from '../../components/container-with-loader/container-with-loader.component';
+import { Router } from '@angular/router';
+import { projectCreateErrorCodes } from '../../error-codes';
+import { NotificationService } from '../../components/notification/notification.service';
+import { StaticMethodsService } from '../../utils/static-methods.service';
 
-interface collectionModel{
-  collectionModelLabel:string,
-  collectionModelDescription:string,
-  collectionModelCode:modelCodes,
-  funding_model_id:number
+interface collectionModel {
+  collectionModelLabel: string;
+  collectionModelDescription: string;
+  collectionModelCode: modelCodes;
+  funding_model_id: number;
 }
 
-type modelCodes  = 'adaptable' | 'allIn'
+type modelCodes = 'adaptable' | 'allIn';
 
 interface CreateProjectFormModel {
   projectName: string;
@@ -53,8 +67,8 @@ interface CreateProjectFormModel {
   projectStage: string;
   companyName: string;
   businessPlan: string;
-  founderFirstName:string,
-  founderSecondName:string,
+  founderFirstName: string;
+  founderSecondName: string;
   companyEstablishmentDate: string;
   companyBinIin: string;
   contactNumber: string;
@@ -66,35 +80,73 @@ export interface teamMemberInfo {
   first_name: string;
   last_name: string;
   description: string;
-  rowUUID:string,
+  rowUUID: string;
 }
 
 @Component({
   selector: 'app-project-create',
-  imports: [FormsModule, CommonModule, MatFormFieldModule, MatLabel, MatDatepickerToggle, MatInputModule, MatDatepickerInput, MatDatepickerModule, MatNativeDateModule, MatButtonModule, TranslocoPipe, ReactiveFormsModule, FaIconComponent, NgxMaskDirective, MatCell, MatCellDef, MatHeaderCell, MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef, MatTable, MatHeaderCellDef, MatColumnDef, ContainerWithLoaderComponent],
-  standalone:true,
+  imports: [
+    FormsModule,
+    CommonModule,
+    MatFormFieldModule,
+    MatLabel,
+    MatDatepickerToggle,
+    MatInputModule,
+    MatDatepickerInput,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatButtonModule,
+    TranslocoPipe,
+    ReactiveFormsModule,
+    FaIconComponent,
+    NgxMaskDirective,
+    MatCell,
+    MatCellDef,
+    MatHeaderCell,
+    MatHeaderRow,
+    MatHeaderRowDef,
+    MatRow,
+    MatRowDef,
+    MatTable,
+    MatHeaderCellDef,
+    MatColumnDef,
+    ContainerWithLoaderComponent,
+  ],
+  standalone: true,
   templateUrl: './project-create.component.html',
   styleUrl: './project-create.component.css',
   animations: [
     trigger('fadeSlideX', [
       transition(':enter', [
         style({ opacity: 0, transform: 'translateX(20px)' }),
-        animate('400ms ease-out', style({ opacity: 1, transform: 'translateX(0)' }))
+        animate(
+          '400ms ease-out',
+          style({ opacity: 1, transform: 'translateX(0)' })
+        ),
       ]),
       transition(':leave', [
-        animate('300ms ease-in', style({ opacity: 0, transform: 'translateX(20px)' }))
-      ])
+        animate(
+          '300ms ease-in',
+          style({ opacity: 0, transform: 'translateX(20px)' })
+        ),
+      ]),
     ]),
     trigger('fadeSlideY', [
       transition(':enter', [
         style({ opacity: 0, transform: 'translateY(20px)' }),
-        animate('400ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+        animate(
+          '400ms ease-out',
+          style({ opacity: 1, transform: 'translateY(0)' })
+        ),
       ]),
       transition(':leave', [
-        animate('300ms ease-in', style({ opacity: 0, transform: 'translateY(20px)' }))
-      ])
+        animate(
+          '300ms ease-in',
+          style({ opacity: 0, transform: 'translateY(20px)' })
+        ),
+      ]),
     ]),
-  ]
+  ],
 })
 export class ProjectCreateComponent {
   moderationResult: { verdict: string; explanation: string } | null = null;
@@ -113,27 +165,43 @@ export class ProjectCreateComponent {
       this.moderationLoading = true;
       // Отправка на /copilot/moderate-image
       const formData = new FormData();
-      formData.append('image', file);
+      formData.append('file', file); // file — это объект File
+
       fetch('/copilot/moderate-image/', {
         method: 'POST',
-        body: formData
+        body: formData,
       })
         .then(async (response) => {
           this.moderationLoading = false;
-          if (!response.ok) throw new Error('Ошибка модерации');
-          const data = await response.json();
+          let data;
+          try {
+            data = await response.json();
+          } catch {
+            this.moderationResult = {
+              verdict: 'error',
+              explanation: 'Ошибка при обработке ответа сервера.',
+            };
+            return;
+          }
+          // Всегда показываем вердикт и explanation, даже если статус не 200
           this.moderationResult = {
-            verdict: data.verdict,
-            explanation: data.explanation
+            verdict: data.verdict || 'error',
+            explanation:
+              data.explanation || 'Ошибка при модерации изображения.',
           };
         })
         .catch(() => {
           this.moderationLoading = false;
           this.moderationResult = {
             verdict: 'error',
-            explanation: 'Ошибка при модерации изображения.'
+            explanation: 'Ошибка при модерации изображения.',
           };
         });
+      // Для красивого вывода в HTML используйте:
+      // <div *ngIf="moderationResult">
+      //   <b>Вердикт:</b> {{ moderationResult.verdict }}<br>
+      //   <b>Пояснение:</b> {{ moderationResult.explanation }}
+      // </div>
       // Для предпросмотра
       const reader = new FileReader();
       reader.onload = (e: any) => {
@@ -156,64 +224,70 @@ export class ProjectCreateComponent {
   @ViewChild('picker') collectionDatePicker!: MatDatepicker<Date>;
   @ViewChild('picker') companyEstablishmentDatePicker!: MatDatepicker<Date>;
   @ViewChild('picker') picker!: MatDatepicker<Date>;
-  createProjectForm!: FormGroup
-  formSubmitted = false
-  selectedCollectionModel?:collectionModel
-  businessPlanFileName!:string
-  formattedPhone!:string
+  createProjectForm!: FormGroup;
+  formSubmitted = false;
+  selectedCollectionModel?: collectionModel;
+  businessPlanFileName!: string;
+  formattedPhone!: string;
   constructor(
     private ApiUrlsService: ApiUrlsService,
-    private fb:FormBuilder,
-    private notification:NotificationService,
-    private _router:Router,
-    private staticMethods:StaticMethodsService
+    private fb: FormBuilder,
+    private notification: NotificationService,
+    private _router: Router,
+    private staticMethods: StaticMethodsService
   ) {
     this.createProjectForm = this.fb.group({
-      projectName:['',[Validators.required,Validators.maxLength(255)]],
-      projectDescription:['',[Validators.required,Validators.maxLength(256)]],
-      projectCategory:['',Validators.required],
-      targetSum:['',Validators.required],
-      collectionPeriod:['',Validators.required],
-      collectionModel:['',Validators.required],
-      projectStage:['',Validators.required],
-      companyName:['',Validators.required,Validators.maxLength(128)],
-      businessPlan:[null,Validators.required],
-      founderFirstName:['',Validators.required,Validators.maxLength(50)],
-      founderSecondName:['',Validators.required,Validators.maxLength(50)],
-      companyEstablishmentDate:['',Validators.required],
-      companyBinIin:['',Validators.required,Validators.maxLength(12)],
-      contactNumber:['', [
-        Validators.required,
-        Validators.pattern(/^\d{11}$/)
-      ]],
-    })
+      projectName: ['', [Validators.required, Validators.maxLength(255)]],
+      projectDescription: [
+        '',
+        [Validators.required, Validators.maxLength(256)],
+      ],
+      projectCategory: ['', Validators.required],
+      targetSum: ['', Validators.required],
+      collectionPeriod: ['', Validators.required],
+      collectionModel: ['', Validators.required],
+      projectStage: ['', Validators.required],
+      companyName: ['', Validators.required, Validators.maxLength(128)],
+      businessPlan: [null, Validators.required],
+      founderFirstName: ['', Validators.required, Validators.maxLength(50)],
+      founderSecondName: ['', Validators.required, Validators.maxLength(50)],
+      companyEstablishmentDate: ['', Validators.required],
+      companyBinIin: ['', Validators.required, Validators.maxLength(12)],
+      contactNumber: [
+        '',
+        [Validators.required, Validators.pattern(/^\d{11}$/)],
+      ],
+    });
     this.createProjectForm.get('companyName')?.clearAsyncValidators();
     this.createProjectForm.get('founderName')?.clearAsyncValidators();
     this.createProjectForm.get('founderFirstName')?.clearAsyncValidators();
     this.createProjectForm.get('founderSecondName')?.clearAsyncValidators();
   }
-  collectionModels:collectionModel[] = [
+  collectionModels: collectionModel[] = [
     {
-      collectionModelLabel:'All In',
-      collectionModelDescription:'"Всё или ничего"Как это работает?Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
-      collectionModelCode:'allIn',
-      funding_model_id:1
-    },{
-      collectionModelLabel:'Adaptable',
-      collectionModelDescription:'"Гибкий" все пожертвования идут проекту, но при этом за наши услуги он по фиксированной цене платит)',
-      collectionModelCode:'adaptable',
-      funding_model_id:2
+      collectionModelLabel: 'All In',
+      collectionModelDescription:
+        '"Всё или ничего"Как это работает?Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
+      collectionModelCode: 'allIn',
+      funding_model_id: 1,
     },
-  ]
+    {
+      collectionModelLabel: 'Adaptable',
+      collectionModelDescription:
+        '"Гибкий" все пожертвования идут проекту, но при этом за наши услуги он по фиксированной цене платит)',
+      collectionModelCode: 'adaptable',
+      funding_model_id: 2,
+    },
+  ];
 
   projectCategories = [
-    { label: 'AI Tech', value: 'aiTech',category_id:1},
-    { label: 'Smart City Tech', value: 'smartCityTech',category_id:2 },
-    { label: 'Green Tech', value: 'greenTech' ,category_id:3},
-    { label: 'Industry 4.0', value: 'industry4.0' ,category_id:4},
-    { label: 'FinTech', value: 'finTech' ,category_id:5}
+    { label: 'AI Tech', value: 'aiTech', category_id: 1 },
+    { label: 'Smart City Tech', value: 'smartCityTech', category_id: 2 },
+    { label: 'Green Tech', value: 'greenTech', category_id: 3 },
+    { label: 'Industry 4.0', value: 'industry4.0', category_id: 4 },
+    { label: 'FinTech', value: 'finTech', category_id: 5 },
   ];
-  today = new Date()
+  today = new Date();
   project = {
     title: '',
     description: '',
@@ -225,143 +299,173 @@ export class ProjectCreateComponent {
 
   projectStages = [
     {
-      projectStageId:1,
-      projectStageLabel:'Idea'
-    },{
-      projectStageId:2,
-      projectStageLabel:'Validation'
-    },{
-      projectStageId:3,
-      projectStageLabel:'Prototype'
-    },{
-      projectStageId:4,
-      projectStageLabel:'MVP'
-    },{
-      projectStageId:5,
-      projectStageLabel:'Scale'
+      projectStageId: 1,
+      projectStageLabel: 'Idea',
     },
-  ]
-  currentTab = 'projectInfo'
-  createProjectTabs = [
     {
-      tabLabel:'Информация о проекте',
-      tabValue : 'projectInfo'
-    },{
-      tabLabel:'Цели на платформе',
-      tabValue : 'goalsOnSite'
-    },{
-      tabLabel:'Информация о команде',
-      tabValue : 'teamInfo'
+      projectStageId: 2,
+      projectStageLabel: 'Validation',
     },
-  ]
-  currentDate = new Date()
-  addTeamMemberColumns = [
     {
-      columnCode:'rowNumber',
-      columnLabel:'№'
-    },{
-      columnCode:'first_name',
-      columnLabel:'Имя'
-    },{
-      columnCode:'last_name',
-      columnLabel:'Фамилия'
-    },{
-      columnCode:'description',
-      columnLabel:'Должность'
+      projectStageId: 3,
+      projectStageLabel: 'Prototype',
+    },
+    {
+      projectStageId: 4,
+      projectStageLabel: 'MVP',
+    },
+    {
+      projectStageId: 5,
+      projectStageLabel: 'Scale',
     },
   ];
-  displayedColumns = ['rowNumber','first_name','last_name','description']
-  tableData:teamMemberInfo[] = [];
-  loadingCreateProjectRequest = false
+  currentTab = 'projectInfo';
+  createProjectTabs = [
+    {
+      tabLabel: 'Информация о проекте',
+      tabValue: 'projectInfo',
+    },
+    {
+      tabLabel: 'Цели на платформе',
+      tabValue: 'goalsOnSite',
+    },
+    {
+      tabLabel: 'Информация о команде',
+      tabValue: 'teamInfo',
+    },
+  ];
+  currentDate = new Date();
+  addTeamMemberColumns = [
+    {
+      columnCode: 'rowNumber',
+      columnLabel: '№',
+    },
+    {
+      columnCode: 'first_name',
+      columnLabel: 'Имя',
+    },
+    {
+      columnCode: 'last_name',
+      columnLabel: 'Фамилия',
+    },
+    {
+      columnCode: 'description',
+      columnLabel: 'Должность',
+    },
+  ];
+  displayedColumns = ['rowNumber', 'first_name', 'last_name', 'description'];
+  tableData: teamMemberInfo[] = [];
+  loadingCreateProjectRequest = false;
 
-  nextOrBack(btnType:string){
-    if(btnType === 'back'){
-      this.currentTab = this.currentTab === 'goalsOnSite' ? 'projectInfo' : 'goalsOnSite'
-    }else{
-      this.formSubmitted = true
-      if(this.currentTab === 'projectInfo'
-        && (
-          this.createProjectForm.get('projectName')?.hasError('required') ||
-          this.createProjectForm.get('projectDescription')?.hasError('required') ||
-          this.createProjectForm.get('projectCategory')?.hasError('required')
-        ) ||
-        this.currentTab === 'goalsOnSite' && (
-          this.createProjectForm.get('targetSum')?.hasError('required') ||
-          this.createProjectForm.get('projectDescription')?.hasError('required') ||
-          this.createProjectForm.get('projectCategory')?.hasError('required') ||
-          this.createProjectForm.get('projectCategory')?.hasError('required')
-        )
-      ){
-        this.createProjectForm.markAllAsTouched()
-        return
+  nextOrBack(btnType: string) {
+    if (btnType === 'back') {
+      this.currentTab =
+        this.currentTab === 'goalsOnSite' ? 'projectInfo' : 'goalsOnSite';
+    } else {
+      this.formSubmitted = true;
+      if (
+        (this.currentTab === 'projectInfo' &&
+          (this.createProjectForm.get('projectName')?.hasError('required') ||
+            this.createProjectForm
+              .get('projectDescription')
+              ?.hasError('required') ||
+            this.createProjectForm
+              .get('projectCategory')
+              ?.hasError('required'))) ||
+        (this.currentTab === 'goalsOnSite' &&
+          (this.createProjectForm.get('targetSum')?.hasError('required') ||
+            this.createProjectForm
+              .get('projectDescription')
+              ?.hasError('required') ||
+            this.createProjectForm
+              .get('projectCategory')
+              ?.hasError('required') ||
+            this.createProjectForm
+              .get('projectCategory')
+              ?.hasError('required')))
+      ) {
+        this.createProjectForm.markAllAsTouched();
+        return;
       }
-      this.currentTab = this.currentTab === 'projectInfo' ? 'goalsOnSite' : this.currentTab === 'goalsOnSite' ? 'teamInfo' : 'teamInfo'
+      this.currentTab =
+        this.currentTab === 'projectInfo'
+          ? 'goalsOnSite'
+          : this.currentTab === 'goalsOnSite'
+          ? 'teamInfo'
+          : 'teamInfo';
 
-      console.log('createProjectForm:',this.createProjectForm.value)
+      console.log('createProjectForm:', this.createProjectForm.value);
     }
-
   }
 
-  addNewRow(){
-    this.tableData = [...this.tableData,{
-      first_name: '',
-      last_name: '',
-      description: '',
-      rowUUID: this.getUuidValue(),
-    }];
+  addNewRow() {
+    this.tableData = [
+      ...this.tableData,
+      {
+        first_name: '',
+        last_name: '',
+        description: '',
+        rowUUID: this.getUuidValue(),
+      },
+    ];
   }
 
-  getUuidValue(){
-    return  uuidv4().slice(0,12);
+  getUuidValue() {
+    return uuidv4().slice(0, 12);
   }
-  inputValueSet(
-    element: teamMemberInfo,
-    columnCode: string,
-    event: any
-  ) {
+  inputValueSet(element: teamMemberInfo, columnCode: string, event: any) {
     if (['first_name', 'last_name', 'description'].includes(columnCode)) {
       const key = columnCode as keyof teamMemberInfo;
-      const foundedElem = this.tableData.find(elem => elem.rowUUID === element.rowUUID);
+      const foundedElem = this.tableData.find(
+        (elem) => elem.rowUUID === element.rowUUID
+      );
       if (foundedElem) {
         foundedElem[key] = event.target.value;
       }
     }
   }
 
-
-  sendToModeration(){
-    if(this.createProjectForm.invalid){
-      this.createProjectForm.markAllAsTouched()
-      return
+  sendToModeration() {
+    if (this.createProjectForm.invalid) {
+      this.createProjectForm.markAllAsTouched();
+      return;
     }
-    this.loadingCreateProjectRequest = true
-    const data  = {
-      project:{
-        name:this.createProjectForm.value.projectName,
-        description:this.createProjectForm.value.projectDescription,
-        category_id:Number(this.createProjectForm.value.projectCategory),
-        funding_model_id:this.createProjectForm.value.collectionModel,
-        stage:this.createProjectForm.value.projectStage,
-        goal_sum:Number(this.createProjectForm.value.targetSum.split('$')[1].replace(/\s/g, '')),
-        deadline:this.formatDate(this.createProjectForm.value.collectionPeriod),
-        social_links:{},
-        phone_number:'+' + this.createProjectForm.value.contactNumber,
+    this.loadingCreateProjectRequest = true;
+    const data = {
+      project: {
+        name: this.createProjectForm.value.projectName,
+        description: this.createProjectForm.value.projectDescription,
+        category_id: Number(this.createProjectForm.value.projectCategory),
+        funding_model_id: this.createProjectForm.value.collectionModel,
+        stage: this.createProjectForm.value.projectStage,
+        goal_sum: Number(
+          this.createProjectForm.value.targetSum
+            .split('$')[1]
+            .replace(/\s/g, '')
+        ),
+        deadline: this.formatDate(
+          this.createProjectForm.value.collectionPeriod
+        ),
+        social_links: {},
+        phone_number: '+' + this.createProjectForm.value.contactNumber,
       },
-      project_plan:this.createProjectForm.value.businessPlan,
-      team_members:this.filterTableData(),
-      company:{
-        name:this.createProjectForm.value.companyName,
-        description:'',
-        country_code:'',
-        business_id:this.createProjectForm.value.companyBinIin,
-        established_date:this.formatDate(this.createProjectForm.value.companyEstablishmentDate),
+      project_plan: this.createProjectForm.value.businessPlan,
+      team_members: this.filterTableData(),
+      company: {
+        name: this.createProjectForm.value.companyName,
+        description: '',
+        country_code: '',
+        business_id: this.createProjectForm.value.companyBinIin,
+        established_date: this.formatDate(
+          this.createProjectForm.value.companyEstablishmentDate
+        ),
       },
-      company_founder:{
-        first_name:this.createProjectForm.value.founderFirstName,
-        last_name:this.createProjectForm.value.founderSecondName,
-        description:''
-      }
-    }
+      company_founder: {
+        first_name: this.createProjectForm.value.founderFirstName,
+        last_name: this.createProjectForm.value.founderSecondName,
+        description: '',
+      },
+    };
     this.ApiUrlsService.project.getCountryCode().subscribe({
       next: (dt: any) => {
         console.log('getCountryCode:', dt);
@@ -381,38 +485,47 @@ export class ProjectCreateComponent {
 
         this.ApiUrlsService.project.createProject(formData).subscribe({
           next: (res) => {
-            this.notification.success({ successDescription: 'projectCreateSuccess' });
+            this.notification.success({
+              successDescription: 'projectCreateSuccess',
+            });
             this.loadingCreateProjectRequest = false;
-            this._router.navigate(['catalog'])
+            this._router.navigate(['catalog']);
           },
           error: (err) => {
-            const foundedError = projectCreateErrorCodes.find(error => error.code === err.error.code)
-            if(foundedError){
-              this.notification.errorNotif({ errorDescription: foundedError.errorMsg })
-            }else{
-              this.notification.errorNotif({})
+            const foundedError = projectCreateErrorCodes.find(
+              (error) => error.code === err.error.code
+            );
+            if (foundedError) {
+              this.notification.errorNotif({
+                errorDescription: foundedError.errorMsg,
+              });
+            } else {
+              this.notification.errorNotif({});
             }
             this.loadingCreateProjectRequest = false;
-          }
+          },
         });
       },
       error: () => {
         this.notification.errorNotif({
-          errorDescription: 'projectCreateResponses.countryFindError'
+          errorDescription: 'projectCreateResponses.countryFindError',
         });
-        this.loadingCreateProjectRequest = false
-      }
+        this.loadingCreateProjectRequest = false;
+      },
     });
-
   }
 
-  filterTableData(){
-    return this.tableData.map(elem => {
-      return {first_name:elem.first_name,last_name:elem.last_name,description:elem.description}
-    })
+  filterTableData() {
+    return this.tableData.map((elem) => {
+      return {
+        first_name: elem.first_name,
+        last_name: elem.last_name,
+        description: elem.description,
+      };
+    });
   }
 
-  formatDate(dateString:string){
+  formatDate(dateString: string) {
     const date = new Date(dateString);
     const formatted = date.toISOString().split('T')[0];
     return formatted;
@@ -449,19 +562,23 @@ export class ProjectCreateComponent {
     this.createProjectForm.get('contactNumber')?.setValue('7' + digits);
   }
 
-  collectionDateFilter(date:Date | null){
-    let today = new Date()
-    today.setHours(0,0,0,0)
-    return date ? date >= today : false
+  collectionDateFilter(date: Date | null) {
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return date ? date >= today : false;
   }
 
-
-  selectModel(funding_model_id:number){
+  selectModel(funding_model_id: number) {
     this.createProjectForm.get('collectionModel')?.setValue(funding_model_id);
-    this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.funding_model_id === funding_model_id)
+    this.selectedCollectionModel = this.collectionModels.find(
+      (colModel) => colModel.funding_model_id === funding_model_id
+    );
   }
 
-  onInputValueChange(formControlName: keyof CreateProjectFormModel, $event: any): void {
+  onInputValueChange(
+    formControlName: keyof CreateProjectFormModel,
+    $event: any
+  ): void {
     const control = this.createProjectForm.get(formControlName);
     if (!control) return;
     const inputElement = $event?.target as HTMLInputElement | null;
@@ -483,7 +600,6 @@ export class ProjectCreateComponent {
 
       const formatted = numericValue.toLocaleString('ru-RU');
       control.setValue(`$${formatted}`, { emitEvent: false });
-
     } else if (formControlName === 'companyBinIin') {
       let rawValue = '';
       if (inputElement) {
@@ -503,23 +619,23 @@ export class ProjectCreateComponent {
 
     if (!file) return;
 
-    this.staticMethods.checkIfOneFormat(file,"pdf").then(isPDF => {
+    this.staticMethods.checkIfOneFormat(file, 'pdf').then((isPDF) => {
       if (isPDF) {
-        this.createProjectForm.get('businessPlan')?.setValue(file)
+        this.createProjectForm.get('businessPlan')?.setValue(file);
       } else {
         console.log('Не PDF');
         this.notification.warning({
-          warningDescription:'onlyPdfAllowed'
-        })
+          warningDescription: 'onlyPdfAllowed',
+        });
       }
     });
   }
 
-  clearBusinessPlan(){
-    this.createProjectForm.get('businessPlan')?.setValue(null)
+  clearBusinessPlan() {
+    this.createProjectForm.get('businessPlan')?.setValue(null);
   }
 
-  openFileInNewWindow(){
+  openFileInNewWindow() {
     const file = this.createProjectForm.get('businessPlan')?.value;
 
     if (file instanceof File) {
@@ -529,12 +645,11 @@ export class ProjectCreateComponent {
       window.open(file, '_blank');
     } else {
       this.notification.errorNotif({
-        errorDescription:'unableToOpenFile'
-      })
+        errorDescription: 'unableToOpenFile',
+      });
       console.warn('Нечего открывать — файл отсутствует или невалидный');
     }
   }
-
 
   protected readonly faChevronCircleRight = faChevronCircleRight;
   protected readonly faCirclePlus = faCirclePlus;

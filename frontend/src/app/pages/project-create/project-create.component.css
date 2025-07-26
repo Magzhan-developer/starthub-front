@@ -1,3 +1,9 @@
+/* Увеличенный вывод вердикта модерации */
+.moderation-verdict {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
 /* Стили для статуса модерации изображения */
 .moderation-status {
   margin-top: 8px;

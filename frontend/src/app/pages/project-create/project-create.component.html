@@ -108,10 +108,11 @@
                       moderationResult.verdict === 'potentially_unsafe',
                     error: moderationResult.verdict === 'error'
                   }"
+                  style="font-size: 1.5em;"
                 >
                   Вердикт: {{ moderationResult.verdict }}
                 </span>
-                <div class="moderation-explanation">
+                <div class="moderation-explanation" style="font-size: 1.2em;">
                   {{ moderationResult.explanation }}
                 </div>
               </div>
