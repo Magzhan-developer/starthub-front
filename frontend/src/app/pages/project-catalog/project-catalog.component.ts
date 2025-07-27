@@ -33,43 +33,7 @@ export class ProjectCatalogComponent implements OnInit{
   projects!:projectInfo[];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
-  categoriesList = [
-    {
-      code:'technology'
-    },
-    {
-      code:'culture'
-    },
-    {
-      code:'echology'
-    },
-    {
-      code:'social_projects'
-    },
-  ]
-  sortOptions = [
-    {
-      code:'by_addition_date'
-    },
-    {
-      code:'by_popularity'
-    },
-    {
-      code:'by_raised_funds'
-    },
-    {
-      code:'by_time_to_finish'
-    },
-  ]
-  projectStatuses = [
-    {
-      code:'status_active'
-    },{
-      code:'status_finished'
-    },
-  ]
   isLoadingProjects = false
-  isLoadingSaveButton = false
   params = new HttpParams()
   defaultFilter = {
     limit:10

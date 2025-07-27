@@ -298,7 +298,9 @@ input[type="number"] {
 .bg-blue{
   background: blue;
 }
-
+.bg-white-blue{
+  background: #8c8cff;
+}
 .flex1{
   flex: 1;
 }

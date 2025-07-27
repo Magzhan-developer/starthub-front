@@ -120,13 +120,16 @@ export class ApiUrlsService {
 
   project = {
     getProjects: (params : HttpParams)  => {
-      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{params})
+      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
     },
     getProjectById: (id:number) => {
-      return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`)
+      return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
     },
     createProject : (body:any) => {
       return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
+    },
+    deleteProject:(projectId:number) => {
+      return this._httpClient.delete<BasicResponse>(`${this.PROJECT_URL}${projectId}`,{headers: this.getBasicHeader()})
     },
     getCountryCode : () => {
       return this._httpClient.get(this.COUNTRY_INFO_URL)

@@ -8,6 +8,11 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {ProjectdeleteComponent} from './projectdelete/projectdelete.component';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
+import {ProjectEditComponent} from './project-edit/project-edit.component';
+import {PlatformService} from '../../services/platform.service';
+import {NotificationService} from '../../components/notification/notification.service';
+
+type modeTypes = 'show' | 'edit'
 
 @Component({
   selector: 'app-project',
@@ -24,6 +29,8 @@ export class ProjectComponent implements OnInit {
   isLoadingPage:boolean = false
   isCurrentUserAuthorOfProject:boolean = false;
   dialog = inject(MatDialog)
+  currentMode:modeTypes = 'show'
+  isMobile : boolean = false;
   companyInfo = [
     { label: "Категория", destinationPath: "category.name" ,code:'category'},
     { label: "Компания", destinationPath: "company.name" ,code:'company'},
@@ -45,10 +52,13 @@ export class ProjectComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private apiUrlsService: ApiUrlsService
+    private apiUrlsService: ApiUrlsService,
+    private platformService:PlatformService,
+    private notification:NotificationService
   ) {}
   ngOnInit(): void {
     const projectId = this.route.snapshot.paramMap.get('id');
+    this.isMobile = this.platformService.isMobile()
     this.loadProjectDetail(projectId || '');
     // category.fintech
     // company.name
@@ -64,7 +74,6 @@ export class ProjectComponent implements OnInit {
   loadProjectDetail(projectId: string): void {
     this.isLoadingPage = true
     const extractedId = projectId.split('_')[2]
-    // window.scrollTo({top:0,behavior:'smooth'});
     this.apiUrlsService.project.getProjectById(Number(extractedId)).subscribe({
       next:(data) => {
         this.project = data;
@@ -72,9 +81,12 @@ export class ProjectComponent implements OnInit {
           next:(res:userProfileInterface) => {
             if(data.creator_id === res.id){
               this.isCurrentUserAuthorOfProject = true;
+              if(this.platformService.isMobile()){
+                this.notification.infoNotif({infoDescription:"unableEditingProjectOnMobile"})
+              }
+
             }
             this.isLoadingPage = false
-            console.log('this.isCurrentUserAuthorOfProject:',this.isCurrentUserAuthorOfProject)
           }
         })
       },
@@ -103,11 +115,25 @@ export class ProjectComponent implements OnInit {
     });
   }
 
-  onDeleteProject(){
-    const dialogModal = this.dialog.open(ProjectdeleteComponent,{
-      minWidth:'30%',
-      minHeight:'20%',
-      data:{projectId:this.project.project_id},
-    })
+  openModal(modalType:'delete' | 'edit'){
+    let dialogModal;
+    if(modalType === 'delete'){
+      dialogModal = this.dialog.open(ProjectdeleteComponent,{
+        minWidth:'30%',
+        minHeight:'20%',
+        data:{projectId:this.project.id},
+      }).afterClosed().subscribe(() => {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      })
+    }else{
+      this.currentMode = 'edit'
+      dialogModal = this.dialog.open(ProjectEditComponent,{
+        minWidth:'50vw',
+        minHeight:'50vh',
+        data:{projectInfo:this.project},
+      }).afterClosed().subscribe(() => {
+        this.currentMode = 'show'
+      })
+    }
   }
 }

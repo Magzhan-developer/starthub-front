@@ -356,6 +356,9 @@
   "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",
   "projectAlreadyInFavourites": "Проект уже добавлен в ваши Избранные!",
   "successAddToFavourites": "Проект успешно добавлен в Избранные!",
-  "successRemoveFromFavourites": "Проект успешно удален из Избранных!"
+  "successRemoveFromFavourites": "Проект успешно удален из Избранных!",
+  "projectNotFoundToDelete": "Данный проект не существует чтобы его удалить!",
+  "deletePermissionDenied": "У вас недостаточно прав для удаления этого проекта",
+  "unableEditingProjectOnMobile": "Предупреждаем что редактировать проект на мобильном устройстве невозможно!"
 
 }

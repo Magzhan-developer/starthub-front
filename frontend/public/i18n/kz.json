@@ -361,5 +361,8 @@
   "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",
   "projectAlreadyInFavourites": "Жоба бұрыннан сіздің Таңдаулыларыңызға қосылған!",
   "successAddToFavourites": "Жоба сәтті Таңдаулыларға қосылды!",
-  "successRemoveFromFavourites": "Жоба сәтті Таңдаулылардан өшірілді!"
+  "successRemoveFromFavourites": "Жоба сәтті Таңдаулылардан өшірілді!",
+  "projectNotFoundToDelete": "Бұл жобаны жою мүмкін емес, себебі ол табылмады!",
+  "deletePermissionDenied": "Бұл жобаны жоюға сізде жеткілікті құқық жоқ",
+  "unableEditingProjectOnMobile": "Жобаны мобильді құрылғыда өңдеу мүмкін емес екенін ескертеміз!"
 }

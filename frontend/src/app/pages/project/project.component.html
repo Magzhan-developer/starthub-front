@@ -35,9 +35,10 @@
       <h2>{{'Обновления проекта'}}</h2>
     </div>
 
-    <div class="action-btns" *ngIf="isCurrentUserAuthorOfProject">
-      <button class="bg-red">{{'Удалить проект'}}</button>
-      <button class="bg-blue">{{'Редактировать'}}</button>
+    <div class="action-btns" *ngIf="isCurrentUserAuthorOfProject && !isMobile">
+      <button class="bg-red" (click)="openModal('delete')">{{'Удалить проект'}}</button>
+      <button class="bg-blue" (click)="openModal('edit')">{{'Редактировать'}}</button>
+      <button class="bg-white-blue" *ngIf="currentMode === 'edit'">{{'Сохранить'}}</button>
     </div>
 
   </div>

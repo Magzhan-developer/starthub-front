@@ -73,25 +73,31 @@ export class ProjectdeleteComponent{
       if(this.resetDeleteSeconds <= 0){
         clearInterval(this.intervalId);
         this.isLoadingPage = true
-        this._ApiUrlsService.catalogApi.deleteProjectById(this.data.projectId).subscribe({
+        this._ApiUrlsService.project.deleteProject(this.data.projectId).subscribe({
           next:(data) => {
-            if(data.code === 'SUCCESS_DELETE'){
+            if(data.code === 'SUCCESS'){
               this.notification.success({
                 successDescription:'success_project_deletion'
               })
             }
             this.isLoadingPage = false
             this.dialogRef.close(true);
-            this._router.navigate(['profile'])
+            this._router.navigate(['/catalog'])
           },
           error:(error) => {
             console.error('error in deleting:',error)
+            let errorMessageCode = ''
+            if(error.error.code === 'DELETE_PERMISSION_DENIED'){
+              errorMessageCode = 'deletePermissionDenied'
+            }else if(error.error.code === 'PROJECT_NOT_FOUND'){
+              errorMessageCode = 'projectNotFoundToDelete'
+            }
             this.notification.errorNotif({
-              errorDescription:"project_deletion_error",
+              errorDescription:errorMessageCode,
             })
             this.isLoadingPage = false
             this.dialogRef.close(true);
-            this._router.navigate(['profile'])
+            this._router.navigate(['/catalog'])
           }
         })
       }
