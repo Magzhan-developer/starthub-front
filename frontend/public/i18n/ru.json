@@ -359,6 +359,7 @@
   "successRemoveFromFavourites": "Проект успешно удален из Избранных!",
   "projectNotFoundToDelete": "Данный проект не существует чтобы его удалить!",
   "deletePermissionDenied": "У вас недостаточно прав для удаления этого проекта",
-  "unableEditingProjectOnMobile": "Предупреждаем что редактировать проект на мобильном устройстве невозможно!"
-
+  "unableEditingProjectOnMobile": "Предупреждаем что редактировать проект на мобильном устройстве невозможно!",
+  "userPhoneAlreadyExists": "Вы ввели тот же самый номер телефона!",
+  "errorLoadingProjects": "Ошибка при загрузке проектов!"
 }

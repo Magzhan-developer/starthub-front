@@ -364,5 +364,7 @@
   "successRemoveFromFavourites": "Жоба сәтті Таңдаулылардан өшірілді!",
   "projectNotFoundToDelete": "Бұл жобаны жою мүмкін емес, себебі ол табылмады!",
   "deletePermissionDenied": "Бұл жобаны жоюға сізде жеткілікті құқық жоқ",
-  "unableEditingProjectOnMobile": "Жобаны мобильді құрылғыда өңдеу мүмкін емес екенін ескертеміз!"
+  "unableEditingProjectOnMobile": "Жобаны мобильді құрылғыда өңдеу мүмкін емес екенін ескертеміз!",
+  "userPhoneAlreadyExists": "Сіз дәл сол телефон нөмірін қайта енгіздіңіз!",
+  "errorLoadingProjects": "Жобаларды жүктеу барысында қате туындады!"
 }

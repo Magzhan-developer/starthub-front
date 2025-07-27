@@ -88,21 +88,28 @@
               <label for="description" class=  "form__label">{{'Опишите себя'}}</label>
               <div *ngIf="formSubmitted && profileForm.get('description')?.hasError('required')" style="color: red">{{'validation_field_required' | transloco}}</div>
             </div>
-            <button class="basicBtn" (click)="saveProfileEdit()">{{'Сохранить'}}</button>
+            <button class="basicBtn" (click)="saveProfileEdit()" [ngClass]="!profileForm.valid || !isFormChanged() ? 'disabledBtn' : 'basicBtn-ableToClickStyles'" [disabled]="!profileForm.valid || !isFormChanged()">{{'Сохранить'}}</button>
             </div>
           </form>
         </div>
       </div>
     </div>
-    <div *ngIf="selectedTab === 'myProjects'" class="w100-h100 myProjects basic-desc-part">
-      <img src="assets/images/myProject-1image.svg" alt="myProject-1image" id="myProject-1image">
-      <div class="dsp-flex flex-directionColumn color-white myProjects-desc">
-        <h1>{{'openYourProjectPotential' | transloco}}</h1>
-        <span>{{'myProjectsDescription' | transloco}}</span>
-        <h3>{{'createYourProject' | transloco}}</h3>
-        <button>{{'create_project_btn' | transloco}}</button>
-      </div>
-      <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
+    <div *ngIf="selectedTab === 'myProjects'" class="w100-h100" [ngClass]="myProjects.length === 0 ? ['myProjects','basic-desc-part'] : 'griddedChosenProjects'">
+      <ng-container *ngIf="myProjects.length === 0;else myProjectsCards">
+          <img src="assets/images/myProject-1image.svg" alt="myProject-1image" id="myProject-1image">
+          <div class="dsp-flex flex-directionColumn color-white myProjects-desc">
+            <h1>{{'openYourProjectPotential' | transloco}}</h1>
+            <span>{{'myProjectsDescription' | transloco}}</span>
+            <h3>{{'createYourProject' | transloco}}</h3>
+            <button>{{'create_project_btn' | transloco}}</button>
+          </div>
+          <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
+      </ng-container>
+      <ng-template #myProjectsCards>
+        <ng-container *ngFor="let project of myProjects">
+          <app-basic-project-card  [project]="project" [saveButtonNeed]="false"></app-basic-project-card>
+        </ng-container>
+      </ng-template>
     </div>
     <div *ngIf="selectedTab === 'supportedProjects'" class="w100-h100 supportedProjects">
       <div class="dsp-flex flex-directionColumn color-white supportedProjectsDesc basic-desc-part">

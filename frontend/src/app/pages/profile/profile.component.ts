@@ -59,6 +59,7 @@ export class ProfileComponent implements OnInit{
   selectedTab = 'profile'
   currentMode = 'show'
   userFavouriteProjects:projectInfo[] = []
+  myProjects:projectInfo[] = []
   profileTabs = [
     {
       tabName:'profilePage.tabs.profile',
@@ -81,7 +82,7 @@ export class ProfileComponent implements OnInit{
   formSubmitted = false
   imagePreview: string | null = null;
   selectedFile: File | null = null;
-  params = new HttpParams()
+  originalProfileInfo:any
   constructor(private _urlService:ApiUrlsService,
               private fb:FormBuilder,
               private _dialog:MatDialog,
@@ -94,7 +95,7 @@ export class ProfileComponent implements OnInit{
         last_name:['',[Validators.required]],
         user_phoneNumber:['',[Validators.required,Validators.minLength(11)], Validators.pattern(/^\d{11}$/)],
         description:['',Validators.required],
-        picture:['',Validators.required],
+        picture:['',],
         email:['',Validators.required]
       })
     this.profileForm.get('user_phoneNumber')?.clearAsyncValidators();
@@ -121,6 +122,7 @@ export class ProfileComponent implements OnInit{
         if(res['first_name'] === 'default first name') res['first_name'] = ''
         if(res['phone_numbers'].length > 0) this.profileForm.patchValue({user_phoneNumber:res['phone_numbers'][0]})
         this.profileForm.patchValue(res)
+        this.originalProfileInfo = this.profileForm.getRawValue()
         this.isLoadingPage = false
       },
       error:(err) => {
@@ -145,14 +147,15 @@ export class ProfileComponent implements OnInit{
         }
       })
     }else{
-      this.params.set('limit',10)
-      this._urlService.profileApi.getUserProjects(this.params).subscribe({
+      const params = new HttpParams().set('limit', 10)
+      this._urlService.profileApi.getUserProjects(params).subscribe({
         next:data => {
-          alert(data)
+          this.myProjects = data
           this.isLoadingPage = false
         },
         error:err => {
-          alert(err.error)
+          console.error('Ошибка:',err)
+          this.notification.errorNotif({errorDescription:'errorLoadingProjects'})
           this.isLoadingPage = false
         }
       })
@@ -200,7 +203,28 @@ export class ProfileComponent implements OnInit{
     }
   }
 
+  isFormChanged(): boolean {
+    return JSON.stringify(this.profileForm.getRawValue()) !== JSON.stringify(this.originalProfileInfo);
+  }
 
+  getChangedKeys(): string[] {
+    const currentValue = this.profileForm.getRawValue();
+    const changedKeys: string[] = [];
+
+    for (const key in currentValue) {
+      if (currentValue.hasOwnProperty(key)) {
+        const originalValue = this.originalProfileInfo[key];
+        const current = currentValue[key];
+
+        // Простое сравнение — для примитивов
+        if (originalValue !== current) {
+          changedKeys.push(key);
+        }
+      }
+    }
+
+    return changedKeys;
+    }
 
   changeTab(tabValue:string){
     this.selectedTab = tabValue
@@ -264,17 +288,20 @@ export class ProfileComponent implements OnInit{
   saveProfileEdit(){
     this.formSubmitted = true
     if(this.profileForm.invalid){
-      console.log('invalid!',this.profileForm.value)
       return
     }
+    const changedKeys = this.getChangedKeys()
+    console.log('changedKeys:',changedKeys)
+    let body:any = {}
+    changedKeys.forEach(key => {
+      if (key === 'user_phoneNumber') {
+        body.add_phone = this.profileForm.value['user_phoneNumber'].startsWith('+') ? this.profileForm.value['user_phoneNumber'] : '+' + this.profileForm.value['user_phoneNumber'];
+        body.remove_phone = this.originalProfileInfo['user_phoneNumber'];
+      }else{
+        body[key] = this.profileForm.value[key];
+      }
+    })
     this.isLoadingPage = true
-    let body:any = {
-      first_name:this.profileForm.value['first_name'],
-      last_name:this.profileForm.value['last_name'],
-      add_phone:this.profileForm.value['user_phoneNumber'].startsWith('+') ? this.profileForm.value['user_phoneNumber'] : '+' + this.profileForm.value['user_phoneNumber'],
-      profile_picture:this.profileForm.value['picture'],
-      description:this.profileForm.value['description'],
-    }
     body = this.staticMethods.jsonToFormData(body)
     this._urlService.profileApi.updateUserProfile(body).subscribe({
       next:res => {
@@ -282,10 +309,15 @@ export class ProfileComponent implements OnInit{
           this.notification.success({successDescription:'profilePage.notificationMessages.successSaveProfile'})
         }
         this.isLoadingPage = false
+        this.reloadProfileData()
       },
       error:err => {
         this.isLoadingPage = false
-        this.notification.errorNotif({})
+        let errorDescriptionMessage = ''
+        if(err.error.code === 'USER_PHONE_ALREADY_EXISTS'){
+          errorDescriptionMessage = 'userPhoneAlreadyExists'
+        }
+        this.notification.errorNotif({errorDescription:errorDescriptionMessage})
       }
     })
   }
