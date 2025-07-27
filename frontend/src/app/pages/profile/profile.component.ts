@@ -297,6 +297,8 @@ export class ProfileComponent implements OnInit{
       if (key === 'user_phoneNumber') {
         body.add_phone = this.profileForm.value['user_phoneNumber'].startsWith('+') ? this.profileForm.value['user_phoneNumber'] : '+' + this.profileForm.value['user_phoneNumber'];
         body.remove_phone = this.originalProfileInfo['user_phoneNumber'];
+      }else if(key === 'picture'){
+        body['profile_picture'] = this.profileForm.value['picture']
       }else{
         body[key] = this.profileForm.value[key];
       }

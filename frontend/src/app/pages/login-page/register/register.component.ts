@@ -143,7 +143,7 @@ export class RegisterComponent {
     return this.faEyeSlash;
   }
 
-  login(){
+  register(){
     this.isSubmitted = true;
 
     if (this.registerForm.invalid) {

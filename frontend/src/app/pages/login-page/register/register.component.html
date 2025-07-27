@@ -6,7 +6,7 @@
           <img src="assets/icons/startHub-icon.svg" alt="">
           <span>{{'StartHub.kz'}}</span>
         </div>
-        <form class="registerForm" [formGroup]="registerForm" (ngSubmit)="login()">
+        <form class="registerForm" [formGroup]="registerForm" (ngSubmit)="register()">
           <div class="inputElem" *ngFor="let lbtRegistration of labelTextsRegistration">
             <span>{{t(lbtRegistration.labelText)}}</span>
             <div class="password-container">
@@ -43,7 +43,7 @@
           <button class="authBasicBtn">{{'Создать аккаунт'}}</button>
           <div class="dontHaveAccountBlock">
             <span>{{'Уже есть аккаунт?'}}</span>
-            <a href="/register">{{t('to_back')}}</a>
+            <a href="/login">{{t('to_back')}}</a>
           </div>
         </form>
       </div>
