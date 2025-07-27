@@ -4,13 +4,12 @@ import { HeaderComponent } from '../components/header/header.component';
 import { FooterComponent } from '../components/footer/footer.component';
 import {filter} from 'rxjs';
 import {NgForOf, NgIf, NgStyle} from '@angular/common';
-import {ChatbotComponent} from '../components/chatbot/chatbot.component';
 import {appTranslator} from '../../../public/i18n/translocoExports';
 import {StaticMethodsService} from '../utils/static-methods.service';
 import {SidebarComponent} from '../components/header/sidebar/sidebar.component';
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, ChatbotComponent, NgForOf, NgStyle, SidebarComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, NgIf, NgForOf, NgStyle, SidebarComponent],
   standalone:true,
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'

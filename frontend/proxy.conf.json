@@ -4,5 +4,11 @@
     "target": "http://46.149.69.209:8001/",
     "secure": false,
     "changeOrigin": true
+  },
+  {
+    "context":[ "/copilot" ],
+    "target": "http://localhost:8005/",
+    "secure": false,
+    "changeOrigin": true
   }
 ]
