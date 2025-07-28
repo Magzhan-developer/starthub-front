@@ -35,3 +35,40 @@ export const catalogConstants = {
   },
 
 }
+
+export const contactUsInfo = [
+  {
+    iconPath:'contactUs-mail-icon.svg',
+    label:'Электронная почта',
+    mainInfo:'support@starthub.kz',
+    additionalInfo:'Ответим в течение 24 часов',
+    iconBackgroundColor:'#062C25',
+    iconBorderColor:'#053F31',
+    isBackgroundLinearGradient:false,
+  },{
+    iconPath:'contactUs-phone-icon.svg',
+    label:'Телефон',
+    mainInfo:'+7 (777) 123-45-67',
+    additionalInfo:'Пн-Пт: 9:00 - 18:00',
+    iconBackgroundColor:'#0C2042',
+    iconBorderColor:'#0D2858',
+    isBackgroundLinearGradient:false,
+  },{
+    iconPath:'contactUs-map-pin-icon.svg',
+    label:'Офис',
+    mainInfo:'Адрес: г. Алматы',
+    additionalInfo:'Примерная, 123',
+    iconBackgroundColor:['#062C30','#06273C'],
+    iconBorderColor:'#053F31',
+    isBackgroundLinearGradient:true,
+  },{
+    iconPath:'contactUs-clock-icon.svg',
+    label:'Рабочие часы',
+    mainInfo:'Пн-Пт: 9:00 - 18:00',
+    additionalInfo:'Сб-Вс: Выходные дни',
+    iconBackgroundColor:'#0D2858',
+    iconBorderColor:'#4580E6',
+    isBackgroundLinearGradient:false,
+  },
+
+]
