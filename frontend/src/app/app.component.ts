@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {NavigationCancel, NavigationError, NavigationStart, RouterOutlet} from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslocoService } from '@ngneat/transloco';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
@@ -8,7 +8,8 @@ import { TokenService } from './services/token-service';
 
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { CopilotPopupComponent } from './components/copilot-popup/copilot-popup.component'; 
+import { CopilotPopupComponent } from './components/copilot-popup/copilot-popup.component';
+import {LoaderService} from './services/loader.service';
 
 @Component({
   selector: 'app-root',
@@ -31,7 +32,8 @@ export class AppComponent implements OnInit {
     private translocoService: TranslocoService,
     private apiUrlService: ApiUrlsService,
     private tokenService: TokenService,
-    private router: Router
+    private router: Router,
+    protected loaderService:LoaderService
   ) {
     translocoService.load('ru').subscribe(
       () => {
@@ -50,6 +52,17 @@ export class AppComponent implements OnInit {
         console.error('❌ Ошибка загрузки перевода:', error);
       }
     );
+
+    this.router.events.subscribe(event => {
+      if(event instanceof NavigationStart){
+        this.loaderService.show()
+      }else if(  event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError){
+        this.loaderService.hide();
+      }
+    })
+
   }
 
   ngOnInit() {
@@ -61,13 +74,11 @@ export class AppComponent implements OnInit {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         const allowed = ['/project', '/help'];
-        const url = event.urlAfterRedirects || event.url;        
+        const url = event.urlAfterRedirects || event.url;
         const isAllowedPage = allowed.some((path) => url.includes(path));
 
         // const isLoggedIn = !!this.tokenService.getToken();
         // this.showCopilot = isAllowedPage && isLoggedIn;
-
-
         this.showCopilot = isAllowedPage;
       });
   }

@@ -1,2 +1,23 @@
 <router-outlet></router-outlet>
 <app-copilot-popup *ngIf="showCopilot"></app-copilot-popup>
+<ng-container *ngIf="loaderService.loading$ | async">
+  <div class="loader-container">
+    <svg class="molecule" viewBox="0 0 100 100">
+      <!-- Соединяющие линии -->
+      <line x1="40" y1="20" x2="70" y2="30" stroke="white" stroke-width="3"/>
+      <line x1="70" y1="30" x2="80" y2="20" stroke="white" stroke-width="3"/>
+      <line x1="70" y1="70" x2="30" y2="60" stroke="white" stroke-width="3"/>
+      <line x1="40" y1="20" x2="30" y2="60" stroke="white" stroke-width="3"/>
+      <line x1="70" y1="70" x2="70" y2="30" stroke="white" stroke-width="3"/>
+
+      <!-- Белые точки -->
+      <circle cx="40" cy="20" r="6" fill="white"/>
+      <circle cx="80" cy="20" r="6" fill="white"/>
+      <circle cx="30" cy="60" r="6" fill="white"/>
+      <circle cx="70" cy="70" r="6" fill="white"/>
+
+      <!-- Анимируемый красный шарик -->
+      <circle id="moving-dot" r="6" fill="orangered"/>
+    </svg>
+  </div>
+</ng-container>
