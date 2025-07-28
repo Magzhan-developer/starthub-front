@@ -12,6 +12,12 @@ import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 
+interface langInterface{
+  langId:string,
+  langName:string,
+  iconPath:string
+}
+
 @Component({
   selector: 'app-header',
   imports: [TranslocoModule, NgForOf, MatMenu, MatButton, MatMenuItem, MatMenuTrigger, NgIf, MatIcon, MatIconButton, MatIconModule, NgClass, FormsModule, FaIconComponent],
@@ -64,6 +70,7 @@ export class HeaderComponent implements OnInit {
       destinationPath: '/sign-out'
     }
   ]
+  currentLanguageIconPath = 'ru-flag.png'
   isUserLoggedIn  = false;
   userData !:userProfileInterface
   constructor(private _router:Router,
@@ -85,11 +92,11 @@ export class HeaderComponent implements OnInit {
     })
   }
 
-  languageSwitcher($event:any){
-    const currentLang = this.translocoService.getActiveLang();
-    this.translocoService.setActiveLang($event.currentTarget.id.split('_')[1]);
-    localStorage.setItem('currentLang',$event.currentTarget.id.split('_')[1]);
+  languageSwitcher(langItem:langInterface){
+    this.translocoService.setActiveLang(langItem.langId.split('_')[1]);
+    localStorage.setItem('currentLang',langItem.langId.split('_')[1]);
     this.currentLanguage = this.translocoService.getActiveLang() === 'ru' ? 'РУС' : 'ҚАЗ'
+    this.currentLanguageIconPath = langItem.iconPath
   }
 
   isSafeUrl(url: string): boolean {
