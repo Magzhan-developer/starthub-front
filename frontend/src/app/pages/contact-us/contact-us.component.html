@@ -1,0 +1,85 @@
+<div class="contactUs-mainContainer">
+  <div class="contactUs-desc-part">
+    <img src="assets/icons/contactUs-messageIcon.svg" alt="">
+    <h1>{{'Свяжитесь с нами'}}</h1>
+    <span>{{'Готовы воплотить вашу идею в жизнь? Мы здесь, чтобы помочь вам на каждом этапе вашего пути к успеху.'}}</span>
+  </div>
+  <div class="withFormPartContainer">
+    <div class="alwaysInTouch">
+      <h1 class="ourTeamAlwaysInTouch">{{'Мы всегда на связи'}}</h1>
+      <span class="ourTeamAlwaysInTouchDesc">{{'Наша команда готова ответить на все ваши вопросы и предоставить необходимую поддержку. Выберите удобный способ связи или заполните форму — мы свяжемся с вами в ближайшее время.'}}</span>
+      <ng-container *ngFor="let info of contactInfo">
+        <div class="contactInfoDesc contactUsCard maxWidth-50rem">
+          <img [src]="'assets/icons/' + info.iconPath" alt=""
+               [ngStyle]="getIconStyle(info)">
+          <div class="infoDesc">
+            <h2>{{info.label}}</h2>
+            <span class="mainInfo">{{info.mainInfo}}</span>
+            <span class="additionalInfo">{{info.additionalInfo}}</span>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="messageUsFormContainer contactUsCard maxWidth-50rem">
+      <h1 class="messageUs">{{'Напишите нам'}}</h1>
+      <span class="tellMeYourProject">{{'Расскажите о своем проекте или задайте вопрос'}}</span>
+      <form action="" class="messageUsForm">
+        <div class="nameSurnameInputs">
+          <div class="inputBlock flex1">
+            <span>{{'Имя' + '*'}}</span>
+            <input type="text" [placeholder]="'Введите ваше имя'">
+          </div>
+          <div class="inputBlock flex1">
+            <span>{{'Фамилия' + '*'}}</span>
+            <input type="text" [placeholder]="'Введите вашу фамилию'">
+          </div>
+        </div>
+        <div class="inputBlock">
+          <span>{{'Email' + '*'}}</span>
+          <input type="text" [placeholder]="'Введите вашу электронную почту'">
+        </div>
+        <div class="inputBlock">
+          <span>{{'Телефон' + '*'}}</span>
+          <input type="text" [placeholder]="'+7(7**)-***-**-**'">
+        </div>
+        <div class="inputBlock">
+          <span>{{'Тема сообщения' + '*'}}</span>
+          <input type="text" [placeholder]="'О чем вы хотели бы поговорить?'">
+        </div>
+        <div class="inputBlock">
+          <span>{{'Сообщение' + '*'}}</span>
+          <textarea [placeholder]="'Расскажите нам подробнее о вашем проекте или вопросе'"></textarea>
+        </div>
+        <div class="btnWithAgreementBlock">
+          <button class="sendBtn" (click)="$event.preventDefault()">
+            <img src="assets/icons/contactUs-send-icon.svg" alt="">
+            <span>{{'Отправить сообщение'}}</span>
+          </button>
+          <span>{{'Нажимая кнопку, вы соглашаетесь с обработкой персональных данных'}}</span>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="howToFindUs">
+    <h1>{{'Как нас найти'}}</h1>
+    <span class="ourLocationDesc">{{'Мы находимся в сердце делового центра Алматы, в современном бизнес-центре с удобной парковкой'}}</span>
+    <div class="ourLocation contactUsCard">
+      <span class="material-symbols-outlined locationIcon">location_on</span>
+      <div class="locationInfo">
+        <h2>{{'Starthub.kz'}}</h2>
+        <span class="greenColor">Казахстанско-Британский Технический Университет</span>
+        <span>улица Толе Би 59, Алматы 050000</span>
+        <div class="locationCardBtns">
+          <button class="whiteColor greenBg">
+            <img src="assets/icons/contactUs-send-icon.svg" alt="">
+            Маршрут
+          </button>
+          <button class="greenColor whiteBg">
+            <img src="assets/icons/openMap-icon.svg" alt="">
+            Открыть карту
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
