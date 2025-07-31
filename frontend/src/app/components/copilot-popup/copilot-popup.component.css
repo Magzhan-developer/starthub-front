@@ -28,7 +28,7 @@ textarea {
 }
 
 button {
-  background-color: #0072ff;
+  background-color: #0093E9;
   color: white;
   border: none;
   border-radius: 6px;
@@ -39,7 +39,7 @@ button {
 }
 
 button:hover {
-  background-color: #005ad1;
+  background-color: #00D492;
 }
 
 .copilot-answer {
@@ -47,7 +47,7 @@ button:hover {
   line-height: 1.4;
   color: #222;
   background: #f9f9f9;
-  border-left: 3px solid #0072ff;
+  border-left: 3px solid #00D492;
   padding-left: 8px;
   margin-top: 8px;
 }
@@ -55,7 +55,7 @@ button:hover {
 .copilot-box {
   position: absolute;
   background: white;
-  border: 2px solid #667eea;
+  border: 2px solid #0093E9;
   border-radius: 15px;
   padding: 20px;
   max-width: 380px;
@@ -74,12 +74,12 @@ button:hover {
   height: 0;
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
-  border-bottom: 10px solid #667eea;
+  border-bottom: 10px solid #0093E9;
 }
 
 .copilot-selected-text {
-  background: #f0f4ff;
-  border-left: 4px solid #667eea;
+  background: #e6fafd;
+  border-left: 4px solid #00D492;
   padding: 12px;
   margin-bottom: 15px;
   border-radius: 8px;
@@ -93,14 +93,14 @@ button:hover {
   content: '💬 Выделенный текст:';
   display: block;
   font-size: 0.8rem;
-  color: #667eea;
+  color: #0093E9;
   font-weight: 600;
   margin-bottom: 8px;
   font-style: normal;
 }
 
 textarea {
-  width: 100%;
+  width: 93%;
   min-height: 80px;
   padding: 12px;
   border: 2px solid #e0e0e0;
@@ -114,12 +114,12 @@ textarea {
 
 textarea:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #00D492;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 button {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(90deg, #0093E9 0%, #00D492 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -148,7 +148,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   padding: 15px;
-  color: #667eea;
+  color: #0093E9;
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -160,7 +160,7 @@ button:disabled {
 }
 
 .copilot-answer {
-  background: #f8f9fa;
+  background: #f3fcf8;
   border: 1px solid #e0e0e0;
   border-radius: 10px;
   padding: 15px;
@@ -171,7 +171,7 @@ button:disabled {
 }
 
 .copilot-answer strong {
-  color: #667eea;
+  color: #0093E9;
   font-weight: 600;
 }
 
