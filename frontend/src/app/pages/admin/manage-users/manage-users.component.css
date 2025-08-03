@@ -1,0 +1,38 @@
+input[type='text']{
+  background: transparent;
+  border: none;
+  padding: 10px;
+  font-size: clamp(1rem,1.4vw,2rem);
+  color: white;
+
+  &:focus{
+    outline: none;
+  }
+}
+
+.admin-container, .admin-search-container{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 1rem 2rem 0 2rem;
+}
+
+.inputSearchTool{
+  display: flex;
+  border: 3px solid white;
+  border-radius: 30px;
+  padding: 10px 20px;
+
+  input[type='text']{
+    flex: 1;
+  }
+}
+
+.sendPlane{
+  transform: rotate(45deg);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  &:active{
+    transform:rotate(45deg) scale(1.5);
+  }
+}

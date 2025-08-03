@@ -355,7 +355,9 @@
     "profile": "Профиль",
     "contactUs": "Бізбен байланысу",
     "settings": "Баптаулар",
-    "quitSystem": "Шығу"
+    "quitSystem": "Шығу",
+    "manageUsers": "Пайдаланушыларды басқару",
+    "manageProjects": "Жобаларды басқару"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",

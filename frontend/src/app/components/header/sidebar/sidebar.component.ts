@@ -3,12 +3,12 @@ import {NgForOf, NgIf} from '@angular/common';
 import {TranslocoPipe} from '@ngneat/transloco';
 import {StaticMethodsService} from '../../../utils/static-methods.service';
 import {ApiUrlsService, userProfileInterface} from '../../../services/api-urls.service';
-import {environment} from '../../../core/environments/environment';
 import {NotificationService} from '../../notification/notification.service';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faArrowRightFromBracket} from '@fortawesome/free-solid-svg-icons';
 import {MatButtonModule} from '@angular/material/button';
 import {TokenService} from '../../../services/token-service';
+import {navigationChildren} from '../../../constants';
 
 @Component({
   selector: 'app-sidebar',
@@ -27,42 +27,7 @@ export class SidebarComponent implements OnInit{
   @Input() isBurgerMenuOpened!:boolean
   @Input() isUserAuthorized!:boolean
   userInfo!:userProfileInterface
-  readonly navigationChildren = [
-    {
-      isQuitSystem:false,
-      iconPath:'profile.svg',
-      translationCode:'sidebarTranslations.profile',
-      linkToThePage:'/profile',
-    },
-    {
-      isQuitSystem:false,
-      iconPath:'mainPanel.svg',
-      translationCode:'sidebarTranslations.mainPanel',
-      linkToThePage:'/',
-    },{
-      isQuitSystem:false,
-      iconPath:'projects.svg',
-      translationCode:'sidebarTranslations.projects',
-      linkToThePage:'/catalog',
-    },{
-      isQuitSystem:false,
-      iconPath:'faq.svg',
-      translationCode:'sidebarTranslations.faq',
-      linkToThePage:'/help',
-    },
-    {
-      isQuitSystem:false,
-      iconPath:'contactUs.svg',
-      translationCode:'sidebarTranslations.contactUs',
-      linkToThePage:'/contact-us',
-    },
-    {
-      isQuitSystem:false,
-      iconPath:'setting.svg',
-      translationCode:'sidebarTranslations.settings',
-      linkToThePage:'/profile',
-    }
-  ]
+  readonly navigationChildren = navigationChildren
   constructor(private staticMethods: StaticMethodsService,private ApiUrlsService:ApiUrlsService,private notification: NotificationService,private tokenService:TokenService) {
   }
 

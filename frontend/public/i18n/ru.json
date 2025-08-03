@@ -350,7 +350,9 @@
     "profile": "Профиль",
     "contactUs": "Связаться с нами",
     "settings": "Настройки",
-    "quitSystem": "Выйти"
+    "quitSystem": "Выйти",
+    "manageUsers": "Управление пользователями",
+    "manageProjects": "Управление проектами"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",

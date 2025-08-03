@@ -1,3 +1,5 @@
+import {faFolder, faUsers, faUsersCog} from '@fortawesome/free-solid-svg-icons';
+
 export const catalogConstants = {
   filterItems:{
     categories: [
@@ -72,3 +74,79 @@ export const contactUsInfo = [
   },
 
 ]
+
+export const navigationChildren = [
+  {
+    isQuitSystem:false,
+    iconPath:'profile.svg',
+    translationCode:'sidebarTranslations.profile',
+    linkToThePage:'/profile',
+    isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    iconPath:'mainPanel.svg',
+    translationCode:'sidebarTranslations.mainPanel',
+    linkToThePage:'/',
+    isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    // iconPath:'sideBar-manageUsers.png',
+    translationCode:'sidebarTranslations.manageUsers',
+    linkToThePage:'/admin/manage-users',
+    isFaIcon:true,
+    faIcon:faUsersCog
+  },
+  {
+    isQuitSystem:false,
+    // iconPath:'sideBar-manageProjects.png',
+    translationCode:'sidebarTranslations.manageProjects',
+    linkToThePage:'/admin/manage-projects',
+    isFaIcon:true,
+    faIcon:faFolder
+  },
+  {
+    isQuitSystem:false,
+    iconPath:'projects.svg',
+    translationCode:'sidebarTranslations.projects',
+    linkToThePage:'/catalog',
+    isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    iconPath:'faq.svg',
+    translationCode:'sidebarTranslations.faq',
+    linkToThePage:'/help',
+    isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    iconPath:'contactUs.svg',
+    translationCode:'sidebarTranslations.contactUs',
+    linkToThePage:'/contact-us',
+    isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    iconPath:'setting.svg',
+    translationCode:'sidebarTranslations.settings',
+    linkToThePage:'/profile',
+    isFaIcon:false
+  }
+]
+
+export const adminConstants = {
+  filterItems:{
+    roles: [
+      { label: 'Все', value: 'allRoles' },
+      { label: 'Админ', value: 'admin' },
+      { label: 'Обычный пользователь', value: 'generalUser' },
+    ],
+    status: [
+      { label: 'Все', value: 'allStatuses' },
+      { label: 'Активен', value: 'active' },
+      { label: 'Неактивен', value: 'inactive' },
+    ],
+  }
+}

@@ -1,0 +1,11 @@
+<div [ngClass]="hideUnReleasedFeature ? 'comingSoonContainer' : 'basicComponentStyles'">
+  <ng-container *ngIf="!hideUnReleasedFeature;else comingSoonComponent">
+    <ng-content></ng-content>
+  </ng-container>
+  <ng-template #comingSoonComponent>
+    <div class="comingSoonDesc">
+      <h1>{{loadingText}}</h1>
+      <span>{{'Мы усердно работаем над чем-то потрясающим. Скоро здесь появится нечто особенное.'}}</span>
+    </div>
+  </ng-template>
+</div>

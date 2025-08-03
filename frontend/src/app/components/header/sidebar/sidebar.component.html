@@ -11,7 +11,10 @@
 
   <ul class="burgerMenuUl">
     <li *ngFor="let navchild of navigationChildren">
-      <img [src]="'assets/icons/' + navchild.iconPath" alt="">
+      <img *ngIf="!navchild.isFaIcon;else faIcon" [src]="'assets/icons/' + navchild.iconPath" alt="">
+      <ng-template #faIcon>
+        <fa-icon *ngIf="navchild.faIcon" [icon]="navchild.faIcon" style="font-size: clamp(1.5rem,1.4vw,5rem)"></fa-icon>
+      </ng-template>
       <a [href]="checkForValidInternalUrl(navchild.linkToThePage) ? navchild.linkToThePage : '/'"><span>{{navchild.translationCode | transloco}}</span></a>
     </li>
     <li (click)="onClickQuit()" *ngIf="isUserAuthorized">

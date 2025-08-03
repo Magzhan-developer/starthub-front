@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import { HeaderComponent } from '../components/header/header.component';
 import { FooterComponent } from '../components/footer/footer.component';
@@ -32,14 +32,6 @@ export class LayoutComponent{
         );
       });
   }
-
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (this.isBurgerMenuOpened) {
-      this.isBurgerMenuOpened = false;
-    }
-  }
-
 
   onBurgerMenuChanged(expanded: boolean){
     this.isBurgerMenuOpened = expanded;

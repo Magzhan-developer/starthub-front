@@ -109,7 +109,7 @@ textarea{
   display: flex;
   justify-content: center;
   min-height: 100vh;
-  height: 100%;
+  height: auto;
   width: 100%;
   background: radial-gradient(
     ellipse at bottom left,

@@ -1,7 +1,7 @@
 <main class="dir-column-flex w100-h100 pos-rel zIndex-100">
-  <app-header [isBurgerMenuOpened]="isBurgerMenuOpened" (isUserAuthorized)="checkUserAuthorization($event)" (isBurgerMenuExpanded)="onBurgerMenuChanged($event)" class="zIndex-100000"></app-header>
+  <app-header [isBurgerMenuOpened]="isBurgerMenuOpened" (isUserAuthorized)="checkUserAuthorization($event)" (isBurgerMenuExpanded)="onBurgerMenuChanged($event)" style="position: fixed;left: 0;top: 0;width: 100%" class="zIndex-100000"></app-header>
 
-  <section class="main-content zIndex-100 w100-h100" style="background: black">
+  <section class="main-content zIndex-100 w100-h100" style="background: black;position: absolute;left: 0;top: 6rem">
     <router-outlet></router-outlet>
 <!--    <div class="pos-fixed chatbot-positioning">-->
 <!--      <app-chatbot></app-chatbot>-->

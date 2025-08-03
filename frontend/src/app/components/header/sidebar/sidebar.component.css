@@ -28,6 +28,9 @@ li{
   flex-direction: column;
   width: 100%;
   gap: 2rem;
+  max-height: 70%;
+  overflow-y: auto;
+  padding-left: 20px;
 }
 .burgerMenuUl > li{
   cursor: pointer;
@@ -45,6 +48,8 @@ li{
 }
 .burgerMenuUl > li > a > span{
   font-size: clamp(1.5rem,1.4vw,5rem);
+  word-break: break-word;
+  text-align: left;
 }
 
 /*.burgerMenuUl > li:hover{*/
