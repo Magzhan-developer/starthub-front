@@ -15,14 +15,22 @@
         </mat-form-field>
 
         <mat-form-field style="flex: 1">
-          <mat-label>{{'Категория'}}</mat-label>
+          <mat-label>{{'Статус'}}</mat-label>
           <mat-select style="color: white">
             <mat-option *ngFor="let categoryItem of filterItems.status"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
           </mat-select>
         </mat-form-field>
 
+        <mat-form-field>
+          <mat-label>{{'Выберите дату'}}</mat-label>
+          <input matInput [matDatepicker]="picker">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
       </div>
     </div>
+    <app-table [tableColumns]="tableColumns" [tableData]="tableData"></app-table>
   </div>
 </app-coming-soon-wrapper>
 

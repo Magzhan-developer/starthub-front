@@ -9,7 +9,7 @@ import {provideTransloco, TRANSLOCO_MISSING_HANDLER} from '@ngneat/transloco';
 import {translocoConfigOptions} from './core/transloco.config';
 import {TranslocoHttpLoader} from './core/transloco.loader';
 import {CustomMissingHandler} from './core/customMissingHandler';
-import {MAT_DATE_LOCALE} from '@angular/material/core';
+import {MAT_DATE_LOCALE, MatNativeDateModule, provideNativeDateAdapter} from '@angular/material/core';
 import {NgxMaskOptions,provideNgxMask} from 'ngx-mask';
 import {errorInterceptor} from './interceptors/ErrorInterceptor';
 import {appInitializerProvider} from './APP_INITIALIZER';
@@ -49,6 +49,7 @@ export const appConfig: ApplicationConfig = {
       provide:TRANSLOCO_MISSING_HANDLER,
       useClass:CustomMissingHandler
     },
+    provideNativeDateAdapter(),
     {
       provide:LOCALE_ID,
       useValue:'ru'

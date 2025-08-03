@@ -6,7 +6,9 @@ li{
   height: auto;
   justify-content: center;
   align-items: center;
+  padding-top: 6rem;
   position: relative;
+  z-index: 100;
 }
 
 .chatbot-positioning {

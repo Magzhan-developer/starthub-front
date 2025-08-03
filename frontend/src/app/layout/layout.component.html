@@ -1,7 +1,7 @@
 <main class="dir-column-flex w100-h100 pos-rel zIndex-100">
   <app-header [isBurgerMenuOpened]="isBurgerMenuOpened" (isUserAuthorized)="checkUserAuthorization($event)" (isBurgerMenuExpanded)="onBurgerMenuChanged($event)" style="position: fixed;left: 0;top: 0;width: 100%" class="zIndex-100000"></app-header>
 
-  <section class="main-content zIndex-100 w100-h100" style="background: black;position: absolute;left: 0;top: 6rem">
+  <section class="main-content zIndex-100 w100-h100" style="background: black;">
     <router-outlet></router-outlet>
 <!--    <div class="pos-fixed chatbot-positioning">-->
 <!--      <app-chatbot></app-chatbot>-->
@@ -10,5 +10,5 @@
   <app-sidebar [isUserAuthorized]="isUserAuthorized" [isBurgerMenuOpened]="isBurgerMenuOpened"></app-sidebar>
   <div class="overlay" *ngIf="isBurgerMenuOpened" (click)="onBurgerMenuChanged(false)"></div>
 
-  <app-footer style="background: black" *ngIf="isFooterNeeded"></app-footer>
+  <app-footer style="background: black;z-index: 100" *ngIf="isFooterNeeded"></app-footer>
 </main>
