@@ -22,10 +22,12 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
-  faChevronCircleRight,
+  faArrowLeft, faArrowTrendUp,
+  faArrowUpFromBracket, faBriefcase, faBuilding, faBullseye, faCalendar,
+  faChevronCircleRight, faChevronLeft, faChevronRight,
   faCirclePlus,
-  faClose,
-  faInfoCircle,
+  faClose, faFilePdf, faImages,
+  faInfoCircle, faLink, faList, faNewspaper, faPhone, faTag, faUser, faUsers,
 } from '@fortawesome/free-solid-svg-icons';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -47,12 +49,15 @@ import { Router } from '@angular/router';
 import { projectCreateErrorCodes } from '../../error-codes';
 import { NotificationService } from '../../components/notification/notification.service';
 import { StaticMethodsService } from '../../utils/static-methods.service';
+import {MatStep, MatStepLabel, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
+import {faFile} from '@fortawesome/free-solid-svg-icons/faFile';
 
 interface collectionModel {
   collectionModelLabel: string;
   collectionModelDescription: string;
   collectionModelCode: modelCodes;
   funding_model_id: number;
+  recomendedByPlatform:boolean
 }
 
 type modelCodes = 'adaptable' | 'allIn';
@@ -111,6 +116,12 @@ export interface teamMemberInfo {
     MatHeaderCellDef,
     MatColumnDef,
     ContainerWithLoaderComponent,
+    MatStepper,
+    MatStep,
+    MatStepLabel,
+    MatStepperNext,
+    MatButtonModule,
+    MatStepperPrevious
   ],
   standalone: true,
   templateUrl: './project-create.component.html',
@@ -155,6 +166,160 @@ export class ProjectCreateComponent {
   @ViewChild('projectImageInput') projectImageInput: any;
   projectImagePreview: string | null = null;
   projectImageFile: File | null = null;
+  t = (key: string) => this.translocoService.translate(key);
+  @ViewChild('picker') collectionDatePicker!: MatDatepicker<Date>;
+  @ViewChild('picker') companyEstablishmentDatePicker!: MatDatepicker<Date>;
+  @ViewChild('picker') picker!: MatDatepicker<Date>;
+  createProjectForm!: FormGroup;
+  firstFormGroup!: FormGroup;
+  secondFormGroup!: FormGroup;
+  formSubmitted = false;
+  selectedCollectionModel?: collectionModel;
+  businessPlanFileName!: string;
+  formattedPhone!: string;
+  constructor(
+    private ApiUrlsService: ApiUrlsService,
+    private fb: FormBuilder,
+    private notification: NotificationService,
+    private _router: Router,
+    private staticMethods: StaticMethodsService
+  ) {
+    this.createProjectForm = this.fb.group({
+      projectName: ['', [Validators.required, Validators.maxLength(255)]],
+      projectDescription: [
+        '',
+        [Validators.required, Validators.maxLength(256)],
+      ],
+      projectCategory: ['', Validators.required],
+      targetSum: ['', Validators.required],
+      collectionPeriod: ['', Validators.required],
+      collectionModel: ['', Validators.required],
+      projectStage: ['', Validators.required],
+      companyName: ['', Validators.required, Validators.maxLength(128)],
+      businessPlan: [null, Validators.required],
+      founderFirstName: ['', Validators.required, Validators.maxLength(50)],
+      founderSecondName: ['', Validators.required, Validators.maxLength(50)],
+      companyEstablishmentDate: ['', Validators.required],
+      companyBinIin: ['', Validators.required, Validators.maxLength(12)],
+      contactNumber: [
+        '',
+        [Validators.required, Validators.pattern(/^\d{11}$/)],
+      ],
+    });
+    this.createProjectForm.get('companyName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderFirstName')?.clearAsyncValidators();
+    this.createProjectForm.get('founderSecondName')?.clearAsyncValidators();
+
+    this.firstFormGroup = this.fb.group({
+      firstCtrl: ['', Validators.required],
+    });
+    this.secondFormGroup = this.fb.group({
+      secondCtrl: ['', Validators.required],
+    });
+  }
+  collectionModels: collectionModel[] = [
+    {
+      collectionModelLabel: 'All or Nothing',
+      collectionModelDescription:
+        'Средства переходят к проекту только при достижении полной цели, иначе возврат донаторам',
+      collectionModelCode: 'allIn',
+      funding_model_id: 1,
+      recomendedByPlatform:true
+    },
+    {
+      collectionModelLabel: 'Гибкая модель ( Adaptable )',
+      collectionModelDescription:
+        'Все собранные средства переходят к проекту независимо от достижения цели',
+      collectionModelCode: 'adaptable',
+      funding_model_id: 2,
+      recomendedByPlatform:false
+    },
+  ];
+  projectCategories = [
+    { label: 'AI Tech', value: 'aiTech', category_id: 1 },
+    { label: 'Smart City Tech', value: 'smartCityTech', category_id: 2 },
+    { label: 'Green Tech', value: 'greenTech', category_id: 3 },
+    { label: 'Industry 4.0', value: 'industry4.0', category_id: 4 },
+    { label: 'FinTech', value: 'finTech', category_id: 5 },
+  ];
+  today = new Date();
+  project = {
+    title: '',
+    description: '',
+    user_id: 0,
+    category: '',
+    target_funds: 0,
+    deadline: '',
+  };
+
+  projectStages = [
+    {
+      projectStageId: 1,
+      projectStageLabel: 'Идея',
+      projectStageDesc:'Концепция и первоначальная идея'
+    },
+    {
+      projectStageId: 2,
+      projectStageLabel: 'Валидация',
+      projectStageDesc:'Проверка гипотез и рынка'
+    },
+    {
+      projectStageId: 3,
+      projectStageLabel: 'Прототип',
+      projectStageDesc:'Рабочий прототип продукта'
+    },
+    {
+      projectStageId: 4,
+      projectStageLabel: 'MVP',
+      projectStageDesc:'Минимально жизнеспособный продукт'
+    },
+    {
+      projectStageId: 5,
+      projectStageLabel: 'Масштабирование',
+      projectStageDesc:'Готовый продукт для роста'
+    },
+  ];
+  currentTab = 'projectInfo';
+  currentDate = new Date();
+  addTeamMemberColumns = [
+    {
+      columnCode: 'rowNumber',
+      columnLabel: '№',
+    },
+    {
+      columnCode: 'first_name',
+      columnLabel: 'Имя',
+    },
+    {
+      columnCode: 'last_name',
+      columnLabel: 'Фамилия',
+    },
+    {
+      columnCode: 'description',
+      columnLabel: 'Должность',
+    },
+  ];
+  displayedColumns = ['rowNumber', 'first_name', 'last_name', 'description'];
+  tableData: teamMemberInfo[] = [];
+  loadingCreateProjectRequest = false;
+  isLinearStepper!:boolean;
+  activeStep = 'teamInfo';
+  stepCircles = [
+    {
+      stepNumberLabel:1,
+      stepCode:'projectInfo',
+      stepLabel:'Информация о проекте',
+    },{
+      stepNumberLabel:2,
+      stepCode:'goalsOnPlatform',
+      stepLabel:'Цели на платформе',
+    },{
+      stepNumberLabel:3,
+      stepCode:'teamInfo',
+      stepLabel:'Информация о команде',
+    },
+  ]
 
   onProjectImageChange(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -164,7 +329,7 @@ export class ProjectCreateComponent {
       this.moderationResult = null;
       this.moderationLoading = true;
       // Отправка на /copilot/moderate-image
-      // В будущем можно будет вместе с картинкой отправлять и другие данные, 
+      // В будущем можно будет вместе с картинкой отправлять и другие данные,
       // например описание проекта
       const formData = new FormData();
       formData.append('file', file); // file — это объект File
@@ -212,6 +377,14 @@ export class ProjectCreateComponent {
       reader.readAsDataURL(file);
     }
   }
+  // Можно менять step при кликах или программно
+  // nextStep() {
+  //   if (this.activeStep < 3) this.activeStep++;
+  // }
+  //
+  // prevStep() {
+  //   if (this.activeStep > 1) this.activeStep--;
+  // }
 
   removeProjectImage(): void {
     this.projectImageFile = null;
@@ -222,142 +395,7 @@ export class ProjectCreateComponent {
       this.projectImageInput.nativeElement.value = '';
     }
   }
-  t = (key: string) => this.translocoService.translate(key);
-  @ViewChild('picker') collectionDatePicker!: MatDatepicker<Date>;
-  @ViewChild('picker') companyEstablishmentDatePicker!: MatDatepicker<Date>;
-  @ViewChild('picker') picker!: MatDatepicker<Date>;
-  createProjectForm!: FormGroup;
-  formSubmitted = false;
-  selectedCollectionModel?: collectionModel;
-  businessPlanFileName!: string;
-  formattedPhone!: string;
-  constructor(
-    private ApiUrlsService: ApiUrlsService,
-    private fb: FormBuilder,
-    private notification: NotificationService,
-    private _router: Router,
-    private staticMethods: StaticMethodsService
-  ) {
-    this.createProjectForm = this.fb.group({
-      projectName: ['', [Validators.required, Validators.maxLength(255)]],
-      projectDescription: [
-        '',
-        [Validators.required, Validators.maxLength(256)],
-      ],
-      projectCategory: ['', Validators.required],
-      targetSum: ['', Validators.required],
-      collectionPeriod: ['', Validators.required],
-      collectionModel: ['', Validators.required],
-      projectStage: ['', Validators.required],
-      companyName: ['', Validators.required, Validators.maxLength(128)],
-      businessPlan: [null, Validators.required],
-      founderFirstName: ['', Validators.required, Validators.maxLength(50)],
-      founderSecondName: ['', Validators.required, Validators.maxLength(50)],
-      companyEstablishmentDate: ['', Validators.required],
-      companyBinIin: ['', Validators.required, Validators.maxLength(12)],
-      contactNumber: [
-        '',
-        [Validators.required, Validators.pattern(/^\d{11}$/)],
-      ],
-    });
-    this.createProjectForm.get('companyName')?.clearAsyncValidators();
-    this.createProjectForm.get('founderName')?.clearAsyncValidators();
-    this.createProjectForm.get('founderFirstName')?.clearAsyncValidators();
-    this.createProjectForm.get('founderSecondName')?.clearAsyncValidators();
-  }
-  collectionModels: collectionModel[] = [
-    {
-      collectionModelLabel: 'All In',
-      collectionModelDescription:
-        '"Всё или ничего"Как это работает?Модель "Всё или ничего" означает, что ваш проект получит собранные средства только в том случае, если будет достигнута или превышена заявленная цель сбора. Если проект не достигнет своей цели к установленному сроку, все деньги, пожертвованные сторонниками, будут автоматически возвращены им.',
-      collectionModelCode: 'allIn',
-      funding_model_id: 1,
-    },
-    {
-      collectionModelLabel: 'Adaptable',
-      collectionModelDescription:
-        '"Гибкий" все пожертвования идут проекту, но при этом за наши услуги он по фиксированной цене платит)',
-      collectionModelCode: 'adaptable',
-      funding_model_id: 2,
-    },
-  ];
 
-  projectCategories = [
-    { label: 'AI Tech', value: 'aiTech', category_id: 1 },
-    { label: 'Smart City Tech', value: 'smartCityTech', category_id: 2 },
-    { label: 'Green Tech', value: 'greenTech', category_id: 3 },
-    { label: 'Industry 4.0', value: 'industry4.0', category_id: 4 },
-    { label: 'FinTech', value: 'finTech', category_id: 5 },
-  ];
-  today = new Date();
-  project = {
-    title: '',
-    description: '',
-    user_id: 0,
-    category: '',
-    target_funds: 0,
-    deadline: '',
-  };
-
-  projectStages = [
-    {
-      projectStageId: 1,
-      projectStageLabel: 'Idea',
-    },
-    {
-      projectStageId: 2,
-      projectStageLabel: 'Validation',
-    },
-    {
-      projectStageId: 3,
-      projectStageLabel: 'Prototype',
-    },
-    {
-      projectStageId: 4,
-      projectStageLabel: 'MVP',
-    },
-    {
-      projectStageId: 5,
-      projectStageLabel: 'Scale',
-    },
-  ];
-  currentTab = 'projectInfo';
-  createProjectTabs = [
-    {
-      tabLabel: 'Информация о проекте',
-      tabValue: 'projectInfo',
-    },
-    {
-      tabLabel: 'Цели на платформе',
-      tabValue: 'goalsOnSite',
-    },
-    {
-      tabLabel: 'Информация о команде',
-      tabValue: 'teamInfo',
-    },
-  ];
-  currentDate = new Date();
-  addTeamMemberColumns = [
-    {
-      columnCode: 'rowNumber',
-      columnLabel: '№',
-    },
-    {
-      columnCode: 'first_name',
-      columnLabel: 'Имя',
-    },
-    {
-      columnCode: 'last_name',
-      columnLabel: 'Фамилия',
-    },
-    {
-      columnCode: 'description',
-      columnLabel: 'Должность',
-    },
-  ];
-  displayedColumns = ['rowNumber', 'first_name', 'last_name', 'description'];
-  tableData: teamMemberInfo[] = [];
-  loadingCreateProjectRequest = false;
 
   nextOrBack(btnType: string) {
     if (btnType === 'back') {
@@ -657,4 +695,23 @@ export class ProjectCreateComponent {
   protected readonly faCirclePlus = faCirclePlus;
   protected readonly faInfoCircle = faInfoCircle;
   protected readonly faClose = faClose;
+  protected readonly faTag = faTag;
+  protected readonly faNewspaper = faNewspaper;
+  protected readonly faList = faList;
+  protected readonly faImages = faImages;
+  protected readonly faArrowUpFromBracket = faArrowUpFromBracket;
+  protected readonly faArrowLeft = faArrowLeft;
+  protected readonly faChevronLeft = faChevronLeft;
+  protected readonly faChevronRight = faChevronRight;
+  protected readonly faBullseye = faBullseye;
+  protected readonly faCalendar = faCalendar;
+  protected readonly faArrowTrendUp = faArrowTrendUp;
+  protected readonly faBuilding = faBuilding;
+  protected readonly faBriefcase = faBriefcase;
+  protected readonly faFile = faFile;
+  protected readonly faFilePdf = faFilePdf;
+  protected readonly faUser = faUser;
+  protected readonly faUsers = faUsers;
+  protected readonly faPhone = faPhone;
+  protected readonly faLink = faLink;
 }
