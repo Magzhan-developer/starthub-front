@@ -128,7 +128,6 @@ export class HelpComponent {
   @ViewChildren("faqPanel") faqPanels!: QueryList<ElementRef>;
 
   ngAfterViewInit(): void {
-    // Открыть панель после загрузки, если выбрана категория
     this.tryOpenFirstPanel();
   }
 

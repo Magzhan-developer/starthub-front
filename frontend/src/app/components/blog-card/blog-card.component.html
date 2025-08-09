@@ -1,0 +1,33 @@
+<div class="blog-card">
+  <div class="card-image-placeholder"></div>
+
+  <div class="card-content">
+    <!-- Заголовок и избранное -->
+    <div class="wrapper">
+      <h3 class="card-title">{{ article.title }}</h3>
+      <mat-icon style="color: #909090; cursor: pointer">star_border</mat-icon>
+    </div>
+
+    <p class="card-subtitle">{{ article.date }}</p>
+
+    <div class="card-meta">
+      <div class="card-meta-item">
+        <mat-icon>person</mat-icon>
+        <span>{{ article.author }}</span>
+      </div>
+
+      <div class="flex gap-3">
+        <div class="card-meta-item">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          <span>{{ article.comments }}</span>
+        </div>
+        <div class="card-meta-item cursor-pointer" (click)="toggleLike()">
+          <mat-icon [style.color]="article.isLiked ? '#ff4d4d' : '#707070'"
+            >favorite</mat-icon
+          >
+          <span>{{ article.likes }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
