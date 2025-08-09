@@ -1,124 +1,148 @@
-<!-- Заголовок страницы -->
-<section class="blog-header">
-  <div class="container">
-    <h1>{{t('blog_title')}}</h1>
-    <p class="subtitle">{{t('blog_subtitle')}}</p>
-  </div>
-</section>
+<div class="blog-container">
+  <div class="glow"></div>
+  <div class="blog-wrapper">
+    <!-- Заголовок страницы -->
+    <app-carousel></app-carousel>
 
-<!-- Поисковая строка -->
-<section class="search-section">
-  <div class="container">
-    <mat-form-field appearance="outline" class="search-field">
-      <mat-label>{{t('search_articles')}}</mat-label>
-      <input matInput [placeholder]="t('search_articles_placeholder')">
-      <button mat-icon-button matSuffix>
-        <mat-icon>search</mat-icon>
-      </button>
-    </mat-form-field>
-  </div>
-</section>
+    <!-- Поисковая строка -->
+    <div class="search-container">
+      <div class="search-bar">
+        <button class="search-button" onclick="searchFAQ()">
+          <span class="material-icons">search</span>
+        </button>
+        <input type="text" placeholder="Поиск по новостям …" />
+      </div>
 
-<!-- Категории статей -->
-<section class="categories-section">
-  <div class="container">
-    <mat-tab-group>
-      <mat-tab [label]="t('platform_news')"></mat-tab>
-      <mat-tab [label]="t('crowdfunding_tips')"></mat-tab>
-      <mat-tab [label]="t('success_stories')"></mat-tab>
-    </mat-tab-group>
-  </div>
-</section>
-
-<!-- Список статей -->
-<section class="articles-section">
-  <div class="container">
-    <div class="articles-grid">
-      <mat-card *ngFor="let article of articles" class="article-card">
-        <img mat-card-image [src]="!!article.image ? article.image : 'assets/images/404.jpg'" [alt]="t(article.title)">
-        <mat-card-content>
-          <h2>{{ article.title | truncate:30 }}</h2>
-          <p>{{ article.description | truncate:100 }}</p>
-          <div class="tags">
-            <mat-chip *ngFor="let tag of article.tags">{{t(tag)}}</mat-chip>
-          </div>
-          <button mat-raised-button color="primary">{{t('read_more')}}</button>
-        </mat-card-content>
-      </mat-card>
+      <div class="date-filter">
+        <label class="date-label">Фильтр по дате</label>
+        <div class="date-inputs">
+          <input type="date" placeholder="дд/мм/гггг" />
+          <input type="date" placeholder="дд/мм/гггг" />
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- Теги и популярные статьи -->
-<section class="tags-section">
-  <div class="container">
-    <h3>{{t('popular_tags')}}</h3>
-    <mat-chip-grid>
-      <mat-chip-row *ngFor="let tag of popularTags">{{t(tag)}}</mat-chip-row>
-    </mat-chip-grid>
-    <button mat-stroked-button color="primary" class="popular-button">
-      <mat-icon>trending_up</mat-icon>
-      {{t('popular_articles')}}
-    </button>
-  </div>
-</section>
-
-<!-- Подписка на обновления -->
-<section class="newsletter-section">
-  <div class="container">
-    <h3>{{t('subscribe_updates')}}</h3>
-    <form class="newsletter-form">
-      <mat-form-field appearance="outline">
-        <mat-label>{{t('email')}}</mat-label>
-        <input matInput type="email" [placeholder]="t('enter_email')">
-      </mat-form-field>
-      <button mat-raised-button color="primary">{{t('subscribe')}}</button>
-    </form>
-  </div>
-</section>
-
-<!-- Популярные статьи -->
-<section class="popular-articles">
-  <div class="container">
-    <h3>{{t('popular_articles')}}</h3>
-    <mat-list>
-      <mat-list-item *ngFor="let article of popularArticles">
-        <span mat-line>{{t(article.titleKey)}}</span>
-      </mat-list-item>
-    </mat-list>
-  </div>
-</section>
-
-<!-- Информация об авторах -->
-<section class="authors-section">
-  <div class="container">
-    <h3>{{t('our_authors')}}</h3>
-    <div class="authors-grid">
-      <mat-card *ngFor="let author of authors" class="author-card">
-        <img mat-card-image [src]="author.image" [alt]="t(author.nameKey)">
-        <mat-card-content>
-          <h4>{{t(author.nameKey)}}</h4>
-          <p>{{t(author.bioKey)}}</p>
-        </mat-card-content>
-      </mat-card>
+    <div class="categories">
+      <button class="category-btn active">Все</button>
+      <button class="category-btn">Спорт</button>
+      <button class="category-btn">IT</button>
+      <button class="category-btn">Культура</button>
+      <button class="category-btn">Кино</button>
     </div>
-  </div>
-</section>
 
-<!-- Социальные кнопки -->
-<section class="social-section">
-  <div class="container">
-    <h3>{{t('share')}}</h3>
-    <div class="social-buttons">
-      <button mat-icon-button color="primary">
-        <mat-icon>facebook</mat-icon>
-      </button>
-      <button mat-icon-button color="primary">
-        <mat-icon>twitter</mat-icon>
-      </button>
-      <button mat-icon-button color="primary">
-        <mat-icon>linkedin</mat-icon>
-      </button>
-    </div>
+    <!-- Список статей -->
+    <section class="articles-section">
+      <div class="container">
+        <div class="blogs-grid">
+          <app-blog-card
+            *ngFor="let item of paginatedNews"
+            [article]="item"
+            (likeClicked)="onLikeClick($event)"
+          >
+          </app-blog-card>
+        </div>
+
+        <div class="pagination">
+          <button
+            (click)="changePage(currentPage - 1)"
+            [disabled]="currentPage === 1"
+            class="page-btn"
+          >
+            «
+          </button>
+
+          <button
+            *ngFor="let page of [].constructor(totalPages); let i = index"
+            (click)="changePage(i + 1)"
+            [class.active]="currentPage === i + 1"
+            class="page-btn"
+          >
+            {{ i + 1 }}
+          </button>
+
+          <button
+            (click)="changePage(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+            class="page-btn"
+          >
+            »
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подписка на обновления -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="content-wrapper">
+          <h3 id="heading-h3">Будьте в курсе лучших проектов каждую неделю</h3>
+          <p id="desc-p" class="newsletter-description">
+            Мы присылаем подборку самых интересных краудфандинг-кампаний, кейсы
+            и советы по запуску — всё это в одной рассылке.
+          </p>
+          <form class="newsletter-form">
+            <input
+              id="email-input"
+              type="email"
+              class="email-input"
+              placeholder="Ваш email адрес..."
+            />
+            <button id="subscribe-btn" class="mat-raised-button">
+              Подписаться
+            </button>
+          </form>
+        </div>
+        <div class="img-wrapper">
+          <img
+            src="../../../../public/assets/images/blog/newsletter.png"
+            alt="Placeholder Image"
+            class="placeholder-image"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Популярные статьи -->
+    <section class="popular-articles-section">
+      <div class="section-header">
+        <h3>Популярные статьи</h3>
+        <div class="link-wrapper">
+          <a href="#" class="view-all">Смотреть все</a>
+        </div>
+      </div>
+
+      <div class="search-grid">
+        <div class="search-card" *ngFor="let topSearchInput of topSearchInputs">
+          <img
+            [src]="topSearchInput.image"
+            [alt]="topSearchInput.title"
+            class="search-image"
+          />
+          <h4 class="search-title">{{ topSearchInput.title }}</h4>
+        </div>
+      </div>
+
+      <div class="section-header"></div>
+
+      <div class="article-carousel">
+        <div class="button-wrapper">
+          <button class="carousel-nav-button" (click)="scroll('prev')">
+            &lt;
+          </button>
+          <button class="carousel-nav-button" (click)="scroll('next')">
+            &gt;
+          </button>
+        </div>
+
+        <div class="carousel-track" #carouselTrack>
+          <app-article-card
+            *ngFor="let topArticle of topArticles"
+            [article]="topArticle"
+            class="carousel-item"
+          >
+          </app-article-card>
+        </div>
+      </div>
+    </section>
   </div>
-</section>
+</div>

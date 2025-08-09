@@ -1,0 +1,31 @@
+.carousel-item {
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+}
+
+.carousel-item-img {
+  width: 100%;
+  height: auto;
+}
+
+.article-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.article-description {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.carousel-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #aaa;
+}
