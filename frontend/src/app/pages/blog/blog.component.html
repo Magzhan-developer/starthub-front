@@ -1,148 +1,155 @@
-<div class="blog-container">
-  <div class="glow"></div>
-  <div class="blog-wrapper">
-    <!-- Заголовок страницы -->
-    <app-carousel></app-carousel>
+<app-coming-soon-wrapper>
+  <div class="blog-container">
+    <div class="glow"></div>
+    <div class="blog-wrapper">
+      <!-- Заголовок страницы -->
+      <app-carousel></app-carousel>
 
-    <!-- Поисковая строка -->
-    <div class="search-container">
-      <div class="search-bar">
-        <button class="search-button" onclick="searchFAQ()">
-          <span class="material-icons">search</span>
-        </button>
-        <input type="text" placeholder="Поиск по новостям …" />
-      </div>
-
-      <div class="date-filter">
-        <label class="date-label">Фильтр по дате</label>
-        <div class="date-inputs">
-          <input type="date" placeholder="дд/мм/гггг" />
-          <input type="date" placeholder="дд/мм/гггг" />
-        </div>
-      </div>
-    </div>
-
-    <div class="categories">
-      <button class="category-btn active">Все</button>
-      <button class="category-btn">Спорт</button>
-      <button class="category-btn">IT</button>
-      <button class="category-btn">Культура</button>
-      <button class="category-btn">Кино</button>
-    </div>
-
-    <!-- Список статей -->
-    <section class="articles-section">
-      <div class="container">
-        <div class="blogs-grid">
-          <app-blog-card
-            *ngFor="let item of paginatedNews"
-            [article]="item"
-            (likeClicked)="onLikeClick($event)"
-          >
-          </app-blog-card>
+      <!-- Поисковая строка -->
+      <div class="search-container">
+        <div class="search-bar">
+          <button class="search-button" onclick="searchFAQ()">
+            <span class="material-icons">search</span>
+          </button>
+          <input type="text" placeholder="Поиск по новостям …" />
         </div>
 
-        <div class="pagination">
-          <button
-            (click)="changePage(currentPage - 1)"
-            [disabled]="currentPage === 1"
-            class="page-btn"
-          >
-            «
-          </button>
-
-          <button
-            *ngFor="let page of [].constructor(totalPages); let i = index"
-            (click)="changePage(i + 1)"
-            [class.active]="currentPage === i + 1"
-            class="page-btn"
-          >
-            {{ i + 1 }}
-          </button>
-
-          <button
-            (click)="changePage(currentPage + 1)"
-            [disabled]="currentPage === totalPages"
-            class="page-btn"
-          >
-            »
-          </button>
+        <div class="date-filter">
+          <label class="date-label">Фильтр по дате</label>
+          <div class="date-inputs">
+            <input type="date" placeholder="дд/мм/гггг" />
+            <input type="date" placeholder="дд/мм/гггг" />
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Подписка на обновления -->
-    <section class="newsletter-section">
-      <div class="container">
-        <div class="content-wrapper">
-          <h3 id="heading-h3">Будьте в курсе лучших проектов каждую неделю</h3>
-          <p id="desc-p" class="newsletter-description">
-            Мы присылаем подборку самых интересных краудфандинг-кампаний, кейсы
-            и советы по запуску — всё это в одной рассылке.
-          </p>
-          <form class="newsletter-form">
-            <input
-              id="email-input"
-              type="email"
-              class="email-input"
-              placeholder="Ваш email адрес..."
-            />
-            <button id="subscribe-btn" class="mat-raised-button">
-              Подписаться
+      <div class="categories">
+        <button class="category-btn active">Все</button>
+        <button class="category-btn">Спорт</button>
+        <button class="category-btn">IT</button>
+        <button class="category-btn">Культура</button>
+        <button class="category-btn">Кино</button>
+      </div>
+
+      <!-- Список статей -->
+      <section class="articles-section">
+        <div class="container">
+          <div class="blogs-grid">
+            <app-blog-card
+              *ngFor="let item of paginatedNews"
+              [article]="item"
+              (likeClicked)="onLikeClick($event)"
+            >
+            </app-blog-card>
+          </div>
+
+          <div class="pagination">
+            <button
+              (click)="changePage(currentPage - 1)"
+              [disabled]="currentPage === 1"
+              class="page-btn"
+            >
+              «
             </button>
-          </form>
-        </div>
-        <div class="img-wrapper">
-          <img
-            src="assets/images/blog/newsletter.png"
-            alt="Placeholder Image"
-            class="placeholder-image"
-          />
-        </div>
-      </div>
-    </section>
 
-    <!-- Популярные статьи -->
-    <section class="popular-articles-section">
-      <div class="section-header">
-        <h3>Популярные статьи</h3>
-        <div class="link-wrapper">
-          <a href="#" class="view-all">Смотреть все</a>
+            <button
+              *ngFor="let page of [].constructor(totalPages); let i = index"
+              (click)="changePage(i + 1)"
+              [class.active]="currentPage === i + 1"
+              class="page-btn"
+            >
+              {{ i + 1 }}
+            </button>
+
+            <button
+              (click)="changePage(currentPage + 1)"
+              [disabled]="currentPage === totalPages"
+              class="page-btn"
+            >
+              »
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="search-grid">
-        <div class="search-card" *ngFor="let topSearchInput of topSearchInputs">
-          <img
-            [src]="topSearchInput.image"
-            [alt]="topSearchInput.title"
-            class="search-image"
-          />
-          <h4 class="search-title">{{ topSearchInput.title }}</h4>
+      <!-- Подписка на обновления -->
+      <section class="newsletter-section">
+        <div class="container">
+          <div class="content-wrapper">
+            <h3 id="heading-h3">
+              Будьте в курсе лучших проектов каждую неделю
+            </h3>
+            <p id="desc-p" class="newsletter-description">
+              Мы присылаем подборку самых интересных краудфандинг-кампаний,
+              кейсы и советы по запуску — всё это в одной рассылке.
+            </p>
+            <form class="newsletter-form">
+              <input
+                id="email-input"
+                type="email"
+                class="email-input"
+                placeholder="Ваш email адрес..."
+              />
+              <button id="subscribe-btn" class="mat-raised-button">
+                Подписаться
+              </button>
+            </form>
+          </div>
+          <div class="img-wrapper">
+            <img
+              src="assets/images/blog/newsletter.png"
+              alt="Placeholder Image"
+              class="placeholder-image"
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="section-header"></div>
-
-      <div class="article-carousel">
-        <div class="button-wrapper">
-          <button class="carousel-nav-button" (click)="scroll('prev')">
-            &lt;
-          </button>
-          <button class="carousel-nav-button" (click)="scroll('next')">
-            &gt;
-          </button>
+      <!-- Популярные статьи -->
+      <section class="popular-articles-section">
+        <div class="section-header">
+          <h3>Популярные статьи</h3>
+          <div class="link-wrapper">
+            <a href="#" class="view-all">Смотреть все</a>
+          </div>
         </div>
 
-        <div class="carousel-track" #carouselTrack>
-          <app-article-card
-            *ngFor="let topArticle of topArticles"
-            [article]="topArticle"
-            class="carousel-item"
+        <div class="search-grid">
+          <div
+            class="search-card"
+            *ngFor="let topSearchInput of topSearchInputs"
           >
-          </app-article-card>
+            <img
+              [src]="topSearchInput.image"
+              [alt]="topSearchInput.title"
+              class="search-image"
+            />
+            <h4 class="search-title">{{ topSearchInput.title }}</h4>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="section-header"></div>
+
+        <div class="article-carousel">
+          <div class="button-wrapper">
+            <button class="carousel-nav-button" (click)="scroll('prev')">
+              &lt;
+            </button>
+            <button class="carousel-nav-button" (click)="scroll('next')">
+              &gt;
+            </button>
+          </div>
+
+          <div class="carousel-track" #carouselTrack>
+            <app-article-card
+              *ngFor="let topArticle of topArticles"
+              [article]="topArticle"
+              class="carousel-item"
+            >
+            </app-article-card>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
-</div>
+</app-coming-soon-wrapper>

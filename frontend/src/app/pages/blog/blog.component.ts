@@ -17,6 +17,7 @@ import { BlogCardComponent } from "../../components/blog-card/blog-card.componen
 import { Article } from "../../interfaces/article";
 import { ArticleCardComponent } from "../../components/article-card/article-card.component";
 import { CarouselComponent } from "../../components/carousel/carousel.component";
+import { ComingSoonWrapperComponent } from "../../components/coming-soon-wrapper/coming-soon-wrapper.component";
 
 @Component({
   selector: "app-blog",
@@ -39,6 +40,7 @@ import { CarouselComponent } from "../../components/carousel/carousel.component"
     TruncatePipe,
     BlogCardComponent,
     ArticleCardComponent,
+    ComingSoonWrapperComponent,
   ],
 })
 export class BlogComponent implements OnInit {
