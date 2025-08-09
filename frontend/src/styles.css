@@ -312,6 +312,9 @@ input[type="number"] {
 .mt-2vh{
   margin-top: 2vh;
 }
+.gap-1rem{
+  gap: 1rem;
+}
 
 .ai-center{
   align-items: center;

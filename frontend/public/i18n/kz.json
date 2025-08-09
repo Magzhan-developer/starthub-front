@@ -292,6 +292,8 @@
   "title_user_not_exist": "Бұл есіммен пайдаланушы жоқ",
   "title_entered_invalid_pass": "Сіз қате құпия сөзді енгіздіңіз",
   "title_user_already_exist": "Мұндай атаумен пайдаланушы бар",
+  "minimum2symbols": "Минималды 2 символ көрсету қажет!",
+  "error12SymbolsBINRequired": "БИН 12 символовдан тұруы керек!",
 
   "about_platform": "Платформа жайлы",
   "how_it_works": "Қалай жұмыс істейді",

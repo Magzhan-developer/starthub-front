@@ -1,6 +1,7 @@
 import {Injectable, NgZone} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormGroup} from '@angular/forms';
+import {v4 as uuidv4} from 'uuid';
 
 type AllowedFileFormats = 'pdf' | 'png' | 'jpg'
 
@@ -120,5 +121,12 @@ export class StaticMethodsService {
       reader.onerror = () => reject(reader.error);
       reader.readAsArrayBuffer(blob);
     });
+  }
+  getRandomUuidValue():string{
+    return  uuidv4().slice(0,12);
+  }
+
+  getFileSize(type:'mb' | 'gb',sizeInBytes:number){
+    return type === 'mb' ? Number((sizeInBytes / (1024 * 1024)).toFixed(4)):Number((sizeInBytes / (1024 * 1024 * 1024)).toFixed(4));
   }
 }

@@ -1,10 +1,17 @@
-input,textarea{
+input,textarea,select{
   background: transparent;
   border:1px solid white;
-  color: white;
   padding: 15px;
   border-radius: 10px;
+}
+input,textarea{
+  color: white;
   font-size: clamp(1.1rem,1.2vw,1.5rem);
+}
+input:not([readonly]):focus {
+  border-color: #FFD700;
+  outline: none;
+  box-shadow: 0 0 5px #FFD700;
 }
 
 ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled){
@@ -25,6 +32,58 @@ input,textarea{
   fill: white !important;
 }
 
+::ng-deep .mat-mdc-select-value-text{
+  color: white !important;
+  font-size: clamp(1.1rem,1.2vw,1.5rem);
+}
+::ng-deep .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple){
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+::ng-deep .mat-mdc-select-arrow svg{
+  fill: white !important;
+}
+::ng-deep div.mat-mdc-select-panel{
+  background-color: #01326A1F !important;
+  border: 1px solid white !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(90px);
+}
+::ng-deep .mat-mdc-option .mdc-list-item__primary-text{
+  color: white !important;
+  font-size: clamp(1.1rem,1.2vw,1.5rem);
+}
+.validationMessage{
+  font-size: clamp(1rem,1vw,1.2rem);
+  color: red;
+}
+
+.mt-minus-1rem{
+  margin-top: -1rem;
+}
+
+.mt-2rem{
+  margin-top: 2rem;
+}
+
+.mainContainerOfPage{
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(0, 123, 255, 0.35) 10%,
+    rgba(0, 123, 255, 0.2) 10%,
+    transparent 70%
+  ),
+  radial-gradient(
+    ellipse at right center,
+    rgba(0, 123, 255, 0.15) 10%,
+    rgba(0, 123, 255, 0.2) 10%,
+
+    transparent 70%
+  );
+}
+
 .project-create-container{
   display: flex;
   flex-direction: column;
@@ -32,7 +91,8 @@ input,textarea{
   font-family:"Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   align-items: center;
   gap: 2rem;
-  background: radial-gradient(circle at top center, #0D1C2E 0%, #0A0F1C 70%, #06090F 100%);
+  backdrop-filter: blur(120px);
+  z-index: 0;
   min-height: 100vh;
 }
 .create-project-title{
@@ -97,15 +157,17 @@ input,textarea{
   flex-direction: column;
   gap: 3rem;
 }
-.create-project-form-card{
-  border: 1px solid white;
-  border-radius: 20px;
-  padding: 3rem;
+.create-project-form-content{
   display: flex;
   flex-direction: column;
   color: white;
   gap: 2rem;
   min-width: 70vw;
+}
+.create-project-form-bordered-card{
+  border: 1px solid white;
+  border-radius: 20px;
+  padding: 3rem;
 }
 .centralizeContent{
   justify-content: center;
@@ -160,15 +222,20 @@ input,textarea{
 .aiRewriteBtn{
   align-self: flex-end;
 }
-
+.uploadCard{
+  border: 3px dashed white;
+  padding: 4rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
 .uploadProjectImageCard{
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid white;
-  padding: 4rem 0;
-  border-radius: 12px;
   h2{
     margin: 1rem 0 0 0;
     font-size: clamp(1rem,1.4vw,1.8rem);
@@ -176,6 +243,16 @@ input,textarea{
   span{
     font-size: clamp(1rem,1.1vw,1.8rem);
     color:rgba(255,255,255,0.6);
+  }
+  .fileManipulateBtns{
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    button{
+      padding: 12px;
+      border-radius: 10px;
+      font-size: clamp(1rem,1.3vw,1.3rem);
+    }
   }
 }
 .aiRewriteBtn{
@@ -194,9 +271,15 @@ input,textarea{
   align-items: center;
   gap: 10px;
 }
-.nextBtn{
+.nextBtnColorStyle{
   color: white;
   background: linear-gradient(to right,#4B7F3E 10%,#046DE5 98%);
+}
+.sendToModerationDisabledBtn{
+  color: rgb(128,128,128);
+  background: rgba(128,128,128,0.4);
+}
+.margin-left-auto{
   margin-left: auto;
 }
 .backBtn{
@@ -217,6 +300,12 @@ input,textarea{
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover{
+    background-color: #2a2e3c;
+  }
 }
 .collectionModelContent{
   display: flex;
@@ -246,41 +335,22 @@ input,textarea{
   border-radius: 10px;
   padding: 10px;
 }
-.radio-input {
+.collectionModelContent {
   display: flex;
-  flex-direction: column;
   gap: 10px;
 }
 
-.radio-input * {
+.collectionModelContent * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
-.radio-input label {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 0px 20px;
-  width: 100%;
+.collectionModelContent label {
+  padding: 0 20px;
   cursor: pointer;
-  height: 5vh;
-  position: relative;
   border-radius: 10px;
-
-  &:hover{
-    transition: all 0.2s ease;
-    background-color: #2a2e3c;
-  }
 }
 
-.radio-input .label .text {
-  color: #fff;
-  font-size: 1vw;
-}
-
-.radio-input .label input[type="radio"] {
+.collectionModelContent .label input[type="radio"] {
   background-color: #202030;
   appearance: none;
   width: 1vw;
@@ -289,12 +359,13 @@ input,textarea{
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
+  position: relative;
 }
-.radio-input .label input[type="radio"]:checked {
+.collectionModelContent .label input[type="radio"]:checked {
   background-color: #435dd8;
   -webkit-animation: puls 0.7s forwards;
   animation: pulse 0.7s forwards;
-
 }
 
 .label.selected {
@@ -303,17 +374,18 @@ input,textarea{
   transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.radio-input .label input[type="radio"]:before {
+.collectionModelContent .label input[type="radio"]:before {
   content: "";
-  width: 0.5vw;
+  width: 0.7vw;
   aspect-ratio: 1/1;
   border-radius: 50%;
+  position: absolute;
   transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
   background-color: #fff;
-  transform: scale(0);
+  transform: translate(-50%, -50%) scale(0);
 }
 
-.radio-input .label input[type="radio"]:checked::before {
+.collectionModelContent .label input[type="radio"]:checked::before {
   transform: scale(1);
 }
 .linearGrCircle{
@@ -331,6 +403,8 @@ input,textarea{
   padding: 2rem;
   border: 1px solid white;
   border-radius: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
   h3{
     margin: 0;
     font-size: clamp(1.3rem,1.5vw,1.7rem);
@@ -339,9 +413,296 @@ input,textarea{
     font-size: clamp(1rem,1.2vw,1.3rem);
     color: rgba(255,255,255,0.5);
   }
+
+  &:hover{
+    background-color: #2a2e3c;
+  }
+}
+.selectedStage{
+  background-color: #2a2e3c;
 }
 .grid-2-1fr{
   display: grid;
   grid-template-columns: repeat(2,1fr);
   gap: 2rem;
+}
+.galleryWrapper{
+  position: relative;
+}
+.projectImagesPreview{
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+
+  &::after {
+    content: "";
+    flex: 0 0 2rem;
+  }
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 4px;
+  }
+}
+.scrollBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(0, 0, 0);
+  border: none;
+  width: 5rem;
+  aspect-ratio: 1/1;
+  padding: 1rem;
+  cursor: pointer;
+  color: white;
+  border-radius: 50%;
+}
+
+.scrollBtn.left {
+  left: 0;
+}
+
+.scrollBtn.right {
+  right: 0;
+}
+
+.projectImage{
+  flex: 0 0 auto;
+  width: 10%;
+  aspect-ratio: 1/1;
+  position: relative;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    cursor: pointer;
+  }
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.projectImage:hover .imageOverlay {
+  opacity: 1;
+}
+.imageOverlay button {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover{
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+.image-modal {
+  position: fixed;
+  inset:0;
+  width: 100vw;
+  min-height: 100vh;
+  height: auto;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.image-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+.addImageBtn{
+  background: dodgerblue;
+  border: none;
+  color: white;
+  font-size: clamp(1rem,1vw,1.3rem);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 1rem 1rem 0 0;
+  align-self: flex-end;
+}
+.teamMembersCard{
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid white;
+  border-radius: 12px;
+  gap: 1rem;
+  .teamMemberRow{
+    display: flex;
+    align-items: center;
+    span{
+      font-size: clamp(1rem,1.2vw,1.4rem);
+      font-weight: 700;
+    }
+  }
+}
+.addTeamMemberBtn{
+  background: white;
+  font-size: clamp(1rem,1vw,1.3rem);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-left: auto;
+}
+.addSocialLinkBtn{
+  background: transparent;
+  color: white;
+  font-size: clamp(1rem,1.5vw,2rem);
+  border:1px solid white;
+  border-radius: 50%;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  margin-left: auto;
+  padding: 10px;
+}
+.sendToModerationBtn img {
+  transition: transform 0.3s ease;
+}
+.sendToModerationBtn:hover > img.rotateSendPlane{
+  transform: rotate(45deg);
+}
+.categories-grid{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1rem;
+}
+.categoryCard{
+  padding: 1rem;
+  border: 1.11px solid #FFFFFF4D;
+  border-radius: 10px;
+  background: #04132380;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color:white;
+  span{
+    font-size: clamp(1rem,1vw,1.3rem);
+    font-weight: 600;
+  }
+  &:hover{
+    transition: all 0.2s ease-out;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+/* Hide the default checkbox */
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 1.5rem;
+  user-select: none;
+}
+
+/* Create a custom checkbox */
+.checkbox-checkmark {
+  --clr: #0B6E4F;
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  background-color: #ccc;
+  border-radius: 10%;
+  transition: 300ms;
+}
+
+/* When the checkbox is checked, add a blue background */
+.checkbox-container input:checked ~ .checkbox-checkmark {
+  background-color: var(--clr);
+  border-radius: .5rem;
+  animation: pulse 500ms ease-in-out;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkbox-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.checkbox-container input:checked ~ .checkbox-checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.checkbox-container .checkbox-checkmark:after {
+  left: 0.45em;
+  top: 0.25em;
+  width: 0.25em;
+  height: 0.5em;
+  border: solid #E0E0E2;
+  border-width: 0 0.15em 0.15em 0;
+  transform: rotate(45deg);
+}
+.deleteFutureGoalBtn{
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: flex-start;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 #0B6E4F90;
+    rotate: 20deg;
+  }
+
+  50% {
+    rotate: -20deg;
+  }
+
+  75% {
+    box-shadow: 0 0 0 10px #0B6E4F60;
+  }
+
+  100% {
+    box-shadow: 0 0 0 13px #0B6E4F30;
+    rotate: 0;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
 }
