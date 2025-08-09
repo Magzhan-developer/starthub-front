@@ -7,6 +7,7 @@
   width: 100%;
   margin: 0 auto;
   color: #ffffff;
+  position: relative;
 }
 
 .carousel-container {
@@ -16,6 +17,8 @@
 
 .slides-viewport {
   width: 100%;
+  z-index: 8;
+
   height: 400px;
   overflow: hidden;
   border-radius: 1rem;
@@ -25,10 +28,16 @@
   display: flex; /* Горизонтально выстраиваем слайды */
   transition: transform 0.7s ease-in-out;
 }
-
+img {
+  position: absolute;
+  width: 100%;
+  top: -180px;
+  z-index: 0;
+}
 .carousel-item {
   flex: 0 0 100%; /* Каждый слайд занимает всю ширину */
   background-color: #1f2937;
+
   border-radius: 1rem;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -40,21 +49,23 @@
 }
 
 .text-content {
+  z-index: 5;
   width: 100%;
-  text-align: center;
+  text-align: left;
 }
 
 .slide-title {
-  font-size: 1.75rem;
+  font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
+  max-width: 70%;
 }
 
 .slide-description {
-  font-size: 1rem;
+  font-size: 1.5rem;
   color: #d1d5db;
-  max-width: 80%;
-  margin: 0 auto;
+  max-width: 70%;
+  text-align: left;
 }
 
 .dots-container {

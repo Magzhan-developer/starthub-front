@@ -264,7 +264,7 @@ section {
 /* The placeholder image is a background element, positioned absolutely */
 .img-wrapper {
   position: absolute;
-  right: -50px;
+  right: -35px;
   z-index: 4;
   width: 250px;
   height: auto;

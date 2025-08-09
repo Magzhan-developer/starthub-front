@@ -8,21 +8,31 @@ import { Component, ElementRef, HostListener, ViewChild } from "@angular/core";
   styleUrl: "./carousel.component.css",
 })
 export class CarouselComponent {
+  onImageError($event: ErrorEvent, arg1: any) {
+    throw new Error("Method not implemented.");
+  }
+  onImageLoad(arg0: any) {
+    throw new Error("Method not implemented.");
+  }
   @ViewChild("slidesTrack") slidesTrackRef!: ElementRef<HTMLDivElement>;
 
   // Данные для слайдов
   slides = [
     {
-      title: "Краудфандинг для бизнеса:",
+      img: "assets/images/blog/bgCarousel1.jpg",
+      title:
+        "Краудфандинг для бизнеса: Как это работает и где искать поддержку?",
       description:
         "Разбираемся, как работает краудфандинг, кому он подходит и как собрать первые средства на свой проект.",
     },
     {
+      img: "assets/images/blog/bgCarousel2.jpg",
       title: "Как стартап из Алматы собрал $50,000 на протезы для детей?",
       description:
         "История одного проекта, который не только достиг цели, но и изменил жизни. Советы от основателей.",
     },
     {
+      img: "assets/images/blog/bgCarousel3.jpg",
       title: "5 советов, как продвигать свой проект и привлекать спонсоров",
       description:
         "Без аудитории нет сбора. Рассказываем, как подготовиться, запуститься и не провалить кампанию.",
