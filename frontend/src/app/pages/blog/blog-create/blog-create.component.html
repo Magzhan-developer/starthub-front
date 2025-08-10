@@ -1,0 +1,47 @@
+<app-coming-soon-wrapper [hideUnReleasedFeature]="true">
+  <div class="create-blog-container">
+    <div class="action-block">
+      <div class="action-btns">
+        <button *ngFor="let actionBtn of actionBtns">{{actionBtn.label}}</button>
+      </div>
+  <!--    <div class="action-settings-info">-->
+  <!--      <button>-->
+  <!--        <fa-icon [icon]="faInfo" size="2x"></fa-icon>-->
+  <!--      </button>-->
+  <!--      <button>-->
+  <!--        <fa-icon [icon]="faEllipsisVertical" size="2x"></fa-icon>-->
+  <!--      </button>-->
+  <!--    </div>-->
+    </div>
+    <div class="edit-article-container">
+      <div class="edit-article-tool">
+        <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
+        <input
+          type="text"
+          placeholder="Добавьте заголовок"
+          [(ngModel)]="articleTitle"
+          class="title-input"
+        />
+
+        <!-- Подзаголовок -->
+        <input
+          type="text"
+          placeholder="Добавить подзаголовок"
+          [(ngModel)]="articleSubtitle"
+          class="subtitle-input"
+        />
+
+          <ngx-editor
+          [editor]="articleEditor"
+          [placeholder]="'Начните писать...'"
+          class="dark-editor"
+        ></ngx-editor>
+      </div>
+      <div class="edit-article-extraFunc">
+
+      </div>
+
+    </div>
+
+  </div>
+</app-coming-soon-wrapper>

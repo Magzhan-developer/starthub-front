@@ -65,6 +65,7 @@ export const routes: Routes = [
           },
         ],
       },
+      {path: 'blog-create', loadComponent : () => import('./pages/blog/blog-create/blog-create.component').then((m) => m.BlogCreateComponent)},
     ],
 
   },
