@@ -1,4 +1,4 @@
-import {faFolder, faUsers, faUsersCog} from '@fortawesome/free-solid-svg-icons';
+import {faFolder, faFolderPlus, faNewspaper, faUsersCog} from '@fortawesome/free-solid-svg-icons';
 
 export const catalogConstants = {
   filterItems:{
@@ -92,7 +92,6 @@ export const navigationChildren = [
   },
   {
     isQuitSystem:false,
-    // iconPath:'sideBar-manageUsers.png',
     translationCode:'sidebarTranslations.manageUsers',
     linkToThePage:'/admin/manage-users',
     isFaIcon:true,
@@ -100,7 +99,6 @@ export const navigationChildren = [
   },
   {
     isQuitSystem:false,
-    // iconPath:'sideBar-manageProjects.png',
     translationCode:'sidebarTranslations.manageProjects',
     linkToThePage:'/admin/manage-projects',
     isFaIcon:true,
@@ -112,6 +110,20 @@ export const navigationChildren = [
     translationCode:'sidebarTranslations.projects',
     linkToThePage:'/catalog',
     isFaIcon:false
+  },
+  {
+    isQuitSystem:false,
+    translationCode:'sidebarTranslations.blog',
+    linkToThePage:'/blog',
+    isFaIcon:true,
+    faIcon:faNewspaper
+  },
+  {
+    isQuitSystem:false,
+    translationCode:'sidebarTranslations.blog_create',
+    linkToThePage:'/blog-create',
+    isFaIcon:true,
+    faIcon:faFolderPlus
   },
   {
     isQuitSystem:false,

@@ -125,7 +125,9 @@ mat-icon {
 .gap-20{
   gap: 20px;
 }
-
+.gap-1rem{
+  gap: 1rem;
+}
 .w100percent{
   flex-grow: 1;
 }

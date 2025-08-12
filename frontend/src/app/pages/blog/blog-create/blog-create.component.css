@@ -122,10 +122,45 @@
 }
 
 ::ng-deep ngx-editor-menu button svg {
-  width: 40vw !important;
-  height: 40vw !important;
+  height: 10rem !important;
+  width: 10rem !important;
 }
 
 ::ng-deep .NgxEditor__Content{
   padding: 0 !important;
+}
+::ng-deep .NgxEditor{
+  border: none !important;
+}
+
+
+::ng-deep .NgxEditor__MenuItem--Icon svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::ng-deep .NgxEditor__MenuItem--Icon {
+  width: clamp(2.5rem,2.7vw,3rem) !important;
+  height: clamp(2.5rem,2.7vw,3rem) !important;
+}
+
+.redactorActionBtn{
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 10px;
+  color: white;
+  font-size: clamp(1rem,1.1vw,1.2rem);
+  padding: 20px;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -15,7 +15,11 @@
     </div>
     <div class="edit-article-container">
       <div class="edit-article-tool">
-        <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
+        <div class="dsp-flex gap-1rem" style="align-self: center">
+          <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
+          <button (click)="fileInput.click()" class="redactorActionBtn">{{'Вставить изображение'}}</button>
+          <button (click)="addAnchorAuto()" *ngIf="hasSelection()"  class="redactorActionBtn fade-in">{{'Оглавить'}}</button>
+        </div>
         <input
           type="text"
           placeholder="Добавьте заголовок"
@@ -31,8 +35,17 @@
           class="subtitle-input"
         />
 
+        <input
+          type="file"
+          #fileInput
+          accept="image/*"
+          style="display: none"
+          (change)="onSelectImage($event)"
+        />
+
           <ngx-editor
           [editor]="articleEditor"
+          [(ngModel)]="articleContentHtml"
           [placeholder]="'Начните писать...'"
           class="dark-editor"
         ></ngx-editor>

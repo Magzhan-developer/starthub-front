@@ -352,7 +352,9 @@
     "settings": "Настройки",
     "quitSystem": "Выйти",
     "manageUsers": "Управление пользователями",
-    "manageProjects": "Управление проектами"
+    "manageProjects": "Управление проектами",
+    "blog": "Статьи",
+    "blog_create": "Создание статьи"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",

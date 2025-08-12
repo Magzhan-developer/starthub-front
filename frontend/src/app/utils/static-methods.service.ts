@@ -1,6 +1,7 @@
 import {Injectable, NgZone} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormGroup} from '@angular/forms';
+import {v4 as uuidv4} from 'uuid';
 
 type AllowedFileFormats = 'pdf' | 'png' | 'jpg'
 
@@ -120,5 +121,16 @@ export class StaticMethodsService {
       reader.onerror = () => reject(reader.error);
       reader.readAsArrayBuffer(blob);
     });
+  }
+
+  getRandomUuid():string{
+    return  uuidv4().slice(0,12);
+  }
+
+  slugify(text: string) {
+    return text.toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-');
   }
 }
