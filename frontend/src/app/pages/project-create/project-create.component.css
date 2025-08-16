@@ -215,9 +215,14 @@ input:not([readonly]):focus {
   gap: 10px;
   align-items: center;
   span{
-    font-size: clamp(1rem,1vw,1.2rem);
+    font-size: clamp(1.2rem,1.4vw,1.8rem);
     font-weight: 700;
   }
+}
+.noteDesc{
+  color: #E6BB1D;
+  font-size: clamp(1rem,1vw,1.2rem);
+  margin: 0;
 }
 .aiRewriteBtn{
   align-self: flex-end;
@@ -389,7 +394,7 @@ input:not([readonly]):focus {
   transform: scale(1);
 }
 .linearGrCircle{
-  width: clamp(1rem,1vw,1.2rem);
+  width: clamp(1.2rem,1.3vw,1.5rem);
   aspect-ratio: 1/1;
   border-radius: 50%;
   background:linear-gradient(to right,#4B7F3E,#046DE5);

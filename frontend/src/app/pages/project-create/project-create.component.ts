@@ -298,11 +298,11 @@ export class ProjectCreateComponent implements OnInit{
       projectStageDesc:'Готовый продукт для роста'
     },
   ];
-  currentTab = 'projectInfo';
+  currentTab = 'teamInfo';
   currentDate = new Date();
   tableData: teamMemberInfo[] = [];
   loadingCreateProjectRequest = false;
-  activeStep = 'financialInformation';
+  activeStep = 'projectInfo';
   stepCircles = [
     {
       stepNumberLabel:1,

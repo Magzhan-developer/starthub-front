@@ -71,9 +71,9 @@
                       </ng-container>
                   </span>
                 </div>
-                <div class="create-project-field">
+                <div class="create-project-field mt-2rem">
                   <div class="create-project-field-desc">
-                    <fa-icon [icon]="faNewspaper" size="2x"></fa-icon>
+                    <div class="linearGrCircle"></div>
                     <span>{{'Что является основной целью вашего проекта?'}}</span>
                   </div>
                   <textarea rows="10" type="text" [placeholder]="'Опишите основную цель и видение проекта'" formControlName="projectGoals"></textarea>
@@ -82,6 +82,38 @@
                         {{'validation_field_required' | transloco}}
                       </ng-container>
                   </span>
+                </div>
+                <div class="create-project-field mt-2rem">
+                  <div class="create-project-field-desc">
+                    <fa-icon [icon]="faFilePdf" size="2x"></fa-icon>
+                    <div class="dsp-flex flex-directionColumn gap-10">
+                      <span>{{'Файлы проекта'}}</span>
+                      <p class="noteDesc">{{'Примечание: Имена файлов должны быть читаемыми'}}</p>
+                    </div>
+                  </div>
+                  <input type="file" hidden #projectBusinessPlan (change)="onFileSelected($event)">
+                  <div class="uploadCard" (click)="projectBusinessPlan.click()">
+                    <div class="uploadProjectImageCard" *ngIf="!createProjectForm.get('businessPlan')?.value;else businessPlanInfo">
+                      <fa-icon [icon]="faArrowUpFromBracket" size="6x"></fa-icon>
+                      <h2>{{'Загрузить бизнес-план'}}</h2>
+                      <span>{{'Поддерживается только PDF формат'}}</span>
+                    </div>
+                    <ng-template #businessPlanInfo>
+                      <div class="uploadProjectImageCard">
+                        <h2>{{createProjectForm.get('businessPlan')?.value?.name}}</h2>
+                        <span>{{'Размер файла:'}}{{businessPlanSizeInfo.inMb + 'МБ'}} ИЛИ {{businessPlanSizeInfo.inGb + 'ГБ'}}</span>
+                        <div class="fileManipulateBtns" (click)="$event.stopPropagation()">
+                          <button class="bg-red color-white" (click)="clearBusinessPlan()">{{'Удалить'}}</button>
+                          <button class="bg-white-blue color-white" (click)="openFileInNewWindow()">{{'Предпросмотр'}}</button>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </div>
+                  <span *ngIf="createProjectForm.get('businessPlan')?.touched && createProjectForm.get('businessPlan')?.invalid" class="validationMessage">
+                    <ng-container *ngIf="createProjectForm.get('businessPlan')?.errors?.['required']">
+                      {{'validation_field_required' | transloco}}
+                    </ng-container>
+                </span>
                 </div>
               </div>
               <div class="create-project-form-bordered-card create-project-form-content">
@@ -364,8 +396,8 @@
             </div>
           </div>
           <div @fadeSlideX class="contentContainer" *ngSwitchCase="'teamInfo'">
-            <div class="create-project-form-card">
-              <div class="form-card-desc-container">
+            <div class="create-project-form-content">
+              <div class="form-card-desc-container create-project-form-bordered-card">
                 <div class="form-card-desc-icon"><img src="assets/icons/mainPanel.svg" alt=""></div>
                 <div class="form-card-desc">
                   <h3>{{'Информация о компании и команде'}}</h3>
@@ -384,35 +416,35 @@
                     </ng-container>
                 </span>
               </div>
-              <div class="create-project-field">
-                <div class="create-project-field-desc">
-                  <fa-icon [icon]="faFilePdf" size="2x"></fa-icon>
-                  <span>{{'Бизнес план проекта'}}</span>
-                </div>
-                <input type="file" hidden #projectBusinessPlan (change)="onFileSelected($event)">
-                <div class="uploadCard" (click)="projectBusinessPlan.click()">
-                  <div class="uploadProjectImageCard" *ngIf="!createProjectForm.get('businessPlan')?.value;else businessPlanInfo">
-                    <fa-icon [icon]="faArrowUpFromBracket" size="6x"></fa-icon>
-                    <h2>{{'Загрузить бизнес-план'}}</h2>
-                    <span>{{'Поддерживается только PDF формат'}}</span>
-                  </div>
-                  <ng-template #businessPlanInfo>
-                    <div class="uploadProjectImageCard">
-                      <h2>{{createProjectForm.get('businessPlan')?.value?.name}}</h2>
-                      <span>{{'Размер файла:'}}{{businessPlanSizeInfo.inMb + 'МБ'}} ИЛИ {{businessPlanSizeInfo.inGb + 'ГБ'}}</span>
-                      <div class="fileManipulateBtns" (click)="$event.stopPropagation()">
-                        <button class="bg-red color-white" (click)="clearBusinessPlan()">{{'Удалить'}}</button>
-                        <button class="bg-white-blue color-white" (click)="openFileInNewWindow()">{{'Предпросмотр'}}</button>
-                      </div>
-                    </div>
-                  </ng-template>
-                </div>
-                <span *ngIf="createProjectForm.get('businessPlan')?.touched && createProjectForm.get('businessPlan')?.invalid" class="validationMessage">
-                    <ng-container *ngIf="createProjectForm.get('businessPlan')?.errors?.['required']">
-                      {{'validation_field_required' | transloco}}
-                    </ng-container>
-                </span>
-              </div>
+<!--              <div class="create-project-field">-->
+<!--                <div class="create-project-field-desc">-->
+<!--                  <fa-icon [icon]="faFilePdf" size="2x"></fa-icon>-->
+<!--                  <span>{{'Бизнес план проекта'}}</span>-->
+<!--                </div>-->
+<!--                <input type="file" hidden #projectBusinessPlan (change)="onFileSelected($event)">-->
+<!--                <div class="uploadCard" (click)="projectBusinessPlan.click()">-->
+<!--                  <div class="uploadProjectImageCard" *ngIf="!createProjectForm.get('businessPlan')?.value;else businessPlanInfo">-->
+<!--                    <fa-icon [icon]="faArrowUpFromBracket" size="6x"></fa-icon>-->
+<!--                    <h2>{{'Загрузить бизнес-план'}}</h2>-->
+<!--                    <span>{{'Поддерживается только PDF формат'}}</span>-->
+<!--                  </div>-->
+<!--                  <ng-template #businessPlanInfo>-->
+<!--                    <div class="uploadProjectImageCard">-->
+<!--                      <h2>{{createProjectForm.get('businessPlan')?.value?.name}}</h2>-->
+<!--                      <span>{{'Размер файла:'}}{{businessPlanSizeInfo.inMb + 'МБ'}} ИЛИ {{businessPlanSizeInfo.inGb + 'ГБ'}}</span>-->
+<!--                      <div class="fileManipulateBtns" (click)="$event.stopPropagation()">-->
+<!--                        <button class="bg-red color-white" (click)="clearBusinessPlan()">{{'Удалить'}}</button>-->
+<!--                        <button class="bg-white-blue color-white" (click)="openFileInNewWindow()">{{'Предпросмотр'}}</button>-->
+<!--                      </div>-->
+<!--                    </div>-->
+<!--                  </ng-template>-->
+<!--                </div>-->
+<!--                <span *ngIf="createProjectForm.get('businessPlan')?.touched && createProjectForm.get('businessPlan')?.invalid" class="validationMessage">-->
+<!--                    <ng-container *ngIf="createProjectForm.get('businessPlan')?.errors?.['required']">-->
+<!--                      {{'validation_field_required' | transloco}}-->
+<!--                    </ng-container>-->
+<!--                </span>-->
+<!--              </div>-->
               <div class="create-project-field">
                 <div class="create-project-field-desc">
                   <fa-icon [icon]="faUser" size="2x"></fa-icon>
