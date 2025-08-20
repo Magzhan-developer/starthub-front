@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {
+  AbstractControl,
+  FormArray,
   FormBuilder,
   FormGroup,
   FormsModule,
@@ -26,8 +28,8 @@ import {
   faArrowUpFromBracket, faBriefcase, faBuilding, faBullseye, faCalendar,
   faChevronCircleRight, faChevronLeft, faChevronRight, faCircle,
   faCirclePlus,
-  faClose, faDeleteLeft, faExpand, faFilePdf, faImages,
-  faInfoCircle, faLink, faList, faNewspaper, faPhone, faTag, faTrash, faUser, faUsers, faXmark,
+  faClose, faDeleteLeft, faExpand, faFilePdf, faImage, faImages,
+  faInfoCircle, faLink, faList, faLocationDot, faNewspaper, faPhone, faTag, faTrash, faUser, faUsers, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -52,6 +54,9 @@ import { StaticMethodsService } from '../../utils/static-methods.service';
 import {MatStep, MatStepLabel, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {faFile} from '@fortawesome/free-solid-svg-icons/faFile';
 import {MatSelectModule} from '@angular/material/select';
+import {faStar} from '@fortawesome/free-solid-svg-icons/faStar';
+import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
+import {log} from '@angular-devkit/build-angular/src/builders/ssr-dev-server';
 
 interface collectionModel {
   collectionModelLabel: string;
@@ -64,24 +69,64 @@ interface collectionModel {
 type modelCodes = 'adaptable' | 'allIn';
 type selectValueTypes = 'model' | 'stage' | 'category'
 
-interface CreateProjectFormModel {
+export interface CreateProjectFormModel {
   projectName: string;
   projectDescription: string;
-  projectCategory: string;
+  projectCategory: string[];
+  projectGoals: string;
   targetSum: string;
   collectionPeriod: string;
   collectionModel: string;
   projectStage: string;
   companyName: string;
-  businessPlan: string;
+  businessPlan: File | null;
   founderFirstName: string;
   founderSecondName: string;
   companyEstablishmentDate: string;
   companyBinIin: string;
   contactNumber: string;
-  peopleInStartUp: any[];
-  socialLinks: any[];
+
+  onCrowdfundingPlatform: {
+    crowdfundingPlatformName: string;
+    crowdfundingPlatformMoneyAmount: string;
+  };
+
+  didProjectHaveInvestment: {
+    takenInvestmentsOrgName: string;
+    takenInvestmentsContactInfo: {
+      socialLinks:string[]
+      phoneNumbers:string[]
+    };
+    takenInvestmentsAmount: string;
+  };
+
+  didProjectHaveGovernmentGrant: {
+    takenGovernmentGrantName: string;
+    takenGovernmentGrantAmount: string;
+    takenGovernmentGrantOrgName: string;
+  };
+
+  growingForPersonalMoney: {
+    growingForPersonalMoneyDesc: string;
+  };
+
+  haveStartUpLoan: {
+    startUpLoanOrgName: string;
+    startUpLoanAmount: string;
+    startUpLoanConditions: string;
+  };
+
+  isYourProjectIncubatorResident:{
+    incubatorName:string;
+    incubatorHelpDesc:string;
+  };
+
+  isYourProjectMemberOfAccelarationProject:{
+    acceleratorName:string;
+    acceleratorProgramDesc:string;
+  }
 }
+
 
 export interface teamMemberInfo {
   first_name: string;
@@ -90,10 +135,11 @@ export interface teamMemberInfo {
   rowUUID: string;
 }
 
-export interface projectImage{
+export interface projectImageVideos{
   file:File,
   fileId:string,
-  previewUrl:string
+  previewUrl:string,
+  isImage:boolean,
 }
 
 export interface futureGoalsChronology{
@@ -102,6 +148,31 @@ export interface futureGoalsChronology{
   date:string,
   rowUUID:string
 }
+
+enum ControlCode {
+  OnCrowdfundingPlatform = 'onCrowdfundingPlatform',
+  DidProjectHaveInvestment = 'didProjectHaveInvestment',
+  DidProjectHaveGovernmentGrant = 'didProjectHaveGovernmentGrant',
+  GrowingForPersonalMoney = 'growingForPersonalMoney',
+  HaveStartUpLoan = 'haveStartUpLoan',
+  IsYourProjectIncubatorResident = 'isYourProjectIncubatorResident',
+  IsYourProjectMemberOfAccelarationProject = 'isYourProjectMemberOfAccelarationProject',
+}
+
+interface FundRisingFormField {
+  label: string;
+  inputPlaceholder: string;
+  inputType: 'stringText' | 'moneyText';
+  formControlName: string;
+}
+
+interface FundRisingQuestion {
+  questionLabel: string;
+  controlCode: ControlCode;
+  formGroupName:keyof CreateProjectFormModel,
+  formFields: FundRisingFormField[];
+}
+
 
 @Component({
   selector: 'app-project-create',
@@ -138,7 +209,9 @@ export interface futureGoalsChronology{
     MatButtonModule,
     MatStepperPrevious,
     MatSelectModule,
-    MatOption
+    MatOption,
+    CdkDropList,
+    CdkDrag
   ],
   standalone: true,
   templateUrl: './project-create.component.html',
@@ -179,6 +252,7 @@ export interface futureGoalsChronology{
 export class ProjectCreateComponent implements OnInit{
   moderationResult: { verdict: string; explanation: string } | null = null;
   moderationLoading: boolean = false;
+  isCreateProjectPageLoading = false
   private translocoService = inject(TranslocoService);
   @ViewChild('projectImageInput') projectImageInput: any;
   projectImagePreview: string | null = null;
@@ -194,6 +268,7 @@ export class ProjectCreateComponent implements OnInit{
   selectedCollectionModel?: collectionModel;
   businessPlanFileName!: string;
   formattedPhone!: string;
+  mainImageInfo!:projectImageVideos | null;
   constructor(
     private ApiUrlsService: ApiUrlsService,
     private fb: FormBuilder,
@@ -211,7 +286,7 @@ export class ProjectCreateComponent implements OnInit{
       collectionModel: ['', [Validators.required]],
       projectStage: ['', [Validators.required]],
       companyName: ['', [Validators.required, Validators.maxLength(128)]],
-      businessPlan: [null, [Validators.required]],
+      businessPlan: this.fb.array([], Validators.required),
       founderFirstName: ['', [Validators.required, Validators.maxLength(50)]],
       founderSecondName: ['', [Validators.required, Validators.maxLength(50)]],
       companyEstablishmentDate: ['', [Validators.required]],
@@ -220,6 +295,60 @@ export class ProjectCreateComponent implements OnInit{
         '',
         [Validators.required, Validators.pattern(/^\d{11}$/)],
       ],
+      onCrowdfundingPlatform: this.fb.group({
+        crowdfundingPlatformName: ['', [Validators.required]],
+        crowdfundingPlatformMoneyAmount: ['', [Validators.required]]
+      }),
+      didProjectHaveInvestment: this.fb.group({
+        takenInvestmentsOrgName: ['', [Validators.required]],
+        takenInvestmentsContactInfo: this.fb.group({
+          socialLinks:this.fb.array([], Validators.required),
+          phoneNumbers:this.fb.array([], Validators.required),
+        }),
+        takenInvestmentsAmount: ['', [Validators.required]]
+      }),
+      didProjectHaveGovernmentGrant: this.fb.group({
+        takenGovernmentGrantName: ['', [Validators.required]],
+        takenGovernmentGrantAmount: ['', [Validators.required]],
+        takenGovernmentGrantOrgName: ['', [Validators.required]]
+      }),
+      growingForPersonalMoney: this.fb.group({
+        growingForPersonalMoneyDesc: ['', [Validators.required]],
+      }),
+      haveStartUpLoan: this.fb.group({
+        startUpLoanOrgName: ['', [Validators.required]],
+        startUpLoanAmount: ['', [Validators.required]],
+        startUpLoanConditions: ['', [Validators.required]]
+      }),
+      isYourProjectIncubatorResident: this.fb.group({
+        incubatorName: ['', [Validators.required]],
+        incubatorHelpDesc: ['', [Validators.required]],
+      }),
+      isYourProjectMemberOfAccelarationProject: this.fb.group({
+        acceleratorName: ['', [Validators.required]],
+        acceleratorProgramDesc: ['', [Validators.required]],
+      }),
+      projectFinancialIndicators:this.fb.group({
+        ltv: ['', [Validators.required]],
+        aov: ['', [Validators.required]],
+        arpu: ['', [Validators.required]],
+        churnRate: ['', [Validators.required]],
+        cac: ['', [Validators.required]],
+        retentionRate: ['', [Validators.required]],
+        nps: ['', [Validators.required]],
+        conversionRate: ['', [Validators.required]],
+        roi: ['', [Validators.required]],
+        arppu: ['', [Validators.required]],
+      }),
+      companyUrAddressInfo:this.fb.group({
+        region:[0,[Validators.required]],
+        city:[0,[Validators.required]],
+        district:['',[Validators.required]],
+        street:['',[Validators.required]],
+        house_number:['',[Validators.required]],
+        postal_code:['',[Validators.required]],
+        raw_address:['',[Validators.required]],
+      })
     });
     this.createProjectForm.get('companyName')?.clearAsyncValidators();
     this.createProjectForm.get('founderName')?.clearAsyncValidators();
@@ -263,14 +392,6 @@ export class ProjectCreateComponent implements OnInit{
     { label: 'Space and Aeronautics', value: 'spaceAndAeronautics', category_id: 9 },
   ];
   today = new Date();
-  project = {
-    title: '',
-    description: '',
-    user_id: 0,
-    category: '',
-    target_funds: 0,
-    deadline: '',
-  };
   projectStages = [
     {
       projectStageId: 1,
@@ -298,11 +419,221 @@ export class ProjectCreateComponent implements OnInit{
       projectStageDesc:'Готовый продукт для роста'
     },
   ];
-  currentTab = 'teamInfo';
+  questionControls: Record<ControlCode, boolean> = {
+    [ControlCode.OnCrowdfundingPlatform]: false,
+    [ControlCode.DidProjectHaveInvestment]: false,
+    [ControlCode.DidProjectHaveGovernmentGrant]: false,
+    [ControlCode.GrowingForPersonalMoney]: false,
+    [ControlCode.HaveStartUpLoan]: false,
+    [ControlCode.IsYourProjectIncubatorResident]: false,
+    [ControlCode.IsYourProjectMemberOfAccelarationProject]: false,
+  };
+  fundraisingQuestions:FundRisingQuestion[] = [
+    {
+      questionLabel:'Находится ли проект на платформе краудфандинга?',
+      controlCode:ControlCode.OnCrowdfundingPlatform,
+      formGroupName:'onCrowdfundingPlatform',
+      formFields:[
+        {
+          label:'Название платформы',
+          inputPlaceholder:'StartHub, Kickstarter и т.д',
+          inputType:'stringText',
+          formControlName:'crowdfundingPlatformName'
+        },
+        {
+          label:'Общая сумма собранных средств',
+          inputPlaceholder:'0$',
+          inputType:'moneyText',
+          formControlName:'crowdfundingPlatformMoneyAmount'
+        },
+      ]
+    },
+    {
+      questionLabel:'Получал ли проект инвестиции?',
+      controlCode:ControlCode.DidProjectHaveInvestment,
+      formGroupName:'didProjectHaveInvestment',
+      formFields:[
+        {
+          label:'Имя инвестора/организации',
+          inputPlaceholder:'Название инвестиционной компании',
+          inputType:'stringText',
+          formControlName:'takenInvestmentsOrgName'
+        },
+        {
+          label:'Контактная информация',
+          inputPlaceholder:'email@example.com или телефон',
+          inputType:'stringText',
+          formControlName:'takenInvestmentsContactInfo'
+        },
+        {
+          label:'Сумма инвестиций',
+          inputPlaceholder:'0$',
+          inputType:'moneyText',
+          formControlName:'takenInvestmentsAmount'
+        },
+      ]
+    },
+    {
+      questionLabel:'Получал ли проект государственный грант?',
+      controlCode:ControlCode.DidProjectHaveGovernmentGrant,
+      formGroupName:'didProjectHaveGovernmentGrant',
+      formFields:[
+        {
+          label:'Название гранта',
+          inputPlaceholder:'Грант на развитие инноваций',
+          inputType:'stringText',
+          formControlName:'takenGovernmentGrantName'
+        },
+        {
+          label:'Сумма гранта',
+          inputPlaceholder:'0$',
+          inputType:'moneyText',
+          formControlName:'takenGovernmentGrantAmount'
+        },
+        {
+          label:'Организация выдавшая грант',
+          inputPlaceholder:'Министерство цифрового развития',
+          inputType:'stringText',
+          formControlName:'takenGovernmentGrantOrgName'
+        },
+      ]
+    },
+    {
+      questionLabel:'Развивается ли проект на собственные средства?',
+      controlCode:ControlCode.GrowingForPersonalMoney,
+      formGroupName:'growingForPersonalMoney',
+      formFields:[
+        {
+          label:'Краткое описание',
+          inputPlaceholder:'Опишите, как вы финансируете проект собственными средствами',
+          inputType:'stringText',
+          formControlName:'growingForPersonalMoneyDesc'
+        },
+      ]
+    },
+    {
+      questionLabel:'Есть ли у проекта стартап кредит?',
+      controlCode:ControlCode.HaveStartUpLoan,
+      formGroupName:'haveStartUpLoan',
+      formFields:[
+        {
+          label:'Название банка/организации',
+          inputPlaceholder:'Банк развития Казахстана',
+          inputType:'stringText',
+          formControlName:'startUpLoanOrgName'
+        },
+        {
+          label:'Сумма кредита',
+          inputPlaceholder:'0$',
+          inputType:'moneyText',
+          formControlName:'startUpLoanAmount'
+        },
+        {
+          label:'Условия кредита',
+          inputPlaceholder:'Процентная ставка, срок погашения и т.д',
+          inputType:'stringText',
+          formControlName:'startUpLoanConditions'
+        },
+      ]
+    },
+  ]
+  accelarationIncubatorQuestions:{
+    incubatorQuestions: FundRisingQuestion[];
+    accelaratorQuestions: FundRisingQuestion[];
+  } = {
+    incubatorQuestions:[
+      {
+        questionLabel:'Является ли ваш проект резидентом инкубатора?',
+        controlCode:ControlCode.IsYourProjectIncubatorResident,
+        formGroupName:'isYourProjectIncubatorResident',
+        formFields:[
+          {
+            label:'Название инкубатора',
+            inputPlaceholder:'Введите название инкубатора...',
+            inputType:'stringText',
+            formControlName:'incubatorName'
+          },
+          {
+            label:'Описание поддержки',
+            inputPlaceholder:'Опишите какую поддержку вы получаете от инкубатора...',
+            inputType:'stringText',
+            formControlName:'incubatorHelpDesc'
+          },
+        ]
+      },
+    ],
+    accelaratorQuestions:[
+      {
+        questionLabel:'Является ли ваш проект участником акселерационной программы?',
+        controlCode:ControlCode.IsYourProjectMemberOfAccelarationProject,
+        formGroupName:'isYourProjectMemberOfAccelarationProject',
+        formFields:[
+          {
+            label:'Название акселератора',
+            inputPlaceholder:'Введите название акселератора...',
+            inputType:'stringText',
+            formControlName:'acceleratorName'
+          },
+          {
+            label:'Описание программы',
+            inputPlaceholder:'Опишите программу акселерации и какие преимущества она дает',
+            inputType:'stringText',
+            formControlName:'acceleratorProgramDesc'
+          },
+        ]
+      },
+    ]
+  }
+  projectFinancialIndicators = {
+    formGroupName:'projectFinancialIndicators',
+    values:[
+      {
+        label:'LTV (Lifetime Value)',
+        formControlName:'ltv'
+      },
+      {
+        label:'AOV (Average Order Value',
+        formControlName:'aov'
+      },
+      {
+        label:'ARPU (Average Revenue Per User)',
+        formControlName:'arpu'
+      },
+      {
+        label:'Churn Rate',
+        formControlName:'churnRate'
+      },
+      {
+        label:'CAC (Customer Acquisition Cost)',
+        formControlName:'cac'
+      },
+      {
+        label:'Retention Rate',
+        formControlName:'retentionRate'
+      },
+      {
+        label:'NPS (Net Promoter Score)',
+        formControlName:'nps'
+      },
+      {
+        label:'Conversion Rate',
+        formControlName:'conversionRate'
+      },
+      {
+        label:'ROI (Return on Investment)',
+        formControlName:'roi'
+      },
+      {
+        label:'ARPPU (Average Revenue Per Paying User)',
+        formControlName:'arppu'
+      },
+    ]
+  }
+  currentTab = 'financialInformation';
   currentDate = new Date();
   tableData: teamMemberInfo[] = [];
   loadingCreateProjectRequest = false;
-  activeStep = 'projectInfo';
+  activeStep = 'teamInfo';
   stepCircles = [
     {
       stepNumberLabel:1,
@@ -321,15 +652,56 @@ export class ProjectCreateComponent implements OnInit{
       formControlKeys:[]
     },
   ]
-  selectedProjectImages: projectImage[] = [];
+  selectedProjectImages: projectImageVideos[] = [];
   isProjectImageExpanded = false;
-  expandedProjectImageUrl = '';
+  expandedProjectImageUrl!:projectImageVideos | null;
   businessPlanSizeInfo = {
     inGb:0,
     inMb:0
   }
-  socialLinks:{link:string,rowUUID:string}[] = []
+  socialLinks:{link:string,rowUUID:string,socialPlatformCode:string}[] = []
   futureGoalsChronology:futureGoalsChronology[] = []
+  investmentTakenAllowedToNoteSocialLinks = [
+    {
+      label:'Facebook',
+      code:'facebook'
+    },
+    {
+      label:'Instagram',
+      code:'instagram'
+    },
+    {
+      label:'Twitter',
+      code:'twitter'
+    },
+    {
+      label:'Linkedin',
+      code:'linkedin'
+    },
+    {
+      label:'Vkontakte',
+      code:'vk'
+    },
+    {
+      label:'Telegram',
+      code:'telegram'
+    },
+    {
+      label:'Youtube',
+      code:'youtube'
+    },
+    {
+      label:'TikTok',
+      code:'tiktok'
+    },
+  ]
+  projectImagesUploadInstructions = [
+    'Первое изображение будет использоваться как главное в карточке проекта',
+    'Перетаскивайте изображения для изменения порядка',
+    'Нажмите на звездочку чтобы сделать изображение главным',
+    'Максимальный размер файла: 5 МБ',
+    'Максимальное количество файлов: 7',
+  ]
 
   ngOnInit() {
     if(this.tableData.length === 0) this.addNewRow('all')
@@ -338,18 +710,28 @@ export class ProjectCreateComponent implements OnInit{
   onProjectImageChange(event: any): void {
     const input = event.target as HTMLInputElement;
     if(input.files && input.files.length > 0){
-      const pngFiles = Array.from(input.files).filter(file => file.type === 'image/png').map(elem => (
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/gif',
+        'image/webp',
+        'image/avif',
+        'video/mp4',
+        'video/quicktime' // для MOV
+      ];
+      const allowedFiles = Array.from(input.files).filter(file => allowedTypes.includes(file.type)).map(elem => (
         {
           file:elem,
           fileId:this.staticMethods.getRandomUuidValue(),
-          previewUrl: URL.createObjectURL(elem)
+          previewUrl: URL.createObjectURL(elem),
+          isImage:elem.type.startsWith('image/')
         }
         )
       )
-      if(pngFiles.length < input.files.length){
-        this.notification.warning({warningDescription:'onlyPngAllowed'})
+      if(allowedFiles.length < input.files.length){
+        this.notification.warning({warningDescription:'onlySuchMediaFilesAllowedCreateProject'})
       }
-      this.selectedProjectImages.push(...pngFiles)
+      this.selectedProjectImages.push(...allowedFiles)
     }
     // if (input.files && input.files[0]) {
     //   const file = input.files[0];
@@ -405,23 +787,25 @@ export class ProjectCreateComponent implements OnInit{
     //   reader.readAsDataURL(file);
     // }
   }
-  // Можно менять step при кликах или программно
-  // nextStep() {
-  //   if (this.activeStep < 3) this.activeStep++;
-  // }
-  //
-  // prevStep() {
-  //   if (this.activeStep > 1) this.activeStep--;
-  // }
 
-  removeProjectImage(fileInfo:projectImage): void {
+  removeProjectImage(fileInfo:projectImageVideos): void {
+    URL.revokeObjectURL(fileInfo.previewUrl);
     this.selectedProjectImages = this.selectedProjectImages.filter(projectImage => projectImage.fileId !== fileInfo.fileId);
   }
-  expandProjectImage(fileInfo:projectImage):void{
-    this.expandedProjectImageUrl = fileInfo.previewUrl;
+  expandProjectImageVideo(fileInfo:projectImageVideos):void{
+    this.expandedProjectImageUrl = fileInfo;
     this.isProjectImageExpanded = true;
     this.scrollToPartOfWindow('middle')
   }
+
+  closeImageModal(){
+    if(this.expandedProjectImageUrl){
+      URL.revokeObjectURL(this.expandedProjectImageUrl.previewUrl);
+      this.expandedProjectImageUrl = null;
+    }
+    this.isProjectImageExpanded = false
+  }
+
 
   @ViewChild('ProjectImagesScrollContainer',{static:false}) scrollContainer!: ElementRef;
   scrollLeft() {
@@ -492,7 +876,11 @@ export class ProjectCreateComponent implements OnInit{
     }
   }
 
-  addNewRow(type:'team_members' | 'social_links' | 'futureGoals' | 'all') {
+  logFormValue(){
+    console.log('form value:',this.createProjectForm.value)
+  }
+
+  addNewRow(type:'team_members' | 'social_links' | 'futureGoals' | 'socialLinksInvestment' | 'phoneNumberInvestment' | 'all') {
     if(type === 'team_members'){
       this.tableData = [
         ...this.tableData,
@@ -503,15 +891,18 @@ export class ProjectCreateComponent implements OnInit{
           rowUUID: this.getUuidValue(),
         },
       ];
-    }else if (type === 'social_links'){
+    }
+    else if (type === 'social_links'){
       this.socialLinks = [
         ...this.socialLinks,
         {
           link: '',
           rowUUID: this.getUuidValue(),
+          socialPlatformCode:''
         },
       ];
-    }else if (type === 'futureGoals'){
+    }
+    else if (type === 'futureGoals'){
       this.futureGoalsChronology = [
         ...this.futureGoalsChronology,
         {
@@ -522,17 +913,30 @@ export class ProjectCreateComponent implements OnInit{
         },
       ];
       console.log('futureGoalsChronology:',this.futureGoalsChronology)
-    }else{
+    }
+    else if(['socialLinksInvestment','phoneNumberInvestment'].includes(type)){
+      const control = this.createProjectForm.get(
+        `didProjectHaveInvestment.takenInvestmentsContactInfo.${type === 'socialLinksInvestment' ? 'socialLinks' : 'phoneNumbers'}`
+      ) as FormArray;
+      const newObj = this.fb.group({
+        rowUUID: this.getUuidValue(),
+        ...(type === 'socialLinksInvestment' ? {socialPlatformCode:'',link:''} : {phoneNumber:''}),
+      })
+      control.push(newObj);
+    }
+    else{
       this.addNewRow('team_members')
       this.addNewRow('social_links')
       this.addNewRow('futureGoals')
+      this.addNewRow('socialLinksInvestment')
+      this.addNewRow('phoneNumberInvestment')
     }
   }
 
   getUuidValue() {
     return uuidv4().slice(0, 12);
   }
-  inputValueSet(element: teamMemberInfo | {link:string,rowUUID:string}, columnCode: string, event: any,type:'teamMembers' | 'socialLinks') {
+  inputValueSet(element: teamMemberInfo | {link:string,rowUUID:string,socialPlatformCode:string}, columnCode: string, event: any,type:'teamMembers' | 'socialLinks' | 'socialLinksSelect') {
     if(type === 'teamMembers'){
       if (['first_name', 'last_name', 'description'].includes(columnCode)) {
         const key = columnCode as keyof teamMemberInfo;
@@ -543,12 +947,17 @@ export class ProjectCreateComponent implements OnInit{
           foundedElem[key] = event.target.value;
         }
       }
-    }else{
+    }
+    else{
       const foundedElem = this.socialLinks.find(
         (elem) => elem.rowUUID === element.rowUUID
       );
       if (foundedElem) {
-        foundedElem['link'] = event.target.value;
+        if(type === 'socialLinks'){
+          foundedElem['link'] = event.target.value;
+        }else if (type === 'socialLinksSelect') {
+          foundedElem['socialPlatformCode'] = event.value;
+        }
       }
     }
   }
@@ -660,7 +1069,7 @@ export class ProjectCreateComponent implements OnInit{
     return formatted;
   }
 
-  onPhoneInput(event: any): void {
+  onPhoneInput(event: any,formControlName:keyof CreateProjectFormModel): void {
     const inputElement = event.target as HTMLInputElement;
     let digits = inputElement.value.replace(/\D/g, '');
 
@@ -687,12 +1096,72 @@ export class ProjectCreateComponent implements OnInit{
 
     this.formattedPhone = formatted;
 
-    // Записываем только цифры, включая 7
-    this.createProjectForm.get('contactNumber')?.setValue('7' + digits);
+    this.createProjectForm.get(formControlName)?.setValue('7' + digits);
   }
 
-  checkForValidness(){
+  onPhoneInputInvestment(event: Event, index: number): void {
+    const inputElement = event.target as HTMLInputElement;
+    let digits = inputElement.value.replace(/\D/g, '');
 
+    if (digits.startsWith('7')) {
+      digits = digits.slice(1);
+    }
+    digits = digits.slice(0, 10);
+
+    // сохраняем в FormArray только цифры (например 7777777777)
+    const formArray = this.createProjectForm.get(
+      'didProjectHaveInvestment.takenInvestmentsContactInfo.phoneNumbers'
+    ) as FormArray;
+
+    (formArray.at(index) as FormGroup).get('phoneNumber')?.setValue(digits, { emitEvent: false });
+
+    // а отображение мы контролируем через [value] → formatPhone(...)
+    inputElement.value = this.formatPhone(digits);
+  }
+  formatPhone(digits: string): string {
+    let formatted = '+7';
+    if (digits.length > 0) formatted += ` (${digits.slice(0, 3)}`;
+    if (digits.length >= 3) formatted += `) ${digits.slice(3, 6)}`;
+    if (digits.length >= 6) formatted += `-${digits.slice(6, 8)}`;
+    if (digits.length >= 8) formatted += `-${digits.slice(8, 10)}`;
+    return formatted;
+  }
+
+  onInvestmentInfoChange(investmentInfoType:'social_links' | 'phone_numbers',fieldType:'platformSelect' | 'platformLink' | 'phoneNumber',infoItem:{rowUUID:string,socialPlatformCode?:string,link?:string,phoneNumber?:string},event:any){
+    const control = this.createProjectForm.get(
+      `didProjectHaveInvestment.takenInvestmentsContactInfo.${investmentInfoType === 'social_links' ? 'socialLinks' : 'phoneNumbers'}`
+    ) as FormArray;
+    if (!control) return;
+
+    const idx = control.controls.findIndex(
+      (c: AbstractControl) => c.value.rowUUID === infoItem.rowUUID
+    );
+    if (idx === -1) return;
+    const group = control.at(idx) as FormGroup;
+
+    switch (fieldType) {
+    case 'platformSelect':
+      group.patchValue({ socialPlatformCode: event?.value ?? '' ,link:''});
+      break;
+    case 'platformLink':
+      group.patchValue({ link: event?.target?.value ?? '' });
+      break;
+    case 'phoneNumber':
+      group.patchValue({ phoneNumber: event?.target?.value ?? '' });
+      break;
+    }
+  }
+
+  get socialLinksInvestment(): FormArray {
+    return this.createProjectForm.get(
+      'didProjectHaveInvestment.takenInvestmentsContactInfo.socialLinks'
+    ) as FormArray;
+  }
+
+  get phoneNumbersInvestment(): FormArray {
+    return this.createProjectForm.get(
+      'didProjectHaveInvestment.takenInvestmentsContactInfo.phoneNumbers'
+    ) as FormArray;
   }
 
   collectionDateFilter(date: Date | null) {
@@ -705,6 +1174,7 @@ export class ProjectCreateComponent implements OnInit{
     console.log('futureGoalsChronology:',this.futureGoalsChronology)
 
   }
+
   onFutureGoalInputChange(
     type: 'name' | 'description' | 'date',
     futureGoal: futureGoalsChronology,
@@ -742,15 +1212,37 @@ export class ProjectCreateComponent implements OnInit{
     }
   }
 
+  makeMainImage(file:projectImageVideos){
+    console.log('mainImage info:',this.mainImageInfo, file)
+    if(this.mainImageInfo?.fileId === file.fileId){
+        this.mainImageInfo = null
+    }else{
+        this.mainImageInfo = file
+        this.selectedProjectImages = this.selectedProjectImages.filter(f => f.fileId !== file.fileId);
+        this.selectedProjectImages.unshift(file);
+      }
+  }
+
+  drop(event: CdkDragDrop<any[]>) {
+    moveItemInArray(
+      this.selectedProjectImages,
+      event.previousIndex,
+      event.currentIndex
+    );
+  }
+
   onInputValueChange(
-    formControlName: keyof CreateProjectFormModel,
-    $event: any
+    formControlName: string,
+    $event: Event,
+    formGroupName?:string
   ): void {
-    const control = this.createProjectForm.get(formControlName);
+    const innerKeys = ['crowdfundingPlatformMoneyAmount','takenInvestmentsAmount','takenGovernmentGrantAmount','startUpLoanAmount']
+    const path = formGroupName ? `${formGroupName}.${formControlName}` : formControlName;
+    const control = this.createProjectForm.get(path);
     if (!control) return;
     const inputElement = $event?.target as HTMLInputElement | null;
 
-    if (formControlName === 'targetSum') {
+    if ((innerKeys.concat(['targetSum'])).includes(formControlName)) {
       const prevValue = control.value;
       let rawValue = String(prevValue).replace(/[^0-9]/g, '');
       if (inputElement) {
@@ -777,6 +1269,20 @@ export class ProjectCreateComponent implements OnInit{
       }
     }
   }
+  selectFundrisingValue(question:FundRisingQuestion){
+    this.questionControls[question.controlCode] = !this.questionControls[question.controlCode]
+  }
+
+  get businessPlanArray() {
+    return this.createProjectForm.get('businessPlan') as FormArray;
+  }
+  get businessPlanControl() {
+    return this.createProjectForm.get('businessPlan');
+  }
+  get hasBusinessPlan(): boolean {
+    const files: FileList | null = this.businessPlanControl?.value;
+    return !!files && files.length > 0;
+  }
 
   onFileSelected(event: any) {
     const input = event.target as HTMLInputElement;
@@ -788,9 +1294,14 @@ export class ProjectCreateComponent implements OnInit{
 
     this.staticMethods.checkIfOneFormat(file, 'pdf').then((isPDF) => {
       if (isPDF) {
-        this.createProjectForm.get('businessPlan')?.setValue(file);
-        this.businessPlanSizeInfo.inMb = this.staticMethods.getFileSize('mb',this.createProjectForm.get('businessPlan')?.value?.size)
-        this.businessPlanSizeInfo.inGb = this.staticMethods.getFileSize('gb',this.createProjectForm.get('businessPlan')?.value?.size)
+        this.businessPlanArray.push(
+          this.fb.group({
+            file: [file],
+            sizeInMb: this.staticMethods.getFileSize('mb', file.size),
+            uuid:this.staticMethods.getRandomUuidValue()
+          })
+        );
+        console.log('businessPlanArray:',this.businessPlanArray.controls)
       } else {
         this.notification.warning({
           warningDescription: 'onlyPdfAllowed',
@@ -799,42 +1310,40 @@ export class ProjectCreateComponent implements OnInit{
     });
   }
 
-  clearBusinessPlan() {
-    this.createProjectForm.get('businessPlan')?.setValue(null);
-  }
-
-  openFileInNewWindow() {
-    const file = this.createProjectForm.get('businessPlan')?.value;
-
-    if (file instanceof File) {
-      const fileURL = URL.createObjectURL(file);
-      window.open(fileURL, '_blank');
-    } else if (typeof file === 'string') {
-      window.open(file, '_blank');
-    } else {
-      this.notification.errorNotif({
-        errorDescription: 'unableToOpenFile',
-      });
-      console.warn('Нечего открывать — файл отсутствует или невалидный');
+  deleteProjectFile(projectFile:{file:File,sizeInMb:number,uuid:string}){
+    const index = this.businessPlanArray.controls.findIndex(
+      (ctrl) => ctrl.value.uuid === projectFile.uuid
+    );
+    if (index !== -1) {
+      this.businessPlanArray.removeAt(index);
     }
   }
 
-  protected readonly faChevronCircleRight = faChevronCircleRight;
-  protected readonly faCirclePlus = faCirclePlus;
-  protected readonly faInfoCircle = faInfoCircle;
-  protected readonly faClose = faClose;
+  openFileInNewWindow(file:File) {
+      const fileURL = URL.createObjectURL(file);
+      window.open(fileURL, '_blank');
+      // this.notification.errorNotif({
+      //   errorDescription: 'unableToOpenFile',
+      // });
+      // console.warn('Нечего открывать — файл отсутствует или невалидный');
+  }
+
+  projectSocialLinkDelete(link:{link:string,rowUUID:string,socialPlatformCode:string}) :void{
+    this.socialLinks = this.socialLinks.filter(elem => elem.rowUUID !== link.rowUUID)
+  }
+  projectInvestigationLinkDelete(index:number){
+    this.socialLinksInvestment.removeAt(index);
+  }
+
   protected readonly faTag = faTag;
   protected readonly faNewspaper = faNewspaper;
   protected readonly faList = faList;
-  protected readonly faImages = faImages;
   protected readonly faArrowUpFromBracket = faArrowUpFromBracket;
-  protected readonly faArrowLeft = faArrowLeft;
   protected readonly faChevronLeft = faChevronLeft;
   protected readonly faChevronRight = faChevronRight;
   protected readonly faBullseye = faBullseye;
   protected readonly faCalendar = faCalendar;
   protected readonly faArrowTrendUp = faArrowTrendUp;
-  protected readonly faBuilding = faBuilding;
   protected readonly faBriefcase = faBriefcase;
   protected readonly faFile = faFile;
   protected readonly faFilePdf = faFilePdf;
@@ -842,12 +1351,11 @@ export class ProjectCreateComponent implements OnInit{
   protected readonly faUsers = faUsers;
   protected readonly faPhone = faPhone;
   protected readonly faLink = faLink;
-  protected readonly Event = Event;
-  protected readonly faDeleteLeft = faDeleteLeft;
   protected readonly faTrash = faTrash;
-  protected readonly faArrowsUpDownLeftRight = faArrowsUpDownLeftRight;
   protected readonly faExpand = faExpand;
-  protected readonly faCircle = faCircle;
   protected readonly faXmark = faXmark;
-  protected readonly HTMLInputElement = HTMLInputElement;
+  protected readonly faLocationDot = faLocationDot;
+  protected readonly faStar = faStar;
+  protected readonly faImage = faImage;
+  protected readonly log = log;
 }

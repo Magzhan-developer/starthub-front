@@ -12,7 +12,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "^19.1.0",
-    "@angular/cdk": "^19.2.5",
+    "@angular/cdk": "^19.2.19",
     "@angular/common": "^19.1.0",
     "@angular/compiler": "^19.1.0",
     "@angular/core": "^19.1.0",
@@ -52,5 +52,8 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.7.2",
     "typescript-eslint": "8.32.1"
+  },
+  "optionalDependencies": {
+    "fsevents": "^2.3.3"
   }
 }

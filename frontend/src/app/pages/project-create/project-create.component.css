@@ -53,6 +53,9 @@ input:not([readonly]):focus {
   color: white !important;
   font-size: clamp(1.1rem,1.2vw,1.5rem);
 }
+::ng-deep .mat-mdc-form-field:not(.mat-form-field-disabled) .mat-mdc-floating-label.mdc-floating-label{
+  color: white !important;
+}
 .validationMessage{
   font-size: clamp(1rem,1vw,1.2rem);
   color: red;
@@ -64,6 +67,12 @@ input:not([readonly]):focus {
 
 .mt-2rem{
   margin-top: 2rem;
+}
+.mt-1rem{
+  margin-top: 1rem;
+}
+.overflowYHidden{
+  overflow-y: hidden;
 }
 
 .mainContainerOfPage{
@@ -200,10 +209,14 @@ input:not([readonly]):focus {
   h3{
     margin: 0;
     font-size: clamp(1.25rem,1.3vw,1.7rem);
+    font-weight: 800;
   }
   span{
     font-size: clamp(1rem,1vw,1.2rem);
   }
+}
+.single-desc-fs{
+  font-size: clamp(1.4rem,1.5vw,1.6rem);
 }
 .create-project-field{
   display: flex;
@@ -215,8 +228,11 @@ input:not([readonly]):focus {
   gap: 10px;
   align-items: center;
   span{
-    font-size: clamp(1.2rem,1.4vw,1.8rem);
+    font-size: clamp(1.2rem,1.4vw,1.6rem);
     font-weight: 700;
+  }
+  h3{
+    margin: 0;
   }
 }
 .noteDesc{
@@ -236,6 +252,21 @@ input:not([readonly]):focus {
   display: flex;
   flex-direction: column;
 }
+.projectFileCard{
+  display: flex;
+  gap: 1rem;
+
+  button{
+   background: transparent;
+   margin-left: auto;
+  }
+}
+.projectFileCard-border{
+  border: 1.55px solid #FFFFFF4D;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
 .uploadProjectImageCard{
   display: flex;
   flex-direction: column;
@@ -472,11 +503,11 @@ input:not([readonly]):focus {
 }
 
 .scrollBtn.left {
-  left: 0;
+  left: 10px;
 }
 
 .scrollBtn.right {
-  right: 0;
+  right: 10px;
 }
 
 .projectImage{
@@ -486,7 +517,7 @@ input:not([readonly]):focus {
   position: relative;
   overflow: hidden;
 
-  img {
+  img,video{
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -500,9 +531,9 @@ input:not([readonly]):focus {
   position: absolute;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  padding: 10px;
   gap: 10px;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -510,6 +541,30 @@ input:not([readonly]):focus {
 .projectImage:hover .imageOverlay {
   opacity: 1;
 }
+.mainImageInfoContainer{
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.mainImageInfoContent{
+  background-color: #163758;
+  border-radius: 12px;
+  padding: 10px;
+  color: white;
+  display: flex;
+  gap: 10px;
+  span{
+    font-size: clamp(1rem,1vw,1.2rem);
+  }
+}
+.projectImage:hover .mainImageInfoContainer {
+  opacity: 0;
+}
+
 .imageOverlay button {
   background: rgba(0, 0, 0, 0.6);
   color: white;
@@ -533,11 +588,13 @@ input:not([readonly]):focus {
   justify-content: center;
   align-items: center;
   z-index: 1000;
-}
-.image-modal img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 10px;
+
+  img,video {
+    margin: auto;
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+  }
 }
 .addImageBtn{
   background: dodgerblue;
@@ -563,6 +620,20 @@ input:not([readonly]):focus {
       font-size: clamp(1rem,1.2vw,1.4rem);
       font-weight: 700;
     }
+  }
+}
+.imageUploadInfo{
+  display: flex;
+  padding: 1rem;
+  border: 1px solid #046DE5;
+  border-radius: 12px;
+  background: #16375866;
+  gap: 5rem;
+  ul{
+    margin: 0;
+    font-size: clamp(1rem,1.2vw,1.4rem);
+    color:#046DE5;
+    font-weight: 600;
   }
 }
 .addTeamMemberBtn{
@@ -597,7 +668,7 @@ input:not([readonly]):focus {
   grid-template-columns: repeat(3,1fr);
   gap: 1rem;
 }
-.categoryCard{
+.contentWithCheckboxWrapper{
   padding: 1rem;
   border: 1.11px solid #FFFFFF4D;
   border-radius: 10px;
@@ -614,6 +685,30 @@ input:not([readonly]):focus {
     transition: all 0.2s ease-out;
     background: rgba(255, 255, 255, 0.1);
   }
+}
+.expansionPanel{
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  transition: max-height 1s ease, opacity 1s ease;
+}
+.expansionPanel.expanded {
+  max-height: fit-content;
+  opacity: 1;
+  padding: 1rem 4rem;
+  gap: 2rem;
+}
+.isCardExpanded{
+  border-bottom:1.11px solid #FFFFFF4D;
+}
+.textWhiteSpace{
+  max-width: 70%;
+  word-break: break-word;
+  white-space: pre-line;
+  text-align: center;
 }
 /* Hide the default checkbox */
 .checkbox-container input {

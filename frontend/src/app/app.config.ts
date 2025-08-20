@@ -1,6 +1,6 @@
 import {ApplicationConfig, ErrorHandler, LOCALE_ID, provideZoneChangeDetection} from '@angular/core';
 import {provideRouter, withRouterConfig} from '@angular/router';
-
+import { Platform } from '@angular/cdk/platform';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors} from '@angular/common/http';
 import {provideAnimations} from '@angular/platform-browser/animations';
@@ -9,7 +9,7 @@ import {provideTransloco, TRANSLOCO_MISSING_HANDLER} from '@ngneat/transloco';
 import {translocoConfigOptions} from './core/transloco.config';
 import {TranslocoHttpLoader} from './core/transloco.loader';
 import {CustomMissingHandler} from './core/customMissingHandler';
-import {MAT_DATE_LOCALE, MatNativeDateModule, provideNativeDateAdapter} from '@angular/material/core';
+import {MAT_DATE_LOCALE, provideNativeDateAdapter} from '@angular/material/core';
 import {NgxMaskOptions,provideNgxMask} from 'ngx-mask';
 import {errorInterceptor} from './interceptors/ErrorInterceptor';
 import {appInitializerProvider} from './APP_INITIALIZER';
@@ -57,6 +57,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide:MAT_DATE_LOCALE,
       useValue:'ru-RU'
+    },
+    {
+      provide: Platform,
+      useClass: Platform
     },
     provideNgxMask(maskConfig),
   ]

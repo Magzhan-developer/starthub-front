@@ -200,6 +200,7 @@
   "symbols": "символ",
   "passwords_do_not_match": "Құпия сөздер сәйкес келмейді!",
   "onlyPdfAllowed": "Тек ғана PDF файл жүктеңіз!",
+  "onlySuchMediaFilesAllowedCreateProject": "Тек ғана келесі типтегі файлдарды жүктеңіз:JPEG, PNG, GIF, WEBP, AVIF, MP4, MOV",
   "onlyPngAllowed": "Тек ғана PNG файл жүктеңіз!",
   "title_warning": "Ескерту",
   "title_info": "Жаңалықтар",
@@ -215,6 +216,7 @@
   "update": "Жаңарту",
   "statistics": "Статистика",
   "incorrect_phoneNumber_format": "Телефон нөмеріне сәйкес келмейтін формат",
+  "unableToExpandThisFIle": "Бүл файлды үлкейту іске аспады!",
 
   "about_project": "Жоба туралы",
   "goals_and_tasks": "Мақсаттар мен тапсырмалар",
