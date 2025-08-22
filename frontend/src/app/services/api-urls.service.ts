@@ -2,14 +2,13 @@ import { Injectable } from '@angular/core';
 import {loginBodyInterface, registerBodyInterface} from '../interfaces/authBodyInterface';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {catchError, map, Observable, of} from 'rxjs';
-import {SettedUserInfoResponse} from '../interfaces/settedUserInfoResponse';
-import {UserProjectsResponse} from '../interfaces/userProjectsResponse';
 import {BasicResponse} from '../interfaces/basicResponse';
 import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
 import {TokenService} from './token-service';
 import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
+import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 
 export interface userProfileInterface {
   email:string,
@@ -109,15 +108,6 @@ export class ApiUrlsService {
     }
   }
 
-  catalogApi = {
-    getCatalogData : (params:any) => {
-      return this._httpClient.get(`${this.BASIC_URL}api/catalog`,{params})
-    },
-    deleteProjectById : (id:number) => {
-      return this._httpClient.delete<BasicResponse>(`${this.BASIC_URL}api/projects/${id}`)
-    },
-  }
-
   project = {
     getProjects: (params : HttpParams)  => {
       return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
@@ -126,7 +116,7 @@ export class ApiUrlsService {
       return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
     },
     createProject : (body:any) => {
-      return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
+      return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body,{headers:this.getBasicHeader()})
     },
     deleteProject:(projectId:number) => {
       return this._httpClient.delete<BasicResponse>(`${this.PROJECT_URL}${projectId}`,{headers: this.getBasicHeader()})
@@ -142,16 +132,13 @@ export class ApiUrlsService {
     },
   }
 
-  createProject(projectData: any): Observable<any> {
-    return this._httpClient.post(`${this.BASIC_URL}api/projects`, projectData);
-  }
-
-  getProjects(): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASIC_URL}api/projects`);
-  }
-
-  getProjectDetail(projectId: string): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASIC_URL}api/projects/${projectId}`);
+  addresses = {
+    getCitiesInAllLanguages :(params:HttpParams) => {
+      return this._httpClient.get<cityType[]>(`${this.BASIC_URL}cities/?lang=kk,ru,en`, {params})
+    },
+    getRegions : () => {
+      return this._httpClient.get<addressTypes[]>(`${this.BASIC_URL}regions/?lang=ru,en,kk`)
+    },
   }
 
   getNews(): Observable<any> {

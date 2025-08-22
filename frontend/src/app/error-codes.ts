@@ -1,5 +1,9 @@
 export const projectCreateErrorCodes = [
   {
+    code: 'TOKEN_EXPIRED',
+    errorMsg: 'tokenExpired',
+  },
+  {
     code: 'PROJECT_NAME_TOO_LONG',
     errorMsg: 'projectCreateResponses.projectNameTooLong',
   },
@@ -82,5 +86,28 @@ export const projectCreateErrorCodes = [
   {
     code: 'COUNTRY_NOT_FOUND',
     errorMsg: 'projectCreateResponses.countryNotFound',
+  },
+  {
+    code: 'REGION_NOT_FOUND',
+    errorMsg: 'projectCreateResponses.regionNotFound',
+  },
+  {
+    code: 'CITY_NOT_FOUND',
+    errorMsg: 'projectCreateResponses.cityNotFound',
+  },
+  {
+    code: 'TOO_MANY_IMAGES',
+    errorMsg: 'projectCreateResponses.tooManyImages',
+  },
+  {
+    code: 'IMAGE_TOO_LARGE',
+    errorMsg: 'projectCreateResponses.imageTooLarge',
+  },{
+    code: 'GEOGRAPHICAL_INCONSISTENCY',
+    errorMsg: 'projectCreateResponses.geographicalInconsistency',
+  },
+  {
+    code: 'TOO_MANY_PROJECT_STEPS',
+    errorMsg: 'projectCreateResponses.tooManyProjectSteps',
   },
 ];

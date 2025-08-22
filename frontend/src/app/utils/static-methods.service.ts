@@ -122,6 +122,13 @@ export class StaticMethodsService {
       reader.readAsArrayBuffer(blob);
     });
   }
+  getRandomUuidValue():string{
+    return  uuidv4().slice(0,12);
+  }
+
+  getFileSize(type:'mb' | 'gb',sizeInBytes:number){
+    return type === 'mb' ? Number((sizeInBytes / (1024 * 1024)).toFixed(4)):Number((sizeInBytes / (1024 * 1024 * 1024)).toFixed(4));
+  }
 
   getRandomUuid():string{
     return  uuidv4().slice(0,12);

@@ -187,6 +187,7 @@
   "symbols": "символов",
   "passwords_do_not_match": "Пароли не совпадают",
   "onlyPdfAllowed": "Загружайте только PDF файл!",
+  "onlySuchMediaFilesAllowedCreateProject": "Загружайте только файлы следующих типов:JPEG, PNG, GIF, WEBP, AVIF, MP4, MOV",
   "onlyPngAllowed": "Загружайте только PNG файл!",
   "title_warning": "Предупреждение",
   "title_info": "Новости",
@@ -203,7 +204,7 @@
   "statistics": "Статистика",
   "incorrect_phoneNumber_format": "Некорректный формат номера телефона",
   "success_project_creation": "Проект успешно был создан",
-
+  "unableToExpandThisFIle": "Не удалось расширить этот файл!",
   "about_project": "О проекте",
   "goals_and_tasks": "Цели и задачи",
   "additional_goals": "Дополнительные цели",
@@ -233,6 +234,8 @@
   "project_deletion_error": "Ошибка при удалении проекта",
   "send_btn": "Отправить",
   "choose_date_title": "Выберите дату",
+  "regionTakeError": "Ошибка при подтягивании регионов",
+  "cityTakeError": "Ошибка при подтягивании городов",
 
   "category_title": "Категории",
   "status_active": "Активные",
@@ -248,7 +251,7 @@
   "sort_title": "Сортировка",
   "choose_sort_type": "Выберите вид сортировки",
   "projects_not_found": "Проекты не были найдены",
-
+  "error12SymbolsBINRequired": "БИН должен содержать ровно 12 символов!",
 
   "create_project": "Создание проекта",
   "step_1": "Шаг 1",
@@ -284,7 +287,7 @@
   "title_user_not_exist": "Пользователь с таким именем не существует",
   "title_entered_invalid_pass": "Вы ввели неправильный пароль",
   "title_user_already_exist": "Пользователь с таким email уже существует",
-
+  "minimum2symbols": "Минимально надо указать 2 символа!",
 
   "openYourProjectPotential": "Раскрой свой проектный потенциал",
   "myProjectsDescription": "У тебя есть идея? Самое время рассказать о ней миру!\nСоздай свой первый проект — и, кто знает, может\nименно он вдохновит других и получит поддержку.",
@@ -340,7 +343,14 @@
     "dateInFutureNotAllowed": "Дата в будущем недопустима",
     "countryNotFound": "Страна не найдена",
     "countryFindError": "Ошибка при нахождении кода страны",
-    "projectCreateSuccess": "Проект успешно создан!"
+    "projectCreateSuccess": "Проект успешно создан!",
+    "tokenExpired": "Текушая сессия истекла,просим заново пройти авторизацию!",
+    "regionNotFound": "Регион не найден",
+    "cityNotFound": "Город не найден",
+    "tooManyImages": "Слишком много изображений,максимум разрешено 7 изображений",
+    "imageTooLarge": "Изображение слишком большое,максимум разрешено 5МБ",
+    "geographicalInconsistency": "Географическая несоответственность",
+    "tooManyProjectSteps": "Слишком много шагов в проекте,максимум разрешено 10 шагов"
   },
 
   "sidebarTranslations": {

@@ -200,6 +200,7 @@
   "symbols": "символ",
   "passwords_do_not_match": "Құпия сөздер сәйкес келмейді!",
   "onlyPdfAllowed": "Тек ғана PDF файл жүктеңіз!",
+  "onlySuchMediaFilesAllowedCreateProject": "Тек ғана келесі типтегі файлдарды жүктеңіз:JPEG, PNG, GIF, WEBP, AVIF, MP4, MOV",
   "onlyPngAllowed": "Тек ғана PNG файл жүктеңіз!",
   "title_warning": "Ескерту",
   "title_info": "Жаңалықтар",
@@ -215,7 +216,9 @@
   "update": "Жаңарту",
   "statistics": "Статистика",
   "incorrect_phoneNumber_format": "Телефон нөмеріне сәйкес келмейтін формат",
-
+  "unableToExpandThisFIle": "Бүл файлды үлкейту іске аспады!",
+  "regionTakeError": "Өңірлерді алу кезінде қате пайда болды",
+  "cityTakeError": "Қалаларды алу кезінде қате пайда болды",
   "about_project": "Жоба туралы",
   "goals_and_tasks": "Мақсаттар мен тапсырмалар",
   "additional_goals": "Қосымша мақсаттар",
@@ -292,6 +295,8 @@
   "title_user_not_exist": "Бұл есіммен пайдаланушы жоқ",
   "title_entered_invalid_pass": "Сіз қате құпия сөзді енгіздіңіз",
   "title_user_already_exist": "Мұндай атаумен пайдаланушы бар",
+  "minimum2symbols": "Минималды 2 символ көрсету қажет!",
+  "error12SymbolsBINRequired": "БИН 12 символовдан тұруы керек!",
 
   "about_platform": "Платформа жайлы",
   "how_it_works": "Қалай жұмыс істейді",
@@ -345,7 +350,14 @@
     "dateInFutureNotAllowed": "Болашақ күнге рұқсат етілмейді",
     "countryNotFound": "Ел табылмады",
     "countryFindError": "Ел кодын анықтау кезінде қате пайда болды",
-    "projectCreateSuccess": "Жоба сәтті құрылды!"
+    "projectCreateSuccess": "Жоба сәтті құрылды!",
+    "tokenExpired": "Ағымдағы сессия аяқталды, қайтадан авторизациядан өтуіңізді сұраймыз!",
+    "regionNotFound": "Аймақ табылмады",
+    "cityNotFound": "Қала табылмады",
+    "tooManyImages": "Өте көп сурет жүктелді, ең көбі 7 суретке рұқсат етіледі",
+    "imageTooLarge": "Сурет өлшемі тым үлкен, ең көбі 5МБ рұқсат етіледі",
+    "geographicalInconsistency": "Географиялық сәйкессіздік",
+    "tooManyProjectSteps": "Жобадағы қадамдар саны тым көп, ең көбі 10 қадамға рұқсат етіледі"
   },
 
   "sidebarTranslations": {
