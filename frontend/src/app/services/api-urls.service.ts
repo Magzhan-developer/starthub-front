@@ -8,6 +8,7 @@ import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
 import {TokenService} from './token-service';
 import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
+import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 
 export interface userProfileInterface {
   email:string,
@@ -115,7 +116,7 @@ export class ApiUrlsService {
       return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
     },
     createProject : (body:any) => {
-      return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body)
+      return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body,{headers:this.getBasicHeader()})
     },
     deleteProject:(projectId:number) => {
       return this._httpClient.delete<BasicResponse>(`${this.PROJECT_URL}${projectId}`,{headers: this.getBasicHeader()})
@@ -132,11 +133,11 @@ export class ApiUrlsService {
   }
 
   addresses = {
-    getCitiesInAllLanguages :() => {
-      return this._httpClient.get(`${this.BASIC_URL}/cities/?all_lang=true`)
+    getCitiesInAllLanguages :(params:HttpParams) => {
+      return this._httpClient.get<cityType[]>(`${this.BASIC_URL}cities/?lang=kk,ru,en`, {params})
     },
-    getRegions : (params : HttpParams) => {
-      return this._httpClient.get(`${this.BASIC_URL}/regions/?all_lang=true`)
+    getRegions : () => {
+      return this._httpClient.get<addressTypes[]>(`${this.BASIC_URL}regions/?lang=ru,en,kk`)
     },
   }
 

@@ -124,14 +124,18 @@ input:not([readonly]):focus {
   box-sizing: border-box;
   width: clamp(2rem,3vw,4rem);
   aspect-ratio: 1/1;
-  font-size: clamp(1rem,1.4vw,2rem);
   border-radius: 50%;
   background: #666666;
   color: #C4C3C3;
   border: 3px solid #524F4F;
-  position: relative;
+  font-size: clamp(1rem,1.4vw,2rem);
 
   &.active-step-circle{
+    color: white;
+    background: #046DE5;
+    border: none;
+  }
+  &.done-step-circle{
     color: white;
     background: linear-gradient(to right,#4B7F3E,#046DE5);
     border: none;
@@ -179,6 +183,7 @@ input:not([readonly]):focus {
   padding: 3rem;
 }
 .centralizeContent{
+  display: flex;
   justify-content: center;
   align-items: center;
 }
@@ -328,6 +333,7 @@ input:not([readonly]):focus {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  color: white;
 }
 .collectionModel{
   border: 1px solid white;
@@ -606,6 +612,10 @@ input:not([readonly]):focus {
   margin: 1rem 1rem 0 0;
   align-self: flex-end;
 }
+.regularTextSize{
+  font-size: clamp(1rem,1vw,1.3rem);
+}
+
 .teamMembersCard{
   padding: 4rem;
   display: flex;

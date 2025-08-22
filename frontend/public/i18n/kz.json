@@ -217,7 +217,8 @@
   "statistics": "Статистика",
   "incorrect_phoneNumber_format": "Телефон нөмеріне сәйкес келмейтін формат",
   "unableToExpandThisFIle": "Бүл файлды үлкейту іске аспады!",
-
+  "regionTakeError": "Өңірлерді алу кезінде қате пайда болды",
+  "cityTakeError": "Қалаларды алу кезінде қате пайда болды",
   "about_project": "Жоба туралы",
   "goals_and_tasks": "Мақсаттар мен тапсырмалар",
   "additional_goals": "Қосымша мақсаттар",
@@ -349,7 +350,14 @@
     "dateInFutureNotAllowed": "Болашақ күнге рұқсат етілмейді",
     "countryNotFound": "Ел табылмады",
     "countryFindError": "Ел кодын анықтау кезінде қате пайда болды",
-    "projectCreateSuccess": "Жоба сәтті құрылды!"
+    "projectCreateSuccess": "Жоба сәтті құрылды!",
+    "tokenExpired": "Ағымдағы сессия аяқталды, қайтадан авторизациядан өтуіңізді сұраймыз!",
+    "regionNotFound": "Аймақ табылмады",
+    "cityNotFound": "Қала табылмады",
+    "tooManyImages": "Өте көп сурет жүктелді, ең көбі 7 суретке рұқсат етіледі",
+    "imageTooLarge": "Сурет өлшемі тым үлкен, ең көбі 5МБ рұқсат етіледі",
+    "geographicalInconsistency": "Географиялық сәйкессіздік",
+    "tooManyProjectSteps": "Жобадағы қадамдар саны тым көп, ең көбі 10 қадамға рұқсат етіледі"
   },
 
   "sidebarTranslations": {

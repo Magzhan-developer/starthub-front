@@ -315,6 +315,9 @@ input[type="number"] {
 .gap-1rem{
   gap: 1rem;
 }
+.gap-2rem{
+  gap: 2rem;
+}
 
 .ai-center{
   align-items: center;

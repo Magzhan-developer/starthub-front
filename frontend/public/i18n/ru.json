@@ -234,6 +234,8 @@
   "project_deletion_error": "Ошибка при удалении проекта",
   "send_btn": "Отправить",
   "choose_date_title": "Выберите дату",
+  "regionTakeError": "Ошибка при подтягивании регионов",
+  "cityTakeError": "Ошибка при подтягивании городов",
 
   "category_title": "Категории",
   "status_active": "Активные",
@@ -341,7 +343,14 @@
     "dateInFutureNotAllowed": "Дата в будущем недопустима",
     "countryNotFound": "Страна не найдена",
     "countryFindError": "Ошибка при нахождении кода страны",
-    "projectCreateSuccess": "Проект успешно создан!"
+    "projectCreateSuccess": "Проект успешно создан!",
+    "tokenExpired": "Текушая сессия истекла,просим заново пройти авторизацию!",
+    "regionNotFound": "Регион не найден",
+    "cityNotFound": "Город не найден",
+    "tooManyImages": "Слишком много изображений,максимум разрешено 7 изображений",
+    "imageTooLarge": "Изображение слишком большое,максимум разрешено 5МБ",
+    "geographicalInconsistency": "Географическая несоответственность",
+    "tooManyProjectSteps": "Слишком много шагов в проекте,максимум разрешено 10 шагов"
   },
 
   "sidebarTranslations": {
