@@ -1,60 +1,60 @@
 <app-coming-soon-wrapper [hideUnReleasedFeature]="true">
-  <div class="create-blog-container">
-    <div class="action-block">
-      <div class="action-btns">
-        <button *ngFor="let actionBtn of actionBtns">{{actionBtn.label}}</button>
-      </div>
-  <!--    <div class="action-settings-info">-->
-  <!--      <button>-->
-  <!--        <fa-icon [icon]="faInfo" size="2x"></fa-icon>-->
-  <!--      </button>-->
-  <!--      <button>-->
-  <!--        <fa-icon [icon]="faEllipsisVertical" size="2x"></fa-icon>-->
-  <!--      </button>-->
-  <!--    </div>-->
-    </div>
-    <div class="edit-article-container">
-      <div class="edit-article-tool">
-        <div class="dsp-flex gap-1rem" style="align-self: center">
-          <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
-          <button (click)="fileInput.click()" class="redactorActionBtn">{{'Вставить изображение'}}</button>
-          <button (click)="addAnchorAuto()" *ngIf="hasSelection()"  class="redactorActionBtn fade-in">{{'Оглавить'}}</button>
+  <app-container-with-loader [loading]="isCreateBlogPageLoading">
+    <div class="create-blog-container">
+      <div class="action-block">
+        <div class="action-btns">
+          <button *ngFor="let actionBtn of actionBtns" (click)="actionBtn.onClick()">{{actionBtn.code === 'imageCover' ? (!selectedCoverArticleImage ? 'Выбрать изображение для обложки': 'Сменить изображение для обложки'):actionBtn.label}}</button>
         </div>
-        <input
-          type="text"
-          placeholder="Добавьте заголовок"
-          [(ngModel)]="articleTitle"
-          class="title-input"
-        />
-
-        <!-- Подзаголовок -->
-        <input
-          type="text"
-          placeholder="Добавить подзаголовок"
-          [(ngModel)]="articleSubtitle"
-          class="subtitle-input"
-        />
-
-        <input
-          type="file"
-          #fileInput
-          accept="image/*"
-          style="display: none"
-          (change)="onSelectImage($event)"
-        />
-
-          <ngx-editor
-          [editor]="articleEditor"
-          [(ngModel)]="articleContentHtml"
-          [placeholder]="'Начните писать...'"
-          class="dark-editor"
-        ></ngx-editor>
+        <input type="file" hidden #coverArticleImage accept="image/*"  (change)="onCoverSelected($event)">
+        <div class="dsp-flex gap-20 color-white ai-center" *ngIf="!!selectedCoverArticleImage">
+          <span style="font-size: clamp(1.3rem,1.4vw,1.5rem);font-weight: 700">{{'Обложка статьи'}}</span>
+          <div class="projectFileCard projectFileCard-border">
+            <img src="assets/icons/uploadedFiles.svg" alt="projectFileIcon">
+            <div class="dsp-flex flex-directionColumn gap-10">
+              <span style="font-size: clamp(1.2rem,1.3vw,1.4rem);font-weight: 700;cursor: pointer" >{{selectedCoverArticleImage.file.name}}</span>
+              <span style="font-size: clamp(1.1rem,1.1vw,1.2rem)">{{'Размер файла: ' + selectedCoverArticleImage.sizeInMB + 'MB'}}</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="edit-article-extraFunc">
+      <div class="edit-article-container">
+        <div class="edit-article-tool pos-rel">
+          <div class="dsp-flex gap-1rem menuSticky" style="align-self: center;">
+            <ngx-editor-menu [editor]="articleEditor" [toolbar]="toolbar" style="align-self: center"></ngx-editor-menu>
+            <button (click)="fileInput.click()" class="redactorActionBtn">{{'Вставить изображение'}}</button>
+            <button (click)="addAnchorAuto()" *ngIf="hasSelection()"  class="redactorActionBtn fade-in">{{'Оглавить'}}</button>
+          </div>
+          <input
+            type="text"
+            placeholder="Добавьте заголовок"
+            [(ngModel)]="articleTitle"
+            class="title-input"
+          />
 
+          <!-- Подзаголовок -->
+          <input
+            type="text"
+            placeholder="Добавить подзаголовок"
+            [(ngModel)]="articleSubtitle"
+            class="subtitle-input"
+          />
+
+          <input
+            type="file"
+            #fileInput
+            accept="image/*"
+            style="display: none"
+            (change)="onSelectImage($event)"
+          />
+
+            <ngx-editor
+            [editor]="articleEditor"
+            [(ngModel)]="articleContentHtml"
+            [placeholder]="'Начните писать...'"
+            class="dark-editor"
+          ></ngx-editor>
+        </div>
       </div>
-
     </div>
-
-  </div>
+  </app-container-with-loader>
 </app-coming-soon-wrapper>

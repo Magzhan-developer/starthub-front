@@ -141,6 +141,12 @@ export class ApiUrlsService {
     },
   }
 
+  blog = {
+    createNewBlogPost:(body:any) => {
+      return this._httpClient.post<baseAuthResponseInterface[]>(`${this.BASIC_URL}news/`, body,{headers:this.getBasicHeader()})
+    }
+  }
+
   getNews(): Observable<any> {
     return this._httpClient.get<any>(`${this.BASIC_URL}blog/get_news`);
   }

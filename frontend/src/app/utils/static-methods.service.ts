@@ -86,7 +86,7 @@ export class StaticMethodsService {
     return allowedDomains.some(domain => url.startsWith(domain));
   }
 
-  saveNavigate(url:string){
+  saveNavigate(url:string,body?:any){
     if (url === '/access-denied') {
       this.allowAccessDenied = true;
     }
@@ -135,8 +135,9 @@ export class StaticMethodsService {
   }
 
   slugify(text: string) {
-    return text.toLowerCase()
-      .replace(/[^\w\s-]/g, '')
+    return text
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s-]/gu, '') // убираем всё, кроме букв, чисел, пробелов и -
       .trim()
       .replace(/\s+/g, '-');
   }

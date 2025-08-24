@@ -21,8 +21,8 @@ import { ComingSoonWrapperComponent } from "../../components/coming-soon-wrapper
 
 @Component({
   selector: "app-blog",
-  templateUrl: "./blog.component.html",
-  styleUrls: ["./blog.component.css"],
+  templateUrl: "./blog-catalog.component.html",
+  styleUrls: ["./blog-catalog.component.css"],
   standalone: true,
   imports: [
     CarouselComponent,
@@ -43,7 +43,7 @@ import { ComingSoonWrapperComponent } from "../../components/coming-soon-wrapper
     ComingSoonWrapperComponent,
   ],
 })
-export class BlogComponent implements OnInit {
+export class BlogCatalogComponent implements OnInit {
   @ViewChild("carouselTrack") carouselTrack!: ElementRef<HTMLDivElement>;
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);

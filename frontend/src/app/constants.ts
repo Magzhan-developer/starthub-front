@@ -114,7 +114,7 @@ export const navigationChildren = [
   {
     isQuitSystem:false,
     translationCode:'sidebarTranslations.blog',
-    linkToThePage:'/blog',
+    linkToThePage:'/blog-catalog',
     isFaIcon:true,
     faIcon:faNewspaper
   },

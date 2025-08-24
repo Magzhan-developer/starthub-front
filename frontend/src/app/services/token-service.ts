@@ -19,6 +19,18 @@ export class TokenService {
   getToken(): string | null {
     return this.tokenSubject.getValue();
   }
+  decryptToken(){
+    const token = this.getToken();
+    if (!token) return null;
+    try {
+      const payload = token.split('.')[1];
+      const decodedPayload = atob(payload);
+      return JSON.parse(decodedPayload);
+    } catch (e) {
+      console.error('Ошибка при декодировании токена', e);
+      return null;
+    }
+  }
 
   clearToken(): void {
     this.tokenSubject.next(null);

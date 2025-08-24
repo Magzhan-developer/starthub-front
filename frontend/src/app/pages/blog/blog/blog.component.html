@@ -1,0 +1,31 @@
+<app-container-with-loader [loading]="isLoadingPage">
+  <div class="blogPageMainContainer">
+    <button class="backBtn" (click)="back()">
+      <fa-icon [icon]="faArrowLeft" size="1x"></fa-icon>
+      <span>{{mode === 'preview' ? 'Вернуться к созданию' : 'Назад'}}</span>
+    </button>
+    <div class="blogTitlesInfo">
+      <span class="blogTitle">{{previewArticleInfo.articleTitle}}</span>
+      <span class="blogSubtitle">{{previewArticleInfo.articleSubtitle}}</span>
+      <div class="dsp-flex gap-1rem ai-center">
+        <img [src]="userInfo.picture" alt="authorImage" class="authorImage">
+        <div class="dsp-flex flex-directionColumn gap-5">
+          <span class="authorName">{{userInfo.first_name + ' ' + userInfo.last_name}}</span>
+          <span class="createdTime">{{mode === 'preview' ? 'Только что' : 'надо поставить для mode !== "preview"'}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="blogContentContainer">
+      <div class="dsp-flex mt-2rem" style="gap: 4rem">
+        <img [src]="previewCoverArticle" class="coverArticleImage" alt="">
+        <div class="headingContainer">
+          <span class="headingTitle">{{'Оглавление'}}</span>
+          <ol>
+            <li *ngFor="let heading of previewArticleInfo.headingIDS" [id]="'li_item:' + heading.headingId" (click)="navigateByHeading(heading.headingId)">{{heading.headingText}}</li>
+          </ol>
+        </div>
+      </div>
+      <div [innerHTML]="safeArticleHtml" class="safeArticleHtmlWrapper"></div>
+    </div>
+  </div>
+</app-container-with-loader>

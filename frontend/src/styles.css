@@ -285,7 +285,9 @@ input[type="number"] {
 .pd-top-20{
   padding-top: 20px;
 }
-
+.gap-5{
+  gap: 5px;
+}
 .gap-10{
   gap: 10px;
 }
@@ -314,6 +316,10 @@ input[type="number"] {
 .mt-2vh{
   margin-top: 2vh;
 }
+.mt-2rem{
+  margin-top: 2rem;
+}
+
 .gap-1rem{
   gap: 1rem;
 }

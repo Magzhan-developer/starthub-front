@@ -32,7 +32,8 @@ export const routes: Routes = [
     children: [
             {path: '', loadComponent : () => import('./pages/home/home.component').then((m) => m.HomeComponent)},
             {path: 'help',loadComponent : () => import('./pages/help/help.component').then((m) => m.HelpComponent)},
-            {path: 'blog', loadComponent : () => import('./pages/blog/blog.component').then((m) => m.BlogComponent)},
+            {path: 'blog-catalog', loadComponent : () => import('./pages/blog/blog-catalog.component').then((m) => m.BlogCatalogComponent)},
+            {path: 'blog/:mode', loadComponent : () => import('./pages/blog/blog/blog.component').then((m) => m.BlogComponent)},
             {path: 'contact-us', loadComponent : () => import('./pages/contact-us/contact-us.component').then((m) => m.ContactUsComponent)},
     ],
 
