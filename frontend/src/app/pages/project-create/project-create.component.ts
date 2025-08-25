@@ -453,7 +453,6 @@ export class ProjectCreateComponent implements OnInit{
       this.formSubmitted = true;
       if (!this.checkStepForValidity()) {
         this.createProjectForm.markAllAsTouched();
-        console.log('invalid')
         return;
       }
       this.activeStep = {
@@ -535,7 +534,6 @@ export class ProjectCreateComponent implements OnInit{
           rowUUID: this.getUuidValue()
         },
       ];
-      console.log('futureGoalsChronology:',this.futureGoalsChronology)
     }
     else if(['socialLinksInvestment','phoneNumberInvestment'].includes(type)){
       const control = this.createProjectForm.get(
@@ -598,7 +596,6 @@ export class ProjectCreateComponent implements OnInit{
 
   sendToModeration() {
     if (this.createProjectForm.invalid) {
-      console.log('is invalid:',this.createProjectForm.controls)
       this.createProjectForm.markAllAsTouched();
       return;
     }
@@ -687,7 +684,7 @@ export class ProjectCreateComponent implements OnInit{
           }, {}),
           phone_numbers: (
             this.createProjectForm.get('didProjectHaveInvestment.takenInvestmentsContactInfo.phoneNumbers')?.value || []
-          ).map(({ phoneNumber }: any) => '7' + phoneNumber),
+          ).map(({ phoneNumber }: any) => '+7' + phoneNumber),
         }
       }),
       ...(questionControls[ControlCode.DidProjectHaveGovernmentGrant] && {
@@ -729,7 +726,7 @@ export class ProjectCreateComponent implements OnInit{
       }),
       files: this.businessPlanArray?.value.map(({ file }: { file: File }) => file),
       media:this.selectedProjectImages.map(({file,...rest}) => file),
-      ...(this.createProjectForm.get('usefullLinks')?.value.length > 0 &&
+      ...((this.createProjectForm.get('usefullLinks')?.value.length > 0 && this.createProjectForm.get('usefullLinks')?.value[0].link !== '' && this.createProjectForm.get('usefullLinks')?.value[0].linkName !== '') &&
         {
           useful_links:this.createProjectForm.get('usefullLinks')?.value.map((item:{linkName:string,link:string,rowUUID:string}) => {
             return {name:item.linkName,url:item.link}
@@ -737,6 +734,7 @@ export class ProjectCreateComponent implements OnInit{
         }
         )
     }
+    console.log('data:',data)
     const formData = new FormData();
     for (const key in data as Record<string, any>) {
       const value = data[key as keyof typeof data];
@@ -917,10 +915,8 @@ export class ProjectCreateComponent implements OnInit{
   ) {
     const goal = this.futureGoalsChronology.find(item => item.rowUUID === futureGoal.rowUUID);
     if (goal) {
-      console.log('goal:',goal)
       if (type === 'date') {
         const dateValue = (event as MatDatepickerInputEvent<Date>).value;
-        console.log('dateValue:',dateValue)
         goal.date = dateValue ? dateValue.toISOString().split('T')[0] : '';
       } else {
         goal[type] = (event.target as HTMLInputElement).value;
@@ -932,7 +928,10 @@ export class ProjectCreateComponent implements OnInit{
       this.createProjectForm.get('collectionModel')?.setValue(id);
       this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.funding_model_id === id);
     }else if(type === 'stage'){
-      this.createProjectForm.get('projectStage')?.setValue(id)
+      const foundStage = this.projectStages.find(elem => elem.projectStageId === id)
+      if(foundStage){
+        this.createProjectForm.get('projectStage')?.setValue(foundStage.projectStageCode);
+      }
     }else if(type === 'category'){
       const control = this.createProjectForm.get('projectCategory');
       const value: number[] = control?.value || [];
@@ -943,6 +942,7 @@ export class ProjectCreateComponent implements OnInit{
       }
     }
   }
+
   onDateInput(event: any, frmCntrlName: keyof typeof this.createProjectForm.controls) {
     const input = (event.target as HTMLInputElement).value;
     const parsedDate = new Date(input);
@@ -953,7 +953,6 @@ export class ProjectCreateComponent implements OnInit{
   }
 
   makeMainImage(file:projectImageVideos){
-    console.log('mainImage info:',this.mainImageInfo, file)
     if(this.mainImageInfo?.fileId === file.fileId){
         this.mainImageInfo = null
     }else{
@@ -1095,7 +1094,6 @@ export class ProjectCreateComponent implements OnInit{
             uuid:this.staticMethods.getRandomUuidValue()
           })
         );
-        console.log('businessPlanArray:',this.businessPlanArray.controls)
       } else {
         this.notification.warning({
           warningDescription: 'onlyPdfAllowed',

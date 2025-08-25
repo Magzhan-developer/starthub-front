@@ -367,9 +367,11 @@
     "blog_create": "Создание статьи"
   },
 
-  "blogCreate":{
+  "blogCreate": {
     "coverArticleNotChosen": "Сначала выберите обложку, чтобы увидеть предпросмотр статьи!",
-    "missedRequiredField": "Вы не заполнили обязательные поля! Убедитесь, что добавлены Заголовок, Обложка и Контент блога."
+    "missedRequiredField": "Вы не заполнили обязательные поля! Убедитесь, что добавлены Заголовок, Обложка и Контент блога.",
+    "successPostCreation": "Пост успешно создан!",
+    "err.youDontHaveAccessToCreateBlogPost" : "У вас недостаточно прав для создания поста!"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",
@@ -380,5 +382,11 @@
   "deletePermissionDenied": "У вас недостаточно прав для удаления этого проекта",
   "unableEditingProjectOnMobile": "Предупреждаем что редактировать проект на мобильном устройстве невозможно!",
   "userPhoneAlreadyExists": "Вы ввели тот же самый номер телефона!",
-  "errorLoadingProjects": "Ошибка при загрузке проектов!"
+  "errorLoadingProjects": "Ошибка при загрузке проектов!",
+
+
+  "globalErrors": {
+    "internetConnectionLost": "Вы отключились от сети! Проверьте подключение к интернету.",
+    "internetConnectionBack": "Интернет снова доступен!"
+  }
 }

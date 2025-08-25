@@ -152,13 +152,16 @@ export const adminConstants = {
   filterItems:{
     roles: [
       { label: 'Все', value: 'allRoles' },
+      { label: 'Блогер', value: 'blogger' },
+      { label: 'Модератор', value: 'moderator' },
       { label: 'Админ', value: 'admin' },
+      { label: 'Супер Админ', value: 'super_admin' },
       { label: 'Обычный пользователь', value: 'generalUser' },
     ],
     status: [
       { label: 'Все', value: 'allStatuses' },
       { label: 'Активен', value: 'active' },
-      { label: 'Неактивен', value: 'inactive' },
+      { label: 'Деактивирован', value: 'inactive' },
     ],
   }
 }

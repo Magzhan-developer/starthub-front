@@ -8,11 +8,13 @@ import {
   MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {NgForOf, NgIf, NgStyle, NgSwitch, NgSwitchCase, NgSwitchDefault} from '@angular/common';
+import {NgClass, NgForOf, NgIf, NgStyle, NgSwitch, NgSwitchCase, NgSwitchDefault} from '@angular/common';
 import {MatFormField, MatInput} from '@angular/material/input';
 import {FormsModule} from '@angular/forms';
 import {MatSelect} from '@angular/material/select';
 import {columnInterface} from './tableComponentInfoInterface';
+import {MatIconButton} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
   selector: 'app-table',
@@ -37,7 +39,10 @@ import {columnInterface} from './tableComponentInfoInterface';
     MatHeaderRow,
     MatRow,
     MatRowDef,
-    MatHeaderRowDef
+    MatHeaderRowDef,
+    MatIconButton,
+    MatIconModule,
+    NgClass
   ],
   standalone:true,
   templateUrl: './table.component.html',
@@ -51,5 +56,9 @@ export class TableComponent implements OnInit{
     this.displayedColumns = this.tableColumns.map((item) => {
       return item.columnCode
     })
+  }
+
+  onActionClick(btn:string, element:Record<string,string>){
+
   }
 }

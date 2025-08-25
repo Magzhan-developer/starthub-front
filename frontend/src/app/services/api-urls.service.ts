@@ -143,7 +143,16 @@ export class ApiUrlsService {
 
   blog = {
     createNewBlogPost:(body:any) => {
-      return this._httpClient.post<baseAuthResponseInterface[]>(`${this.BASIC_URL}news/`, body,{headers:this.getBasicHeader()})
+      return this._httpClient.post<baseAuthResponseInterface>(`${this.BASIC_URL}news/`, body,{headers:this.getBasicHeader()})
+    }
+  }
+
+  admin = {
+    getAllUsers : () => {
+      return this._httpClient.get<baseAuthResponseInterface>(`${this.BASIC_URL}users/`, {headers:this.getBasicHeader()})
+    },
+    updateUserRole:(userId:number,roleData:{add_role?:string,remove_role?:string}) => {
+      return this._httpClient.patch<baseAuthResponseInterface>(`${this.BASIC_URL}admin/users/${userId}`, roleData,{headers:this.getBasicHeader()})
     }
   }
 

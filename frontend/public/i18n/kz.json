@@ -374,7 +374,9 @@
 
   "blogCreate":{
     "coverArticleNotChosen": "Алдымен мақаланың алдын ала қарауын көру үшін мұқабасын таңдаңыз!",
-    "missedRequiredField": "Сіз міндетті өрістерді толтырмадыңыз! Тақырып, Мұқаба және Блог мазмұны енгізілгенін тексеріңіз."
+    "missedRequiredField": "Сіз міндетті өрістерді толтырмадыңыз! Тақырып, Мұқаба және Блог мазмұны енгізілгенін тексеріңіз.",
+    "successPostCreation": "Пост сәтті құрылды!",
+    "err.youDontHaveAccessToCreateBlogPost" : "Сізде пост жасауға жеткілікті құқық жоқ"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",
@@ -385,5 +387,10 @@
   "deletePermissionDenied": "Бұл жобаны жоюға сізде жеткілікті құқық жоқ",
   "unableEditingProjectOnMobile": "Жобаны мобильді құрылғыда өңдеу мүмкін емес екенін ескертеміз!",
   "userPhoneAlreadyExists": "Сіз дәл сол телефон нөмірін қайта енгіздіңіз!",
-  "errorLoadingProjects": "Жобаларды жүктеу барысында қате туындады!"
+  "errorLoadingProjects": "Жобаларды жүктеу барысында қате туындады!",
+
+  "globalErrors": {
+    "internetConnectionLost": "Сіз желіден ажырадыңыз. Интернетке қосылымды тексеріңіз!",
+    "internetConnectionBack": "Интернет қайтадан қолжетімді!"
+  }
 }

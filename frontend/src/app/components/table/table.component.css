@@ -42,3 +42,20 @@ table{
 .borderRight{
   border-right: 1px solid #ccd6e0 !important;
 }
+
+.actionBtn{
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1rem,1.2vw,1.3rem);
+  color: white;
+  font-weight: 600;
+}
+.bg-red{
+  background: red;
+}
+.bg-white-blue{
+  background: dodgerblue;
+}

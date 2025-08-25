@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     image: magzhandevapp/starthub-frontend:v1.0.0
     ports:
-      - "8083:80"
+      - "80:80"
     networks:
       - starthub_network
 

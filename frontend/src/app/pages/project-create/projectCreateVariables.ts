@@ -168,27 +168,32 @@ export const projectStages = [
   {
     projectStageId: 1,
     projectStageLabel: 'Идея',
-    projectStageDesc:'Концепция и первоначальная идея'
+    projectStageDesc:'Концепция и первоначальная идея',
+    projectStageCode:'idea'
   },
   {
     projectStageId: 2,
     projectStageLabel: 'Валидация',
-    projectStageDesc:'Проверка гипотез и рынка'
+    projectStageDesc:'Проверка гипотез и рынка',
+    projectStageCode:'validation'
   },
   {
     projectStageId: 3,
     projectStageLabel: 'Прототип',
-    projectStageDesc:'Рабочий прототип продукта'
+    projectStageDesc:'Рабочий прототип продукта',
+    projectStageCode:'prototype'
   },
   {
     projectStageId: 4,
     projectStageLabel: 'MVP',
-    projectStageDesc:'Минимально жизнеспособный продукт'
+    projectStageDesc:'Минимально жизнеспособный продукт',
+    projectStageCode:'mvp'
   },
   {
     projectStageId: 5,
     projectStageLabel: 'Масштабирование',
-    projectStageDesc:'Готовый продукт для роста'
+    projectStageDesc:'Готовый продукт для роста',
+    projectStageCode:'scale'
   },
 ];
 export const questionControls: Record<ControlCode, boolean> = {

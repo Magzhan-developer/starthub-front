@@ -16,6 +16,7 @@ import {defaultMarkdownSerializer, MarkdownSerializer} from 'prosemirror-markdow
 import {EditorService} from '../../../services/editor.service';
 import {ContainerWithLoaderComponent} from '../../../components/container-with-loader/container-with-loader.component';
 import {ApiUrlsService} from '../../../services/api-urls.service';
+import {TokenService} from '../../../services/token-service';
 
 export const imageNode: NodeSpec = {
   inline: true,
@@ -125,6 +126,17 @@ const customSerializer = new MarkdownSerializer(
   )
 
 
+export interface createBlogData{
+  articleInfo:{
+    title:string,
+    subTitle:string,
+    headingIDS:headingInfo[],
+    html:string,
+    images:EditorImage[]
+  },
+  coverInfo:EditorImage,
+}
+
 interface headingInfo{
   headingId:string,
   headingText:string,
@@ -205,9 +217,14 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
               private notification:NotificationService,
               private _previewService:PreviewService,
               private editorService:EditorService,
-              private _apiUrlService:ApiUrlsService) {}
+              private _apiUrlService:ApiUrlsService,
+              private _tokenService:TokenService) {}
 
   ngOnInit() {
+
+    const decryptedTokenInfo = this._tokenService.decryptToken()
+    console.log('decryptedTokenInfo:',decryptedTokenInfo)
+
     this.articleEditor = new Editor({
       content:'',
       history:true,
@@ -217,18 +234,20 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
 
       ]
     })
-    if(this._previewService.getData()){
-      const previewInfo = this._previewService.getData()
-      this.articleTitle = previewInfo.articleTitle
-      this.articleSubtitle = previewInfo.articleSubtitle
-      this.editorService.setHtmlContent(this.articleEditor,previewInfo.html)
-      this.articleContentHtml = previewInfo.html
-      this.headingIdInformations = previewInfo.headingIDS
+    const savedArticleData = this._previewService.getData()
+    if(savedArticleData){
+      this.articleTitle = savedArticleData.articleInfo.title
+      this.articleSubtitle = savedArticleData.articleInfo.subTitle
+      this.editorService.setHtmlContent(this.articleEditor,savedArticleData.articleInfo.html)
+      this.articleContentHtml = savedArticleData.articleInfo.html
+      this.headingIdInformations = savedArticleData.articleInfo.headingIDS
       this.selectedCoverArticleImage = {
-        file:this._previewService.getCoverArticleImageFile(),
-        sizeInMB:this.staticMethods.getFileSize('mb',this._previewService.getCoverArticleImageFile().size),
+        file:savedArticleData.coverInfo.file,
+        sizeInMB:this.staticMethods.getFileSize('mb',savedArticleData.coverInfo.file.size),
       }
-      this.images = this._previewService.getArticleImages() ?? [];
+      console.log('selectedCoverArticleImage:',this.selectedCoverArticleImage)
+      this.images = savedArticleData.articleInfo.images ?? [];
+      console.log('this.images on init:',this.images,this.selectedCoverArticleImage)
     }
   }
 
@@ -304,63 +323,78 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     const { selection } = state;
     return selection instanceof TextSelection && !selection.empty;
   }
-  publishArticle(){
-    const content = this.editorService.getEditorHtml(this.articleEditor)
-    if(!this.articleTitle || !this.selectedCoverArticleImage || this.isEditorEmpty(content)){
-      this.notification.warning({warningDescription:'blogCreate.missedRequiredField'})
-    }else{
-      this.images = this.images.filter(img => {
-        const stillExists = content.includes(img.url);
-        if (!stillExists) {
-          URL.revokeObjectURL(img.url);
-        }
-        return stillExists;
-      });
-      const requestBody = {
-        title:this.articleTitle,
-        ...(this.articleSubtitle && {
-          subtitle:this.articleSubtitle
-        }),
-        content:customSerializer.serialize(this.articleEditor.view.state.doc),
-        images:this._previewService.getArticleImagesInFile(this.images),
-        cover:this.selectedCoverArticleImage.file
-      }
-      console.log('requestBody:',requestBody)
-      this._apiUrlService.blog.createNewBlogPost(requestBody).subscribe({
-        next: (result) => {
-          console.log(result)
-        }
-      })
+  publishArticle() {
+    this.isCreateBlogPageLoading = true
+    const content = this.editorService.getEditorHtml(this.articleEditor);
+
+    if (!this.articleTitle || !this.selectedCoverArticleImage || this.isEditorEmpty(content)) {
+      this.notification.warning({ warningDescription: 'blogCreate.missedRequiredField' });
+      return;
     }
+    this.images = this.images.filter(img => {
+      const stillExists = content.includes(img.url);
+      if (!stillExists) {
+        URL.revokeObjectURL(img.url);
+      }
+      return stillExists;
+    });
+    const formData = new FormData();
+    formData.append('title', this.articleTitle);
+    if (this.articleSubtitle) {
+      formData.append('subtitle', this.articleSubtitle);
+    }
+    formData.append('content', customSerializer.serialize(this.articleEditor.view.state.doc));
+    this.images.forEach((img, index) => {
+      formData.append('images', img.file, img.file.name);
+    });
+    formData.append('cover', this.selectedCoverArticleImage.file, this.selectedCoverArticleImage.file.name);
+
+    this._apiUrlService.blog.createNewBlogPost(formData).subscribe({
+      next: (res) => {
+        if(res.code === 'SUCCESS'){
+          this.notification.success({errorDescription:'blogCreate.successPostCreation'})
+        }
+        this.isCreateBlogPageLoading = false
+        this.staticMethods.saveNavigate('/blog-catalog')
+      },error:(err) => {
+        if(err.error.code === 'ADD_PERMISSION_DENIED'){
+          this.notification.errorNotif({errorDescription:'blogCreate.err.youDontHaveAccessToCreateBlogPost'})
+        }
+        this.isCreateBlogPageLoading = false
+      }
+    });
   }
   isEditorEmpty(value: string): boolean {
     if (!value) return true;
     const text = value.replace(/<[^>]*>/g, '').trim();
     return text.length === 0;
   }
-  previewArticle(){
+  async previewArticle(){
     if(!this.selectedCoverArticleImage){
       this.notification.warning({warningDescription:'blogCreate.coverArticleNotChosen'})
       return
     }
-    const state = this.articleEditor.view.state;
+    this.isCreateBlogPageLoading = true
     const content = this.editorService.getEditorHtml(this.articleEditor)
-    console.log('content html:',content)
     this.headingIdInformations = this.headingIdInformations.filter(h => {
       return content.includes(`id="${h.headingId}"`);
     });
-    this._previewService.setData({
-      fileInfo:{
-        fileName:this.selectedCoverArticleImage.file.name
+    const previewData: createBlogData = {
+      articleInfo: {
+        title: this.articleTitle,
+        subTitle: this.articleSubtitle,
+        headingIDS: this.headingIdInformations,
+        html: this.editorService.getEditorHtml(this.articleEditor),
+        images: this.images
       },
-      html:this.editorService.getEditorHtml(this.articleEditor),
-      articleTitle:this.articleTitle,
-      articleSubtitle:this.articleSubtitle,
-      headingIDS:this.headingIdInformations
-    })
-    this._previewService.setImage('cover',this.selectedCoverArticleImage.file)
-    console.log('this.images):',this.images)
-    this._previewService.setImage('blog_images',this.images)
+      coverInfo: {
+        file: this.selectedCoverArticleImage.file,
+        url: await this._previewService.getDataUrl(this.selectedCoverArticleImage.file),
+        fileName: this.selectedCoverArticleImage.file.name
+      }
+    };
+    this._previewService.setData(previewData)
+    this.isCreateBlogPageLoading = false
     this.staticMethods.saveNavigate('/blog/preview')
   }
   chooseCoverImage(){

@@ -11,22 +11,9 @@ import {ContainerWithLoaderComponent} from '../../../components/container-with-l
 import {NotificationService} from '../../../components/notification/notification.service';
 import {NgxEditorComponent} from 'ngx-editor';
 import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
+import {createBlogData, EditorImage} from '../blog-create/blog-create.component';
 
 type modeTypes = 'preview' | 'readArticle'
-interface previewArticle{
-  html:string,
-  articleSubtitle:string,
-  articleTitle:string,
-  coverArticle:{
-    file:File,
-    sizeInMB:number
-  },
-  headingIDS:{
-    headingId:string,
-    headingText:string,
-    uuid:string
-  }[]
-}
 @Component({
   selector: 'app-blog',
   imports: [
@@ -40,16 +27,14 @@ interface previewArticle{
   styleUrl: './blog.component.css'
 })
 export class BlogComponent implements OnInit{
-  mode!:string;
-  previewArticleInfo!:previewArticle;
-  previewCoverArticle!:string
+  mode!:modeTypes | string;
+  previewArticleInfo!:createBlogData;
+  previewCoverArticle!:EditorImage
   userInfo!:userProfileInterface
-  headingInfo:any
   isLoadingPage = false
   safeArticleHtml!: SafeHtml;
   constructor(private route: ActivatedRoute,
               private _previewService: PreviewService,
-              private _tokenService:TokenService,
               private _apiUrlsService:ApiUrlsService,
               private _staticMethodService:StaticMethodsService,
               private notification:NotificationService,
@@ -59,16 +44,19 @@ export class BlogComponent implements OnInit{
   ngOnInit(): void {
     this.isLoadingPage = true;
     this.route.paramMap.subscribe(params => {
-      this.mode = params.get('mode') || '';
+      this.mode = params.get('mode') || 'readArticle';
       if (this.mode === 'preview') {
-        this.previewArticleInfo = this._previewService.getData();
-        this.previewCoverArticle = this._previewService.getImage() ?? '';
-        this.safeArticleHtml = this.sanitizer.bypassSecurityTrustHtml(
-          this.previewArticleInfo.html
-        );
-        if(!this.previewArticleInfo){
-          this.notification.errorNotif({})
-          this._staticMethodService.saveNavigate('/blog-create/preview')
+        const createBlogData = this._previewService.getData()
+        if(createBlogData){
+          this.previewArticleInfo = createBlogData;
+          this.previewCoverArticle = createBlogData.coverInfo;
+          this.safeArticleHtml = this.sanitizer.bypassSecurityTrustHtml(
+            createBlogData.articleInfo.html
+          );
+          if(!this.previewArticleInfo){
+            this.notification.errorNotif({})
+            this._staticMethodService.saveNavigate('/blog-create/preview')
+          }
         }
         // Получаем профиль пользователя
         this._apiUrlsService.profileApi.getUserOwnProfile().subscribe({
@@ -77,7 +65,7 @@ export class BlogComponent implements OnInit{
 
             // Ждём, пока все изображения загрузятся
             const images: string[] = [
-              this.previewCoverArticle,
+              this.previewCoverArticle.url,
               this.userInfo.picture
             ].filter((url): url is string => !!url);
             this.waitForImages(images).then(() => {

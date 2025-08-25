@@ -1,21 +1,21 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faPaperPlane} from '@fortawesome/free-solid-svg-icons';
 import {NgForOf} from '@angular/common';
 import {MatSelect} from '@angular/material/select';
 import {MatOptionModule} from '@angular/material/core';
-import {MatInput, MatInputModule, MatLabel} from '@angular/material/input';
+import {MatInputModule, MatLabel} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
-import {adminConstants, catalogConstants} from '../../../constants';
+import {adminConstants} from '../../../constants';
 import {ComingSoonWrapperComponent} from '../../../components/coming-soon-wrapper/coming-soon-wrapper.component';
 import {TableComponent} from '../../../components/table/table.component';
 import {columnInterface} from '../../../components/table/tableComponentInfoInterface';
 import {
-  MatDatepicker,
   MatDatepickerInput,
   MatDatepickerModule,
   MatDatepickerToggle
 } from '@angular/material/datepicker';
+import {ApiUrlsService} from '../../../services/api-urls.service';
 type ColumnCode = 'fio' | 'role' | 'status' | 'registration_date';
 type TableRow = Record<ColumnCode, string>;
 
@@ -41,7 +41,7 @@ type TableRow = Record<ColumnCode, string>;
   templateUrl: './manage-users.component.html',
   styleUrl: './manage-users.component.css'
 })
-export class ManageUsersComponent {
+export class ManageUsersComponent implements OnInit{
   filterItems = adminConstants.filterItems
   tableColumns:columnInterface[] = [
     {
@@ -68,6 +68,12 @@ export class ManageUsersComponent {
       columnCode:'registration_date',
       label:'Дата регистраций',
       needData:true
+    },
+    {
+      columnCode:'actions',
+      label:'Действия',
+      needData:false,
+      buttonTypes:['edit']
     },
   ]
   tableData:TableRow[] = [
@@ -103,6 +109,10 @@ export class ManageUsersComponent {
     }
   ]
 
+  constructor(private _apiUrlService:ApiUrlsService) {
+  }
+
+  ngOnInit() {}
 
   protected readonly faPaperPlane = faPaperPlane;
 }
