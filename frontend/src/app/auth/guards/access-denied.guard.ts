@@ -7,7 +7,7 @@ export const accessDeniedGuard: CanActivateFn = () => {
   const staticMethods = inject(StaticMethodsService);
   const router = inject(Router);
 
-  if (staticMethods.isAccessDeniedAllowed()) {
+  if (staticMethods.isPagesAllowed('access-denied')) {
     return true;
   }
 

@@ -5,6 +5,7 @@ import {NoAuthGuard} from './auth/guards/noAuth.guard';
 import {AuthGuard} from './auth/guards/auth.guard';
 import {AccessDeniedComponent} from './pages/access-denied/access-denied.component';
 import {accessDeniedGuard} from './auth/guards/access-denied.guard';
+import {blogPageGuard} from './auth/guards/blogPage.guard';
 
 
 export const routes: Routes = [
@@ -33,7 +34,7 @@ export const routes: Routes = [
             {path: '', loadComponent : () => import('./pages/home/home.component').then((m) => m.HomeComponent)},
             {path: 'help',loadComponent : () => import('./pages/help/help.component').then((m) => m.HelpComponent)},
             {path: 'blog-catalog', loadComponent : () => import('./pages/blog/blog-catalog.component').then((m) => m.BlogCatalogComponent)},
-            {path: 'blog/:mode', loadComponent : () => import('./pages/blog/blog/blog.component').then((m) => m.BlogComponent)},
+            {path: 'blog/:mode', loadComponent : () => import('./pages/blog/blog/blog.component').then((m) => m.BlogComponent),canActivate:[blogPageGuard]},
             {path: 'contact-us', loadComponent : () => import('./pages/contact-us/contact-us.component').then((m) => m.ContactUsComponent)},
     ],
 

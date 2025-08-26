@@ -15,6 +15,7 @@ export class StaticMethodsService {
     'jpg': [0xFF, 0xD8, 0xFF],
   };
   private allowAccessDenied = false;
+  private allowBlogPage = false;
 
   constructor(private _router:Router,
               private _activatedRoute: ActivatedRoute,
@@ -90,6 +91,9 @@ export class StaticMethodsService {
     if (url === '/access-denied') {
       this.allowAccessDenied = true;
     }
+    if (['/blog/preview','/blog/readArticle'].includes(url)) {
+      this.allowBlogPage = true;
+    }
     this.zone.run(() => {
       if (this.isSafeInternalUrl(url)) {
         this._router.navigate([url]).then(() => {
@@ -102,9 +106,10 @@ export class StaticMethodsService {
 
   }
 
-  isAccessDeniedAllowed(): boolean {
-    return this.allowAccessDenied;
+  isPagesAllowed(pageType:'access-denied' | 'blogPage'): boolean {
+    return pageType === 'access-denied' ? this.allowAccessDenied : this.allowBlogPage;
   }
+
 
   checkIfOneFormat(file: File, format: AllowedFileFormats): Promise<boolean> {
     return new Promise((resolve, reject) => {
