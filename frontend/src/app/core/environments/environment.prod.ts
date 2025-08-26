@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://starthub.kz/',
+  apiUrl: 'http://starthub.kz/',
   locales: ['kk', 'ru', 'en'],
   defaultLocale: 'ru',
   debug:false,
