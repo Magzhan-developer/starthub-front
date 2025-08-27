@@ -377,7 +377,7 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     this._apiUrlService.blog.createNewBlogPost(formData).subscribe({
       next: (res) => {
         if(res.code === 'SUCCESS'){
-          this.notification.success({errorDescription:'blogCreate.successPostCreation'})
+          this.notification.success({successDescription:'blogCreate.successPostCreation'})
         }
         this.isCreateBlogPageLoading = false
         this.staticMethods.saveNavigate('/blog-catalog')
