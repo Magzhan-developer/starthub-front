@@ -30,9 +30,13 @@ export class PreviewService {
         const reader = new FileReader();
         reader.onload = () => {
           img.url = reader.result as string;
-          img.fileName = img.file.name;
+          if(img.file){
+            img.fileName = img.file.name;
+          }
         };
-        reader.readAsDataURL(img.file);
+        if(img.file){
+          reader.readAsDataURL(img.file);
+        }
       });
       if (this.data) {
         this.data.articleInfo.images = fileOrImages;

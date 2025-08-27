@@ -1,11 +1,11 @@
 <div class="sideBar" [class.open]="isBurgerMenuOpened">
   <div class="userInfoContainerSidebar" *ngIf="isUserAuthorized">
     <div class="fileCircle">
-      <img [src]="userInfo.picture" alt="preview" class="avatar-preview" />
+      <img [src]="userInfo?.picture" alt="preview" class="avatar-preview" />
     </div>
     <div class="userInfo">
-      <span id="sidebarInfoUserName">{{userInfo.first_name === 'default first name' || userInfo.last_name === 'default last name' ? 'ФИО отсутствует' : userInfo.first_name + ' ' + userInfo.last_name}}</span>
-      <span id="sidebarInfoEmail">{{userInfo.email}}</span>
+      <span id="sidebarInfoUserName">{{userInfo?.first_name === 'default first name' || userInfo?.last_name === 'default last name' ? 'ФИО отсутствует' : userInfo?.first_name + ' ' + userInfo?.last_name}}</span>
+      <span id="sidebarInfoEmail">{{userInfo?.email}}</span>
     </div>
   </div>
 

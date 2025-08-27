@@ -132,21 +132,22 @@ export interface createBlogData{
     subTitle:string,
     headingIDS:headingInfo[],
     html:string,
-    images:EditorImage[]
+    images:EditorImage[],
+    published_at?:string
   },
   coverInfo:EditorImage,
 }
 
-interface headingInfo{
+export interface headingInfo{
   headingId:string,
   headingText:string,
-  uuid:string
+  uuid?:string
 }
 
 export interface EditorImage {
-  file: File;
+  file?: File;
   url: string;
-  fileName:string
+  fileName?:string
 }
 
 @Component({
@@ -241,9 +242,11 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
       this.editorService.setHtmlContent(this.articleEditor,savedArticleData.articleInfo.html)
       this.articleContentHtml = savedArticleData.articleInfo.html
       this.headingIdInformations = savedArticleData.articleInfo.headingIDS
-      this.selectedCoverArticleImage = {
-        file:savedArticleData.coverInfo.file,
-        sizeInMB:this.staticMethods.getFileSize('mb',savedArticleData.coverInfo.file.size),
+      if(savedArticleData.coverInfo.file){
+        this.selectedCoverArticleImage = {
+          file:savedArticleData.coverInfo.file,
+          sizeInMB:this.staticMethods.getFileSize('mb',savedArticleData.coverInfo.file.size),
+        }
       }
       console.log('selectedCoverArticleImage:',this.selectedCoverArticleImage)
       this.images = savedArticleData.articleInfo.images ?? [];
@@ -324,13 +327,14 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     return selection instanceof TextSelection && !selection.empty;
   }
   publishArticle() {
-    this.isCreateBlogPageLoading = true
     const content = this.editorService.getEditorHtml(this.articleEditor);
 
     if (!this.articleTitle || !this.selectedCoverArticleImage || this.isEditorEmpty(content)) {
       this.notification.warning({ warningDescription: 'blogCreate.missedRequiredField' });
       return;
     }
+    this.isCreateBlogPageLoading = true
+
     this.images = this.images.filter(img => {
       const stillExists = content.includes(img.url);
       if (!stillExists) {
@@ -345,7 +349,9 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     }
     formData.append('content', customSerializer.serialize(this.articleEditor.view.state.doc));
     this.images.forEach((img, index) => {
-      formData.append('images', img.file, img.file.name);
+      if(img.file){
+        formData.append('images', img.file, img.file.name);
+      }
     });
     formData.append('cover', this.selectedCoverArticleImage.file, this.selectedCoverArticleImage.file.name);
 

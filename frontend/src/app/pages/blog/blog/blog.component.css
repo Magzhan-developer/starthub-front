@@ -4,8 +4,9 @@
   color: white;
   padding: 2rem;
   font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
 }
-::ng-deep p.is-heading {
+::ng-deep p.heading {
   font-weight: bold;
   font-size: clamp(1.8rem,2vw,2.4rem);
 }
@@ -80,3 +81,17 @@ ol > li{
     color: white;
   }
 }
+
+.actionBtns{
+  display: flex;
+  gap: 1rem;
+  align-self: flex-end;
+
+  button{
+    padding: 12px 15px;
+    font-size: clamp(1.3rem,1.4vw,1.6rem);
+    color: white;
+    border-radius: 12px;
+  }
+}
+

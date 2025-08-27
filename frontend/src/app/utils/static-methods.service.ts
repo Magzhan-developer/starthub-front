@@ -87,7 +87,7 @@ export class StaticMethodsService {
     return allowedDomains.some(domain => url.startsWith(domain));
   }
 
-  saveNavigate(url:string,body?:any){
+  saveNavigate(url:string,data?:any){
     if (url === '/access-denied') {
       this.allowAccessDenied = true;
     }
@@ -96,7 +96,7 @@ export class StaticMethodsService {
     }
     this.zone.run(() => {
       if (this.isSafeInternalUrl(url)) {
-        this._router.navigate([url]).then(() => {
+        this._router.navigate([url],{state:data}).then(() => {
           this.allowAccessDenied = false;
         });
       } else if (this.isSafeExternalUrl(url)) {

@@ -18,6 +18,10 @@ import { Article } from "../../interfaces/article";
 import { ArticleCardComponent } from "../../components/article-card/article-card.component";
 import { CarouselComponent } from "../../components/carousel/carousel.component";
 import { ComingSoonWrapperComponent } from "../../components/coming-soon-wrapper/coming-soon-wrapper.component";
+import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
+import {HttpParams} from '@angular/common/http';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faArrowLeft, faArrowRight} from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: "app-blog",
@@ -41,154 +45,25 @@ import { ComingSoonWrapperComponent } from "../../components/coming-soon-wrapper
     BlogCardComponent,
     ArticleCardComponent,
     ComingSoonWrapperComponent,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatDatepicker,
+    FaIconComponent,
   ],
 })
 export class BlogCatalogComponent implements OnInit {
   @ViewChild("carouselTrack") carouselTrack!: ElementRef<HTMLDivElement>;
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
+  basicFilter = {
+    limit:10
+  }
   carouselSlides: any;
   currentSlideIndex: any;
 
   constructor(private apiUrlsService: ApiUrlsService) {}
 
-  articles: Article[] = [
-    {
-      id: 1,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 2,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 3,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 4,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 5,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 6,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 7,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 8,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 9,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 10,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 11,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 12,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 13,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 14,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-    {
-      id: 15,
-      title: "Определён первый получатель Digital Nomad Visa",
-      date: new Date("2025-07-1T10:00:00"),
-      author: "Даулет Серикбаева",
-      comments: 0,
-      likes: 7,
-      isLiked: false,
-    },
-  ];
+  articles: Article[] = [];
 
   topArticles = [
     {
@@ -284,14 +159,20 @@ export class BlogCatalogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.apiUrlsService.getNews().subscribe({
+    let params = new HttpParams();
+    (Object.keys(this.basicFilter) as (keyof typeof this.basicFilter)[]).forEach((key) => {
+      const value = this.basicFilter[key];
+      if (value !== null && value !== undefined && value) {
+        params = params.set(key as string, value);
+      }
+    });
+    this.apiUrlsService.blog.getNews(params).subscribe({
       next: (data) => {
         this.articles = data;
         console.log("articles", this.articles);
       },
       error: (error) => {
         console.error("Ошибка при загрузке статей:", error);
-        // Здесь можно добавить обработку ошибки, например, показать уведомление пользователю
       },
     });
   }
@@ -388,4 +269,6 @@ export class BlogCatalogComponent implements OnInit {
       image: "assets/images/blog/author4.jpg",
     },
   ];
+  protected readonly faArrowLeft = faArrowLeft;
+  protected readonly faArrowRight = faArrowRight;
 }

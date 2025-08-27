@@ -9,6 +9,7 @@ import {ServiceCommonConstants} from './service-common.constants';
 import {TokenService} from './token-service';
 import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
+import {Article, blogEntity} from '../interfaces/article';
 
 export interface userProfileInterface {
   email:string,
@@ -105,6 +106,9 @@ export class ApiUrlsService {
     },
     getUserProjects:(params:HttpParams) => {
       return this._httpClient.get<projectInfo[]>(`${this.PROJECT_URL}me`,{headers: this.getBasicHeader(),params})
+    },
+    getUserProfileById:(userId:number) => {
+      return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}${userId}`,{headers: this.getBasicHeader()})
     }
   }
 
@@ -144,6 +148,15 @@ export class ApiUrlsService {
   blog = {
     createNewBlogPost:(body:any) => {
       return this._httpClient.post<baseAuthResponseInterface>(`${this.BASIC_URL}news/`, body,{headers:this.getBasicHeader()})
+    },
+    getNews:(params:HttpParams) => {
+      return this._httpClient.get<Article[]>(`${this.BASIC_URL}news/`, {headers:this.getBasicHeader(),params})
+    },
+    getBlogById:(blogId:number) => {
+      return this._httpClient.get<blogEntity>(`${this.BASIC_URL}news/${blogId}`, {headers:this.getBasicHeader()})
+    },
+    deleteNews:(blogId:number) => {
+      return this._httpClient.delete<baseAuthResponseInterface>(`${this.BASIC_URL}news/${blogId}`, {headers:this.getBasicHeader()})
     }
   }
 
@@ -154,9 +167,5 @@ export class ApiUrlsService {
     updateUserRole:(userId:number,roleData:{add_role?:string,remove_role?:string}) => {
       return this._httpClient.patch<baseAuthResponseInterface>(`${this.BASIC_URL}admin/users/${userId}`, roleData,{headers:this.getBasicHeader()})
     }
-  }
-
-  getNews(): Observable<any> {
-    return this._httpClient.get<any>(`${this.BASIC_URL}blog/get_news`);
   }
 }

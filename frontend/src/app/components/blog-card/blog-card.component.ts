@@ -8,6 +8,9 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatTabsModule } from "@angular/material/tabs";
 import { MatCardModule } from "@angular/material/card";
 import { MatListModule } from "@angular/material/list";
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {faArrowLeft, faArrowRight} from '@fortawesome/free-solid-svg-icons';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 
 @Component({
   selector: "app-blog-card",
@@ -21,16 +24,26 @@ import { MatListModule } from "@angular/material/list";
     MatTabsModule,
     MatCardModule,
     MatListModule,
+    FaIconComponent,
   ],
   templateUrl: "./blog-card.component.html",
   styleUrl: "./blog-card.component.css",
 })
 export class BlogCardComponent {
-  @Input()
-  article!: Article;
+  @Input() article!: Article;
   @Output() likeClicked = new EventEmitter<string>();
+
+  constructor(private staticMethods:StaticMethodsService) {
+  }
+
+  goToTheBlogPage(){
+    this.staticMethods.saveNavigate('/blog/readArticle', {articleBlogData:this.article})
+  }
 
   toggleLike() {
     this.likeClicked.emit(this.article.id.toString());
   }
+
+  protected readonly faArrowLeft = faArrowLeft;
+  protected readonly faArrowRight = faArrowRight;
 }

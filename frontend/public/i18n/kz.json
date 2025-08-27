@@ -379,6 +379,11 @@
     "err.youDontHaveAccessToCreateBlogPost" : "Сізде пост жасауға жеткілікті құқық жоқ"
   },
 
+  "blogTranslates": {
+    "newsSuccessfullyDeleted": "Пост cәтті жойылды!",
+    "newsDeleteError": "Посты жою кезінде қателік орын алды!"
+  },
+
   "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",
   "projectAlreadyInFavourites": "Жоба бұрыннан сіздің Таңдаулыларыңызға қосылған!",
   "successAddToFavourites": "Жоба сәтті Таңдаулыларға қосылды!",

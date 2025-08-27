@@ -1,4 +1,3 @@
-<app-coming-soon-wrapper>
   <div class="blog-container">
     <div class="glow"></div>
     <div class="blog-wrapper">
@@ -14,27 +13,29 @@
           <input type="text" placeholder="Поиск по новостям …" />
         </div>
 
-        <div class="date-filter">
-          <label class="date-label">Фильтр по дате</label>
-          <div class="date-inputs">
-            <input type="date" placeholder="дд/мм/гггг" />
-            <input type="date" placeholder="дд/мм/гггг" />
-          </div>
-        </div>
-      </div>
-
-      <div class="categories">
-        <button class="category-btn active">Все</button>
-        <button class="category-btn">Спорт</button>
-        <button class="category-btn">IT</button>
-        <button class="category-btn">Культура</button>
-        <button class="category-btn">Кино</button>
+<!--        <fieldset class="date-filter">-->
+<!--          <legend class="date-label">Фильтр по дате</legend>-->
+<!--          <div class="date-inputs">-->
+<!--            <mat-form-field>-->
+<!--              <mat-label>Начало даты</mat-label>-->
+<!--              <input matInput [matDatepicker]="picker">-->
+<!--              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>-->
+<!--              <mat-datepicker #picker></mat-datepicker>-->
+<!--            </mat-form-field>-->
+<!--            <mat-form-field>-->
+<!--              <mat-label>Конец даты</mat-label>-->
+<!--              <input matInput [matDatepicker]="picker">-->
+<!--              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>-->
+<!--              <mat-datepicker #picker></mat-datepicker>-->
+<!--            </mat-form-field>-->
+<!--          </div>-->
+<!--        </fieldset>-->
       </div>
 
       <!-- Список статей -->
       <section class="articles-section">
         <div class="container">
-          <div class="blogs-grid">
+          <div class="blogs-grid" *ngIf="paginatedNews.length > 0">
             <app-blog-card
               *ngFor="let item of paginatedNews"
               [article]="item"
@@ -43,20 +44,19 @@
             </app-blog-card>
           </div>
 
-          <div class="pagination">
+          <div class="pagination" *ngIf="paginatedNews.length > 0;else noNewsFound">
             <button
               (click)="changePage(currentPage - 1)"
               [disabled]="currentPage === 1"
-              class="page-btn"
             >
-              «
+              <fa-icon [icon]="faArrowLeft" size="2x"></fa-icon>
             </button>
 
             <button
               *ngFor="let page of [].constructor(totalPages); let i = index"
               (click)="changePage(i + 1)"
               [class.active]="currentPage === i + 1"
-              class="page-btn"
+              class="paginationIndexFS"
             >
               {{ i + 1 }}
             </button>
@@ -64,44 +64,14 @@
             <button
               (click)="changePage(currentPage + 1)"
               [disabled]="currentPage === totalPages"
-              class="page-btn"
             >
-              »
+              <fa-icon [icon]="faArrowRight" size="2x"></fa-icon>
             </button>
           </div>
-        </div>
-      </section>
 
-      <!-- Подписка на обновления -->
-      <section class="newsletter-section">
-        <div class="container">
-          <div class="content-wrapper">
-            <h3 id="heading-h3">
-              Будьте в курсе лучших проектов каждую неделю
-            </h3>
-            <p id="desc-p" class="newsletter-description">
-              Мы присылаем подборку самых интересных краудфандинг-кампаний,
-              кейсы и советы по запуску — всё это в одной рассылке.
-            </p>
-            <form class="newsletter-form">
-              <input
-                id="email-input"
-                type="email"
-                class="email-input"
-                placeholder="Ваш email адрес..."
-              />
-              <button id="subscribe-btn" class="mat-raised-button">
-                Подписаться
-              </button>
-            </form>
-          </div>
-          <div class="img-wrapper">
-            <img
-              src="assets/images/blog/newsletter.png"
-              alt="Placeholder Image"
-              class="placeholder-image"
-            />
-          </div>
+          <ng-template #noNewsFound>
+            <span class="noNewsFound">{{'Посты не нашлись'}}</span>
+          </ng-template>
         </div>
       </section>
 
@@ -152,4 +122,3 @@
       </section>
     </div>
   </div>
-</app-coming-soon-wrapper>

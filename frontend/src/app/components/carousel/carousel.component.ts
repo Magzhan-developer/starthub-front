@@ -6,6 +6,7 @@ import { Component, ElementRef, HostListener, ViewChild } from "@angular/core";
   imports: [CommonModule],
   templateUrl: "./carousel.component.html",
   styleUrl: "./carousel.component.css",
+  standalone: true
 })
 export class CarouselComponent {
   onImageError($event: ErrorEvent, arg1: any) {

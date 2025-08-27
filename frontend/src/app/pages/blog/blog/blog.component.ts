@@ -1,26 +1,34 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {PreviewService} from '../blog-create/preview.service';
-import {TokenService} from '../../../services/token-service';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faArrowLeft} from '@fortawesome/free-solid-svg-icons';
 import {ApiUrlsService, userProfileInterface} from '../../../services/api-urls.service';
 import {StaticMethodsService} from '../../../utils/static-methods.service';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
 import {ContainerWithLoaderComponent} from '../../../components/container-with-loader/container-with-loader.component';
 import {NotificationService} from '../../../components/notification/notification.service';
 import {NgxEditorComponent} from 'ngx-editor';
 import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
-import {createBlogData, EditorImage} from '../blog-create/blog-create.component';
+import {createBlogData, EditorImage, headingInfo} from '../blog-create/blog-create.component';
+import {marked} from 'marked';
+import {blogEntity} from '../../../interfaces/article';
+
+interface ArticleImage{
+  image_name:string,
+  image_url:string,
+}
 
 type modeTypes = 'preview' | 'readArticle'
+
 @Component({
   selector: 'app-blog',
   imports: [
     FaIconComponent,
     NgForOf,
     ContainerWithLoaderComponent,
-    NgxEditorComponent
+    NgxEditorComponent,
+    NgIf
   ],
   standalone:true,
   templateUrl: './blog.component.html',
@@ -28,49 +36,49 @@ type modeTypes = 'preview' | 'readArticle'
 })
 export class BlogComponent implements OnInit{
   mode!:modeTypes | string;
-  previewArticleInfo!:createBlogData;
-  previewCoverArticle!:EditorImage
+  articleData!:createBlogData;
   userInfo!:userProfileInterface
   isLoadingPage = false
   safeArticleHtml!: SafeHtml;
+  newsRawValue!:blogEntity
   constructor(private route: ActivatedRoute,
               private _previewService: PreviewService,
               private _apiUrlsService:ApiUrlsService,
               private _staticMethodService:StaticMethodsService,
               private notification:NotificationService,
-              private sanitizer: DomSanitizer) {
+              private sanitizer: DomSanitizer,
+              private router:Router) {
   }
 
   ngOnInit(): void {
     this.isLoadingPage = true;
+
     this.route.paramMap.subscribe(params => {
       this.mode = params.get('mode') || 'readArticle';
       if (this.mode === 'preview') {
         const createBlogData = this._previewService.getData()
         if(createBlogData){
-          this.previewArticleInfo = createBlogData;
-          this.previewCoverArticle = createBlogData.coverInfo;
+          this.articleData = createBlogData;
           this.safeArticleHtml = this.sanitizer.bypassSecurityTrustHtml(
             createBlogData.articleInfo.html
           );
-          if(!this.previewArticleInfo){
+          if(!this.articleData){
             this.notification.errorNotif({})
             this._staticMethodService.saveNavigate('/blog-create/preview')
           }
         }
-        // Получаем профиль пользователя
+
         this._apiUrlsService.profileApi.getUserOwnProfile().subscribe({
           next: (res) => {
             this.userInfo = res;
-
-            // Ждём, пока все изображения загрузятся
             const images: string[] = [
-              this.previewCoverArticle.url,
+              this.articleData.coverInfo.url,
               this.userInfo.picture
             ].filter((url): url is string => !!url);
             this.waitForImages(images).then(() => {
-              this.isLoadingPage = false; // скрываем лоадер только когда всё загружено
+              this.isLoadingPage = false;
             });
+            this.isLoadingPage = false;
           },
           error: (err) => {
             console.error(err);
@@ -79,12 +87,108 @@ export class BlogComponent implements OnInit{
             this.isLoadingPage = false;
           }
         });
-      } else {
-        this.isLoadingPage = false;
+      }
+      else {
+        const nav = this.router.getCurrentNavigation();
+        const stateData = nav?.extras?.state ?? history.state;
+        this._apiUrlsService.blog.getBlogById(stateData.articleBlogData.id).subscribe({
+          next: (res) => {
+            this._apiUrlsService.profileApi.getUserProfileById(res.author_id).subscribe({
+              next:userInfoResponse => {
+                this.userInfo = userInfoResponse;
+              }
+            })
+            this.newsRawValue = res
+            this.articleData = {
+              articleInfo: {
+                title: res.title,
+                subTitle: res.subtitle,
+                published_at:this.formatDateOrTimeAgo(res.published_at),
+                html:this.sanitizer.bypassSecurityTrustHtml(this.cleanHeadings(this.fixImageUrls(res.content, res.images))),
+                headingIDS:this.extractHeadingsFromMarkdown(res.content)
+              },
+              coverInfo: { url: res.cover }
+            } as createBlogData;
+
+            this.isLoadingPage = false;
+
+            console.log('articleData:',this.articleData)
+
+          },
+          error:(err) => {
+            this.notification.errorNotif({})
+            this._staticMethodService.saveNavigate('/blog-catalog')
+            this.isLoadingPage = false;
+          }
+        })
       }
     });
   }
 
+
+  fixImageUrls(content: string, images: ArticleImage[]): string {
+    let fixedHtml = marked.parse(content) as string;
+
+    images.forEach(img => {
+      const regex = new RegExp(`src=["']${img.image_name}["']`, 'g');
+      fixedHtml = fixedHtml.replace(regex, `src="${img.image_url}"`);
+    });
+
+    return fixedHtml;
+  }
+
+  cleanHeadings(html: string): string {
+    return html.replace( /<(p|h[1-6])([^>]*)>(.*?)\s*\{#([^}]+)\}\s*<\/\1>/g,
+      (match, tag, attrs, innerText,headingId) => {
+        return `<${tag}${attrs} id="${headingId}" class="heading">${innerText.trim()}</${tag}>`;
+      });
+  }
+
+  extractHeadingsFromMarkdown(md: string): headingInfo[] {
+    const regex = /(.*?)\s*\{#([^}]+)\}/g;
+    const headings: headingInfo[] = [];
+    let match;
+    while ((match = regex.exec(md)) !== null) {
+      const text = match[1].trim();
+      const headingId = match[2];
+      headings.push({ headingId, headingText: text });
+    }
+    return headings;
+  }
+
+
+  formatDateOrTimeAgo(dateString: string): string {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMinutes = Math.floor(diffMs / (1000 * 60));
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffDays < 1) {
+      if (diffMinutes < 60) {
+        return `${diffMinutes} минут назад`;
+      } else {
+        return `${diffHours} ${this.declOfNum(diffHours, ['час', 'часа', 'часов'])} назад`;
+      }
+    } else {
+      return date.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+  }
+
+  private declOfNum(n: number, titles: [string, string, string]): string {
+    return titles[
+      n % 10 === 1 && n % 100 !== 11
+        ? 0
+        : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
+          ? 1
+          : 2
+      ];
+  }
 
   private waitForImages(urls: string[]): Promise<void> {
     const promises = urls.map(url => new Promise<void>((resolve) => {
@@ -112,10 +216,28 @@ export class BlogComponent implements OnInit{
     }
   }
 
+  deleteNews(){
+    this.isLoadingPage = true
+    this._apiUrlsService.blog.deleteNews(this.newsRawValue.id).subscribe({
+      next:res => {
+        if(res.code === 'SUCCESS'){
+          this.notification.success({successDescription:'blogTranslates.newsSuccessfullyDeleted'})
+        }
+        this.isLoadingPage = false
+        this._staticMethodService.saveNavigate('/blog-catalog')
+      },
+      error:err => {
+        this.notification.errorNotif({errorDescription:'blogTranslates.newsDeleteError'})
+        this.isLoadingPage = false
+      }
+    })
+  }
 
   back(){
     if(this.mode === 'preview'){
       this._staticMethodService.saveNavigate('/blog-create')
+    }else{
+      this._staticMethodService.saveNavigate('/blog-catalog')
     }
   }
 

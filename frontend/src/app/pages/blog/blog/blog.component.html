@@ -5,27 +5,31 @@
       <span>{{mode === 'preview' ? 'Вернуться к созданию' : 'Назад'}}</span>
     </button>
     <div class="blogTitlesInfo">
-      <span class="blogTitle">{{previewArticleInfo.articleInfo.title}}</span>
-      <span class="blogSubtitle">{{previewArticleInfo.articleInfo.subTitle}}</span>
+      <span class="blogTitle">{{articleData?.articleInfo?.title}}</span>
+      <span class="blogSubtitle">{{articleData?.articleInfo?.subTitle}}</span>
       <div class="dsp-flex gap-1rem ai-center">
-        <img [src]="userInfo.picture" alt="authorImage" class="authorImage">
+        <img [src]="userInfo?.picture" alt="authorImage" class="authorImage">
         <div class="dsp-flex flex-directionColumn gap-5">
-          <span class="authorName">{{userInfo.first_name + ' ' + userInfo.last_name}}</span>
-          <span class="createdTime">{{mode === 'preview' ? 'Только что' : 'надо поставить для mode !== "preview"'}}</span>
+          <span class="authorName">{{userInfo?.first_name + ' ' + userInfo?.last_name}}</span>
+          <span class="createdTime">{{mode === 'preview' ? 'Только что' : articleData?.articleInfo?.published_at}}</span>
         </div>
       </div>
     </div>
     <div class="blogContentContainer">
       <div class="dsp-flex mt-2rem" style="gap: 4rem">
-        <img [src]="previewCoverArticle.url" class="coverArticleImage" alt="">
+        <img [src]="articleData?.coverInfo?.url" class="coverArticleImage" alt="coverArticleImage">
         <div class="headingContainer">
           <span class="headingTitle">{{'Оглавление'}}</span>
           <ol>
-            <li *ngFor="let heading of previewArticleInfo.articleInfo.headingIDS" [id]="'li_item:' + heading.headingId" (click)="navigateByHeading(heading.headingId)">{{heading.headingText}}</li>
+            <li *ngFor="let heading of articleData?.articleInfo?.headingIDS" [id]="'li_item:' + heading.headingId" (click)="navigateByHeading(heading.headingId)">{{heading.headingText}}</li>
           </ol>
         </div>
       </div>
-      <div [innerHTML]="safeArticleHtml" class="safeArticleHtmlWrapper"></div>
+      <div [innerHTML]="articleData?.articleInfo?.html" class="safeArticleHtmlWrapper"></div>
+    </div>
+    <div class="actionBtns" *ngIf="mode === 'readArticle' && newsRawValue.author_id === userInfo.id">
+      <button class="bg-white-blue">{{'Редактировать'}}</button>
+      <button class="bg-red" (click)="deleteNews()">{{'Удалить'}}</button>
     </div>
   </div>
 </app-container-with-loader>

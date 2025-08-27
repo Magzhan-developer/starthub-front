@@ -12,6 +12,6 @@ export const blogPageGuard: CanActivateFn = () => {
   }
 
   console.warn('Попытка ручного перехода на /blog — запрещено');
-  router.navigate(['/']);
+  router.navigate(['/blog-catalog']);
   return false;
 };
