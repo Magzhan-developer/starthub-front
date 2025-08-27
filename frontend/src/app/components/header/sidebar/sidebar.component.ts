@@ -27,8 +27,11 @@ export class SidebarComponent implements OnInit{
   @Input() isBurgerMenuOpened!:boolean
   @Input() isUserAuthorized!:boolean
   userInfo!:userProfileInterface
-  readonly navigationChildren = navigationChildren
-  constructor(private staticMethods: StaticMethodsService,private ApiUrlsService:ApiUrlsService,private notification: NotificationService,private tokenService:TokenService) {
+  navigationChildren = navigationChildren
+  constructor(private staticMethods: StaticMethodsService,
+              private ApiUrlsService:ApiUrlsService,
+              private notification: NotificationService,
+              private tokenService:TokenService) {
   }
 
 
@@ -42,6 +45,13 @@ export class SidebarComponent implements OnInit{
         this.staticMethods.saveNavigate('')
       }
     })
+    const tokenInfo = this.tokenService.decryptToken()
+    if(tokenInfo){
+      console.log('tokenInfo:',tokenInfo)
+      this.navigationChildren = this.navigationChildren.filter(navElem => {
+        return tokenInfo.roles.some(role => navElem.accessableRoles.includes(role))
+      })
+    }
   }
 
   checkForValidInternalUrl(url:string){

@@ -13,6 +13,7 @@ import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 import {createBlogData, EditorImage, headingInfo} from '../blog-create/blog-create.component';
 import {marked} from 'marked';
 import {blogEntity} from '../../../interfaces/article';
+import {tokenInterface, TokenService} from '../../../services/token-service';
 
 interface ArticleImage{
   image_name:string,
@@ -37,17 +38,19 @@ type modeTypes = 'preview' | 'readArticle'
 export class BlogComponent implements OnInit{
   mode!:modeTypes | string;
   articleData!:createBlogData;
-  userInfo!:userProfileInterface
+  authorInfo!:userProfileInterface
   isLoadingPage = false
   safeArticleHtml!: SafeHtml;
-  newsRawValue!:blogEntity
+  currentUserInfo!:tokenInterface | null
+  currentArticleId!:number
   constructor(private route: ActivatedRoute,
               private _previewService: PreviewService,
               private _apiUrlsService:ApiUrlsService,
               private _staticMethodService:StaticMethodsService,
               private notification:NotificationService,
               private sanitizer: DomSanitizer,
-              private router:Router) {
+              private router:Router,
+              private _tokenService:TokenService) {
   }
 
   ngOnInit(): void {
@@ -70,10 +73,10 @@ export class BlogComponent implements OnInit{
 
         this._apiUrlsService.profileApi.getUserOwnProfile().subscribe({
           next: (res) => {
-            this.userInfo = res;
+            this.authorInfo = res;
             const images: string[] = [
               this.articleData.coverInfo.url,
-              this.userInfo.picture
+              this.authorInfo.picture
             ].filter((url): url is string => !!url);
             this.waitForImages(images).then(() => {
               this.isLoadingPage = false;
@@ -90,15 +93,15 @@ export class BlogComponent implements OnInit{
       }
       else {
         const nav = this.router.getCurrentNavigation();
-        const stateData = nav?.extras?.state ?? history.state;
-        this._apiUrlsService.blog.getBlogById(stateData.articleBlogData.id).subscribe({
+        this.currentArticleId = nav?.extras?.state ?? history.state.articleBlogData.id;
+        this.currentUserInfo = this._tokenService.decryptToken()
+        this._apiUrlsService.blog.getBlogById(this.currentArticleId).subscribe({
           next: (res) => {
             this._apiUrlsService.profileApi.getUserProfileById(res.author_id).subscribe({
               next:userInfoResponse => {
-                this.userInfo = userInfoResponse;
+                this.authorInfo = userInfoResponse;
               }
             })
-            this.newsRawValue = res
             this.articleData = {
               articleInfo: {
                 title: res.title,
@@ -111,8 +114,6 @@ export class BlogComponent implements OnInit{
             } as createBlogData;
 
             this.isLoadingPage = false;
-
-            console.log('articleData:',this.articleData)
 
           },
           error:(err) => {
@@ -222,7 +223,7 @@ export class BlogComponent implements OnInit{
 
   deleteNews(){
     this.isLoadingPage = true
-    this._apiUrlsService.blog.deleteNews(this.newsRawValue.id).subscribe({
+    this._apiUrlsService.blog.deleteNews(this.currentArticleId).subscribe({
       next:res => {
         if(res.code === 'SUCCESS'){
           this.notification.success({successDescription:'blogTranslates.newsSuccessfullyDeleted'})
@@ -246,4 +247,5 @@ export class BlogComponent implements OnInit{
   }
 
   protected readonly faArrowLeft = faArrowLeft;
+  protected readonly Number = Number;
 }

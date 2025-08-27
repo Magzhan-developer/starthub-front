@@ -1,6 +1,17 @@
 import { Injectable } from '@angular/core';
 import {BehaviorSubject, Observable} from 'rxjs';
 
+export interface tokenInterface{
+  email: string;
+  exp:number,
+  first_name:string,
+  last_name:string,
+  iat:number,
+  roles:string[],
+  sub:string,
+  type:string,
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -19,7 +30,7 @@ export class TokenService {
   getToken(): string | null {
     return this.tokenSubject.getValue();
   }
-  decryptToken(){
+  decryptToken():tokenInterface | null{
     const token = this.getToken();
     if (!token) return null;
     try {

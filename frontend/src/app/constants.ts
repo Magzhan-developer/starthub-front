@@ -81,70 +81,80 @@ export const navigationChildren = [
     iconPath:'profile.svg',
     translationCode:'sidebarTranslations.profile',
     linkToThePage:'/profile',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     iconPath:'mainPanel.svg',
     translationCode:'sidebarTranslations.mainPanel',
     linkToThePage:'/',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     translationCode:'sidebarTranslations.manageUsers',
     linkToThePage:'/admin/manage-users',
     isFaIcon:true,
-    faIcon:faUsersCog
+    faIcon:faUsersCog,
+    accessableRoles:['admin','super_admin']
   },
   {
     isQuitSystem:false,
     translationCode:'sidebarTranslations.manageProjects',
     linkToThePage:'/admin/manage-projects',
     isFaIcon:true,
-    faIcon:faFolder
+    faIcon:faFolder,
+    accessableRoles:['admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     iconPath:'projects.svg',
     translationCode:'sidebarTranslations.projects',
     linkToThePage:'/catalog',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     translationCode:'sidebarTranslations.blog',
     linkToThePage:'/blog-catalog',
     isFaIcon:true,
-    faIcon:faNewspaper
+    faIcon:faNewspaper,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     translationCode:'sidebarTranslations.blog_create',
     linkToThePage:'/blog-create',
     isFaIcon:true,
-    faIcon:faFolderPlus
+    faIcon:faFolderPlus,
+    accessableRoles:['blogger','admin','super_admin']
   },
   {
     isQuitSystem:false,
     iconPath:'faq.svg',
     translationCode:'sidebarTranslations.faq',
     linkToThePage:'/help',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     iconPath:'contactUs.svg',
     translationCode:'sidebarTranslations.contactUs',
     linkToThePage:'/contact-us',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
   {
     isQuitSystem:false,
     iconPath:'setting.svg',
     translationCode:'sidebarTranslations.settings',
     linkToThePage:'/profile',
-    isFaIcon:false
+    isFaIcon:false,
+    accessableRoles:['user','blogger','admin','moderator','super_admin']
   }
 ]
 
