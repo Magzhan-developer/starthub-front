@@ -33,92 +33,92 @@
       </div>
 
       <!-- Список статей -->
-      <section class="articles-section">
-        <div class="container">
-          <div class="blogs-grid" *ngIf="paginatedNews.length > 0">
-            <app-blog-card
-              *ngFor="let item of paginatedNews"
-              [article]="item"
-              (likeClicked)="onLikeClick($event)"
-            >
-            </app-blog-card>
+      <app-container-with-loader [loading]="isNewsLoading">
+        <section class="articles-section">
+          <div class="container">
+            <div class="blogs-grid" *ngIf="paginatedNews.length > 0">
+              <app-blog-card
+                *ngFor="let item of paginatedNews"
+                [article]="item"
+                (likeClicked)="onLikeClick($event)"
+              >
+              </app-blog-card>
+            </div>
+
+            <div class="pagination" *ngIf="paginatedNews.length > 0;">
+              <button
+                (click)="changePage(currentPage - 1)"
+                [disabled]="currentPage === 1"
+              >
+                <fa-icon [icon]="faArrowLeft" size="2x"></fa-icon>
+              </button>
+
+              <button
+                *ngFor="let page of [].constructor(totalPages); let i = index"
+                (click)="changePage(i + 1)"
+                [class.active]="currentPage === i + 1"
+                class="paginationIndexFS"
+              >
+                {{ i + 1 }}
+              </button>
+
+              <button
+                (click)="changePage(currentPage + 1)"
+                [disabled]="currentPage === totalPages"
+              >
+                <fa-icon [icon]="faArrowRight" size="2x"></fa-icon>
+              </button>
+            </div>
+
+            <span class="noNewsFound" *ngIf="!isNewsLoading && paginatedNews.length === 0">{{'Посты не нашлись'}}</span>
           </div>
-
-          <div class="pagination" *ngIf="paginatedNews.length > 0;else noNewsFound">
-            <button
-              (click)="changePage(currentPage - 1)"
-              [disabled]="currentPage === 1"
-            >
-              <fa-icon [icon]="faArrowLeft" size="2x"></fa-icon>
-            </button>
-
-            <button
-              *ngFor="let page of [].constructor(totalPages); let i = index"
-              (click)="changePage(i + 1)"
-              [class.active]="currentPage === i + 1"
-              class="paginationIndexFS"
-            >
-              {{ i + 1 }}
-            </button>
-
-            <button
-              (click)="changePage(currentPage + 1)"
-              [disabled]="currentPage === totalPages"
-            >
-              <fa-icon [icon]="faArrowRight" size="2x"></fa-icon>
-            </button>
-          </div>
-
-          <ng-template #noNewsFound>
-            <span class="noNewsFound">{{'Посты не нашлись'}}</span>
-          </ng-template>
-        </div>
-      </section>
+        </section>
+      </app-container-with-loader>
 
       <!-- Популярные статьи -->
-      <section class="popular-articles-section">
-        <div class="section-header">
-          <h3>Популярные статьи</h3>
-          <div class="link-wrapper">
-            <a href="#" class="view-all">Смотреть все</a>
-          </div>
-        </div>
+<!--      <section class="popular-articles-section">-->
+<!--        <div class="section-header">-->
+<!--          <h3>Популярные статьи</h3>-->
+<!--          <div class="link-wrapper">-->
+<!--            <a href="#" class="view-all">Смотреть все</a>-->
+<!--          </div>-->
+<!--        </div>-->
 
-        <div class="search-grid">
-          <div
-            class="search-card"
-            *ngFor="let topSearchInput of topSearchInputs"
-          >
-            <img
-              [src]="topSearchInput.image"
-              [alt]="topSearchInput.title"
-              class="search-image"
-            />
-            <h4 class="search-title">{{ topSearchInput.title }}</h4>
-          </div>
-        </div>
+<!--        <div class="search-grid">-->
+<!--          <div-->
+<!--            class="search-card"-->
+<!--            *ngFor="let topSearchInput of topSearchInputs"-->
+<!--          >-->
+<!--            <img-->
+<!--              [src]="topSearchInput.image"-->
+<!--              [alt]="topSearchInput.title"-->
+<!--              class="search-image"-->
+<!--            />-->
+<!--            <h4 class="search-title">{{ topSearchInput.title }}</h4>-->
+<!--          </div>-->
+<!--        </div>-->
 
-        <div class="section-header"></div>
+<!--        <div class="section-header"></div>-->
 
-        <div class="article-carousel">
-          <div class="button-wrapper">
-            <button class="carousel-nav-button" (click)="scroll('prev')">
-              &lt;
-            </button>
-            <button class="carousel-nav-button" (click)="scroll('next')">
-              &gt;
-            </button>
-          </div>
+<!--        <div class="article-carousel">-->
+<!--          <div class="button-wrapper">-->
+<!--            <button class="carousel-nav-button" (click)="scroll('prev')">-->
+<!--              &lt;-->
+<!--            </button>-->
+<!--            <button class="carousel-nav-button" (click)="scroll('next')">-->
+<!--              &gt;-->
+<!--            </button>-->
+<!--          </div>-->
 
-          <div class="carousel-track" #carouselTrack>
-            <app-article-card
-              *ngFor="let topArticle of topArticles"
-              [article]="topArticle"
-              class="carousel-item"
-            >
-            </app-article-card>
-          </div>
-        </div>
-      </section>
+<!--          <div class="carousel-track" #carouselTrack>-->
+<!--            <app-article-card-->
+<!--              *ngFor="let topArticle of topArticles"-->
+<!--              [article]="topArticle"-->
+<!--              class="carousel-item"-->
+<!--            >-->
+<!--            </app-article-card>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </section>-->
     </div>
   </div>

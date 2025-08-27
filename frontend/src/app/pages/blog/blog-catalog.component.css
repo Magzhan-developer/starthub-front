@@ -180,11 +180,16 @@ section {
   line-height: 1;
 }
 
+.articles-section{
+  min-height: 400px;
+}
+
 .blogs-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1.5rem;
   padding-top: 20px;
+  align-items: stretch;
 }
 /* Pagination specific styles */
 .pagination {

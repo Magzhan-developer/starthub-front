@@ -22,6 +22,7 @@ import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/m
 import {HttpParams} from '@angular/common/http';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faArrowLeft, faArrowRight} from '@fortawesome/free-solid-svg-icons';
+import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 
 @Component({
   selector: "app-blog",
@@ -49,6 +50,7 @@ import {faArrowLeft, faArrowRight} from '@fortawesome/free-solid-svg-icons';
     MatDatepickerToggle,
     MatDatepicker,
     FaIconComponent,
+    ContainerWithLoaderComponent,
   ],
 })
 export class BlogCatalogComponent implements OnInit {
@@ -60,7 +62,7 @@ export class BlogCatalogComponent implements OnInit {
   }
   carouselSlides: any;
   currentSlideIndex: any;
-
+  isNewsLoading = false
   constructor(private apiUrlsService: ApiUrlsService) {}
 
   articles: Article[] = [];
@@ -159,6 +161,7 @@ export class BlogCatalogComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isNewsLoading = true
     let params = new HttpParams();
     (Object.keys(this.basicFilter) as (keyof typeof this.basicFilter)[]).forEach((key) => {
       const value = this.basicFilter[key];
@@ -169,9 +172,11 @@ export class BlogCatalogComponent implements OnInit {
     this.apiUrlsService.blog.getNews(params).subscribe({
       next: (data) => {
         this.articles = data;
+        this.isNewsLoading = false
         console.log("articles", this.articles);
       },
       error: (error) => {
+        this.isNewsLoading = false
         console.error("Ошибка при загрузке статей:", error);
       },
     });
