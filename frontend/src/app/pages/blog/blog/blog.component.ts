@@ -130,8 +130,12 @@ export class BlogComponent implements OnInit{
     let fixedHtml = marked.parse(content) as string;
 
     images.forEach(img => {
-      const regex = new RegExp(`src=["']${img.image_name}["']`, 'g');
-      fixedHtml = fixedHtml.replace(regex, `src="${img.image_url}"`);
+      // Находим именно <img ... src="имя" ...>
+      const regex = new RegExp(`<img([^>]*?)src=["']${img.image_name}["']([^>]*)>`, 'g');
+      fixedHtml = fixedHtml.replace(
+        regex,
+        `<img$1src="${img.image_url}" class="article-image"$2>`
+      );
     });
 
     return fixedHtml;

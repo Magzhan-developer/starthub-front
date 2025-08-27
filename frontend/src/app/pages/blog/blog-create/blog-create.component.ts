@@ -214,6 +214,8 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
   }
   images: EditorImage[] = [];
   isCreateBlogPageLoading = false
+  private resizeObserver!: MutationObserver;
+
   constructor(private staticMethods:StaticMethodsService,
               private notification:NotificationService,
               private _previewService:PreviewService,
@@ -222,9 +224,6 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
               private _tokenService:TokenService) {}
 
   ngOnInit() {
-
-    const decryptedTokenInfo = this._tokenService.decryptToken()
-    console.log('decryptedTokenInfo:',decryptedTokenInfo)
 
     this.articleEditor = new Editor({
       content:'',
@@ -252,6 +251,24 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
       this.images = savedArticleData.articleInfo.images ?? [];
       console.log('this.images on init:',this.images,this.selectedCoverArticleImage)
     }
+
+    this.resizeObserver = new MutationObserver(() => {
+      const { state, dispatch } = this.articleEditor.view;
+      state.doc.descendants((node, pos) => {
+        if (node.type.name === 'image') {
+          const domImg = this.articleEditor.view.nodeDOM(pos) as HTMLImageElement;
+          if (domImg && (domImg.width.toString() !== node.attrs['width'] || domImg.height.toString() !== node.attrs['height'])) {
+            dispatch(state.tr.setNodeMarkup(pos, undefined, {
+              ...node.attrs,
+              width: domImg.width.toString(),
+              height: domImg.height.toString()
+            }));
+          }
+        }
+      });
+    });
+
+    this.resizeObserver.observe(this.articleEditor.view.dom, { subtree: true, attributes: true, attributeFilter: ['width','height'] });
   }
 
   insertImage(file: File, url: string) {
@@ -276,6 +293,7 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     const transaction = state.tr.replaceSelectionWith(imageNode);
     dispatch(transaction);
   }
+
 
   onSelectImage(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];
@@ -355,6 +373,7 @@ export class BlogCreateComponent implements OnInit, OnDestroy{
     });
     formData.append('cover', this.selectedCoverArticleImage.file, this.selectedCoverArticleImage.file.name);
 
+    console.log('formData:',formData)
     this._apiUrlService.blog.createNewBlogPost(formData).subscribe({
       next: (res) => {
         if(res.code === 'SUCCESS'){

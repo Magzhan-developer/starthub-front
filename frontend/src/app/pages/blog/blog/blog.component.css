@@ -14,6 +14,11 @@
   font-size: clamp(1.3rem,1.3vw,1.6rem);
 }
 
+::ng-deep .article-image{
+  width: 100%;
+  object-fit: cover;
+}
+
 .backBtn{
   align-self: flex-start;
   background: transparent;
