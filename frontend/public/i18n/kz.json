@@ -385,7 +385,8 @@
   },
 
   "admin" :{
-    "roleSuccessUpdate": "Рөлі сәтті жаңартылды!"
+    "roleSuccessUpdate": "Рөлі сәтті жаңартылды!",
+    "permissonDenied": "Бұл әрекетті орындауға құқығыңыз жоқ!"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Қолданушының ақпаратын алу кезінде қате туындады,разработчик қарауы қажет!!!",

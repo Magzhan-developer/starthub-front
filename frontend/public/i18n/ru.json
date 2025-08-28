@@ -380,7 +380,8 @@
   },
 
   "admin" :{
-    "roleSuccessUpdate": "Роль пользователя успешно обновлен!"
+    "roleSuccessUpdate": "Роль пользователя успешно обновлен!",
+    "permissonDenied": "У вас нету прав на это действие!"
   },
 
   "cannotGetUserDataInLogin_developerCheck": "Не удалось успешно получить данные пользователя,\nразработчик должен проверить!!!",

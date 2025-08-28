@@ -77,7 +77,7 @@ export class UserModificationComponent implements OnInit{
   lastAddedRole: string | null = null;
   deletedOriginalRole = false;
   loadingModal = false
-
+  rolesConstantValues = rolesConstantValues;
   constructor( private dialogRef: MatDialogRef<UserModificationComponent>,
                @Inject(MAT_DIALOG_DATA) public data: TableRow,
                private fb: FormBuilder,
@@ -100,17 +100,19 @@ export class UserModificationComponent implements OnInit{
         last_name: (this.userInfo.last_name === 'default last name' ? 'Отсутствует' : this.userInfo.last_name),
         email: this.userInfo.email
       });
+      console.log('userInfo:',this.userInfo)
 
       const roles = Array.isArray(this.userInfo.roles) ? this.userInfo.roles : [this.userInfo.roles ?? 'user'];
       const decryptedToken = this._tokenService.decryptToken()
       roles.forEach(role => {
-        if(decryptedToken) {
-          if(decryptedToken.roles.includes('admin') && ['admin','super_admin'].includes(role)) {
-            return
-          }
           this.roles.push(new FormControl(role))
-        }
       });
+      if(decryptedToken) {
+        if(decryptedToken.roles.includes('admin')) {
+          this.rolesConstantValues = this.rolesConstantValues.filter(item => !['admin','super_admin'].includes(item.roleCode))
+          return
+        }
+      }
     }
 
   }
@@ -221,7 +223,11 @@ export class UserModificationComponent implements OnInit{
         this.close(true)
       },
       error:(err) => {
-        this.notification.errorNotif({})
+        let errorCode = ''
+        if(err.error.code === 'ADD_PERMISSION_DENIED'){
+          errorCode = 'admin.permissonDenied'
+        }
+        this.notification.errorNotif({errorDescription:errorCode})
         this.loadingModal = false
         this.close()
       }
@@ -232,7 +238,6 @@ export class UserModificationComponent implements OnInit{
     this.dialogRef.close(successProcess);
   }
 
-  protected readonly rolesConstantValues = rolesConstantValues;
   protected readonly faXmark = faXmark;
   protected readonly HTMLSelectElement = HTMLSelectElement;
 }
