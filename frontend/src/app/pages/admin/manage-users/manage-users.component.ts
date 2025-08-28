@@ -16,8 +16,22 @@ import {
   MatDatepickerToggle
 } from '@angular/material/datepicker';
 import {ApiUrlsService} from '../../../services/api-urls.service';
-type ColumnCode = 'fio' | 'role' | 'status' | 'registration_date';
-type TableRow = Record<ColumnCode, string>;
+import {HttpParams} from '@angular/common/http';
+import {Roles} from '../../../enums/rolesEnum';
+import {MatDialog} from '@angular/material/dialog';
+import {UserModificationComponent} from '../action-modals/user-modification/user-modification.component';
+import {ContainerWithLoaderComponent} from '../../../components/container-with-loader/container-with-loader.component';
+import {NotificationService} from '../../../components/notification/notification.service';
+
+export interface TableRow{
+  id: number;
+  first_name: string;
+  last_name: string;
+  is_active: boolean | string
+  date_joined: string;
+  email: string;
+  roles: string[];
+}
 
 
 @Component({
@@ -36,6 +50,7 @@ type TableRow = Record<ColumnCode, string>;
     MatDatepickerInput,
     MatDatepickerToggle,
     MatDatepickerModule,
+    ContainerWithLoaderComponent,
   ],
   standalone:true,
   templateUrl: './manage-users.component.html',
@@ -50,69 +65,112 @@ export class ManageUsersComponent implements OnInit{
       needData:true
     },
     {
-      columnCode:'fio',
-      label:'ФИО',
-      needData:true
+      columnCode:'first_name',
+      label:'Имя',
+      needData:true,
+      valueFormatter: (value: string) => value === 'default first name' ? 'Отсутствует' : value
     },
     {
-      columnCode:'role',
-      label:'Роль',
-      needData:true
+      columnCode:'last_name',
+      label:'Фамилия',
+      needData:true,
+      valueFormatter: (value: string) => value === 'default last name' ? 'Отсутствует' : value
     },
     {
-      columnCode:'status',
+      columnCode:'roles',
+      label:'Роли',
+      needData:true,
+      valueFormatter: (value: string | string[]) => {
+        if (Array.isArray(value)) {
+          return value.map(role => {
+            switch (role) {
+              case Roles.USER: return 'Пользователь';
+              case Roles.ADMIN: return 'Администратор';
+              case Roles.BLOGGER: return 'Блогер';
+              case Roles.MODERATOR: return 'Модератор';
+              case Roles.SUPER_ADMIN: return 'Супер Админ';
+              default: return role;
+            }
+          });
+        }
+        return value;
+      }
+    },
+    {
+      columnCode:'is_active',
       label:'Статус',
-      needData:true
+      needData:true,
+      valueFormatter:(value:boolean) => value ? 'Активный' : 'Деактивированный'
     },
     {
-      columnCode:'registration_date',
+      columnCode:'date_joined',
       label:'Дата регистраций',
+      needData:true,
+      valueFormatter:(value:string) => value.split('T')[0]
+    },
+    {
+      columnCode:'email',
+      label:'Электронная почта',
       needData:true
     },
     {
       columnCode:'actions',
       label:'Действия',
       needData:false,
-      buttonTypes:['edit']
+      buttonTypes:[{
+        type:'edit',
+        onClick: (row: TableRow) => this.editUser(row)
+      }]
     },
   ]
-  tableData:TableRow[] = [
-    {
-      fio: 'Алиев Нурлан Ермекович',
-      role: 'Админ',
-      status: 'Активен',
-      registration_date: '22/05/2025',
-    },
-    {
-      fio: 'Серикова Айдана Руслановна',
-      role: 'Модератор',
-      status: 'Неактивен',
-      registration_date: '15/03/2025',
-    },
-    {
-      fio: 'Жумабаев Ерлан Асхатович',
-      role: 'Пользователь',
-      status: 'Активен',
-      registration_date: '10/07/2025',
-    },
-    {
-      fio: 'Нурпеисова Алия Бауыржановна',
-      role: 'Админ',
-      status: 'Заблокирован',
-      registration_date: '28/01/2025',
-    },
-    {
-      fio: 'Калиев Тимур Сергеевич',
-      role: 'Пользователь',
-      status: 'Активен',
-      registration_date: '01/06/2025',
-    }
-  ]
-
-  constructor(private _apiUrlService:ApiUrlsService) {
+  tableData!:TableRow[]
+  basicFilter = {
+    limit:20
+  }
+  isPageLoading = false
+  constructor(private _apiUrlService:ApiUrlsService,
+              private _matDialog:MatDialog,
+              private notification:NotificationService) {
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.loadData()
+  }
+
+  loadData(){
+    this.isPageLoading = true
+    let params = new HttpParams();
+    Object.keys(this.basicFilter).forEach((key) => {
+      const typedKey = key as keyof typeof this.basicFilter;
+      const value = this.basicFilter[typedKey];
+      if (value !== null && value !== undefined) {
+        params = params.set(key, value);
+      }
+    });
+    this._apiUrlService.admin.getAllUsers(params).subscribe({
+      next:res => {
+        this.tableData = res
+        this.isPageLoading = false
+      },
+      error:err => {
+        this.notification.errorNotif({})
+        this.isPageLoading = false
+      }
+    })
+  }
+  editUser(row:TableRow){
+    const dialogRef = this._matDialog.open(UserModificationComponent, {
+      width: '40vw',
+      minHeight: '20vh',
+      data: row
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadData()
+      }
+    });
+  }
 
   protected readonly faPaperPlane = faPaperPlane;
 }

@@ -1,0 +1,53 @@
+input,select{
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid black;
+}
+input,select{
+  font-size: clamp(1.1rem,1.2vw,1.5rem);
+}
+input:not([readonly]):focus {
+  border-color: #FFD700;
+  outline: none;
+  box-shadow: 0 0 5px #FFD700;
+}
+
+input[readonly]{
+  color: rgba(0,0,0,0.4);
+}
+input[readonly]:focus {
+  outline: none;
+  border-color: rgba(0,0,0,0.4);
+  box-shadow: none;
+}
+
+.actionBtn{
+  border: none;
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: clamp(1rem,1.1vw,1.3rem);
+  color: white;
+}
+.labelFs{
+  font-size: clamp(1rem,1.1vw,1.4rem);
+}
+.userRoleChip{
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 191, 255, 0.6);
+
+  span{
+    font-size: clamp(1rem,1vw,1.2rem);
+    font-weight: bold;
+  }
+
+  button{
+    background: transparent;
+    border: none;
+  }
+}
+button:disabled {
+  background: rgba(128,128,128,0.5);
+  color: gray;
+  cursor: not-allowed;
+}

@@ -13,17 +13,36 @@
           <ng-container *ngIf="tableColumn.columnCode === 'actions'">
             <button *ngFor="let btn of tableColumn.buttonTypes"
                     class="actionBtn"
-                    [ngClass]="btn === 'edit' ? 'bg-white-blue': 'bg-red'"
-                    (click)="onActionClick(btn, element)">
-              <mat-icon *ngIf="btn === 'edit'">edit</mat-icon>
-              <mat-icon *ngIf="btn === 'delete'">delete</mat-icon>
-              <span>{{btn === 'edit' ? 'Редактировать' : 'Удалить'}}</span>
+                    [ngClass]="btn.type === 'edit' ? 'bg-white-blue': 'bg-red'"
+                    (click)="btn.onClick(element)">
+              <mat-icon *ngIf="btn.type === 'edit'">edit</mat-icon>
+              <mat-icon *ngIf="btn.type === 'delete'">delete</mat-icon>
+              <span>{{btn.type === 'edit' ? 'Редактировать' : 'Удалить'}}</span>
             </button>
           </ng-container>
 
-          <!-- Обычные данные -->
-          <ng-container *ngIf="tableColumn.needData && tableColumn.columnCode !== 'rowNumber' && tableColumn.columnCode !== 'actions'">
-            {{ element[tableColumn.columnCode] }}
+          <ng-container *ngIf="tableColumn.needData
+                     && tableColumn.columnCode !== 'rowNumber'
+                     && tableColumn.columnCode !== 'actions'">
+
+            <div class="dsp-flex flex-directionColumn gap-10">
+              <ng-container *ngIf="Array.isArray(tableColumn.valueFormatter
+                                       ? tableColumn.valueFormatter(element[tableColumn.columnCode], element)
+                                       : element[tableColumn.columnCode]); else singleValue">
+                    <span *ngFor="let val of (tableColumn.valueFormatter
+                                               ? tableColumn.valueFormatter(element[tableColumn.columnCode], element)
+                                               : element[tableColumn.columnCode])">
+                      {{ val }}
+                    </span>
+              </ng-container>
+
+              <ng-template #singleValue>
+                {{ tableColumn.valueFormatter
+                ? tableColumn.valueFormatter(element[tableColumn.columnCode], element)
+                : element[tableColumn.columnCode] }}
+              </ng-template>
+            </div>
+
           </ng-container>
         </td>
       </ng-container>

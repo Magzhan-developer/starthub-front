@@ -10,6 +10,7 @@ import {TokenService} from './token-service';
 import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 import {Article, blogEntity} from '../interfaces/article';
+import {TableRow} from '../pages/admin/manage-users/manage-users.component';
 
 export interface userProfileInterface {
   email:string,
@@ -50,6 +51,7 @@ export class ApiUrlsService {
   private readonly PROJECT_URL = `${ServiceCommonConstants.PROJECT_URL}`;
   private readonly COUNTRY_INFO_URL = `${ServiceCommonConstants.COUNTRY_INFO_URL}`;
   private readonly USER_PERSONAL_INFO = `${ServiceCommonConstants.USER_PERSONAL_INFO}`;
+  private readonly ADMIN_URL = `${ServiceCommonConstants.ADMIN_URL}`;
 
 
   constructor(private _httpClient: HttpClient,
@@ -161,11 +163,11 @@ export class ApiUrlsService {
   }
 
   admin = {
-    getAllUsers : () => {
-      return this._httpClient.get<baseAuthResponseInterface>(`${this.BASIC_URL}users/`, {headers:this.getBasicHeader()})
+    getAllUsers : (params:HttpParams) => {
+      return this._httpClient.get<TableRow[]>(`${this.ADMIN_URL}users/`, {headers:this.getBasicHeader(),params})
     },
     updateUserRole:(userId:number,roleData:{add_role?:string,remove_role?:string}) => {
-      return this._httpClient.patch<baseAuthResponseInterface>(`${this.BASIC_URL}admin/users/${userId}`, roleData,{headers:this.getBasicHeader()})
+      return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}users/${userId}`, roleData,{headers:this.getBasicHeader()})
     }
   }
 }

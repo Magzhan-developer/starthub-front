@@ -66,13 +66,20 @@ input[type='text']{
 ::ng-deep .mat-mdc-option.mdc-list-item{
   font-size: clamp(1.2rem,1.3vw,1.4rem);
 }
+td span {
+  line-height: 1.6 !important;
+}
 
 .admin-container, .admin-search-container{
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  margin: 1rem 2rem 0 2rem;
+  margin: 1rem 2rem 2rem 2rem;
 }
+.admin-container{
+  min-height: 100vh;
+}
+
 
 .inputSearchTool{
   display: flex;
@@ -96,5 +103,13 @@ input[type='text']{
 .filter-selects{
   display: flex;
   gap: 1rem;
+}
+
+.role-label {
+  display: block;
+  margin-bottom: 6px;
+}
+.role-label:last-child {
+  margin-bottom: 0;
 }
 

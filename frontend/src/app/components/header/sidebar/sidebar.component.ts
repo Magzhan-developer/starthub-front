@@ -47,9 +47,12 @@ export class SidebarComponent implements OnInit{
     })
     const tokenInfo = this.tokenService.decryptToken()
     if(tokenInfo){
-      console.log('tokenInfo:',tokenInfo)
       this.navigationChildren = this.navigationChildren.filter(navElem => {
         return tokenInfo.roles.some(role => navElem.accessableRoles.includes(role))
+      })
+    }else{
+      this.navigationChildren = this.navigationChildren.filter(navElem => {
+        return navElem.accessableRoles.includes('user')
       })
     }
   }

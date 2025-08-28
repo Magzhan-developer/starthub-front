@@ -1,36 +1,38 @@
-<app-coming-soon-wrapper [hideUnReleasedFeature]="false">
-  <div class="admin-container">
-    <div class="admin-search-container">
-      <div class="inputSearchTool">
-        <img src="assets/icons/admin-searchLoop.svg" alt="">
-        <input type="text" [placeholder]="'Поиск'">
-        <img src="assets/icons/contactUs-send-icon.svg" class="sendPlane" alt="">
+<app-container-with-loader [loading]="isPageLoading">
+  <app-coming-soon-wrapper [hideUnReleasedFeature]="false">
+    <div class="admin-container">
+      <div class="admin-search-container">
+        <div class="inputSearchTool">
+          <img src="assets/icons/admin-searchLoop.svg" alt="">
+          <input type="text" [placeholder]="'Поиск'">
+          <img src="assets/icons/contactUs-send-icon.svg" class="sendPlane" alt="">
+        </div>
+        <div class="filter-selects">
+          <mat-form-field style="flex: 1">
+            <mat-label>{{'Роль'}}</mat-label>
+            <mat-select style="color: white">
+              <mat-option *ngFor="let categoryItem of filterItems.roles"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field style="flex: 1">
+            <mat-label>{{'Статус'}}</mat-label>
+            <mat-select style="color: white">
+              <mat-option *ngFor="let categoryItem of filterItems.status"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>{{'Выберите дату'}}</mat-label>
+            <input type="number" readonly matInput [matDatepicker]="picker">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+
+        </div>
       </div>
-      <div class="filter-selects">
-        <mat-form-field style="flex: 1">
-          <mat-label>{{'Роль'}}</mat-label>
-          <mat-select style="color: white">
-            <mat-option *ngFor="let categoryItem of filterItems.roles"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field style="flex: 1">
-          <mat-label>{{'Статус'}}</mat-label>
-          <mat-select style="color: white">
-            <mat-option *ngFor="let categoryItem of filterItems.status"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>{{'Выберите дату'}}</mat-label>
-          <input type="number" readonly matInput [matDatepicker]="picker">
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
-
-      </div>
+      <app-table [tableColumns]="tableColumns" [tableData]="tableData"></app-table>
     </div>
-    <app-table [tableColumns]="tableColumns" [tableData]="tableData"></app-table>
-  </div>
-</app-coming-soon-wrapper>
+  </app-coming-soon-wrapper>
+</app-container-with-loader>
 

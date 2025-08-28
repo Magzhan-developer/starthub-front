@@ -48,8 +48,8 @@ import {MatIconModule} from '@angular/material/icon';
   templateUrl: './table.component.html',
   styleUrl: './table.component.css'
 })
-export class TableComponent implements OnInit{
-  @Input() tableData:Record<string,string>[] = []
+export class TableComponent<T extends Record<string, any>> implements OnInit{
+  @Input() tableData:T[] = []
   @Input() tableColumns!:columnInterface[]
   displayedColumns!:string[]
   ngOnInit() {
@@ -58,7 +58,7 @@ export class TableComponent implements OnInit{
     })
   }
 
-  onActionClick(btn:string, element:Record<string,string>){
 
-  }
+
+  protected readonly Array = Array;
 }

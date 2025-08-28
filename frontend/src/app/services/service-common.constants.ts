@@ -5,6 +5,7 @@ export class ServiceCommonConstants {
   public static readonly AUTH_URL = environment.apiUrl + 'api/v2/auth/';
   public static readonly PROJECT_URL = environment.apiUrl + 'api/v2/projects/';
   public static readonly USER_PERSONAL_INFO = environment.apiUrl + 'api/v2/users/';
+  public static readonly ADMIN_URL = environment.apiUrl + 'api/v2/admin/';
 
 
   public static readonly COUNTRY_INFO_URL = 'https://ipwho.is/';

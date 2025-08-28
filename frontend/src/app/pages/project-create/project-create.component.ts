@@ -285,7 +285,7 @@ export class ProjectCreateComponent implements OnInit{
   loadingCreateProjectRequest = false;
   loadCities = false;
   activeStep:{ stepCode: string; stepIndex: number } = {
-    stepCode:'projectInfo',
+    stepCode:'financialInformation',
     stepIndex:1
   };
   stepCircles = [

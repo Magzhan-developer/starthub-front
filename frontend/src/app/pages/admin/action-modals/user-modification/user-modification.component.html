@@ -1,0 +1,42 @@
+<app-container-with-loader [loading]="loadingModal">
+  <h2 mat-dialog-title>{{'Редактирование пользователей'}}</h2>
+  <mat-dialog-content>
+    <form action="" [formGroup]="userInfoForm" class="dsp-flex flex-directionColumn gap-1rem" style="padding-top: 1rem">
+      <div class="dsp-flex flex-directionColumn gap-10">
+        <span class="labelFs">{{'Имя'}}</span>
+        <input type="text" formControlName="first_name" readonly>
+      </div>
+      <div class="dsp-flex flex-directionColumn gap-10">
+        <span class="labelFs">{{'Фамилия'}}</span>
+        <input type="text" formControlName="last_name" readonly>
+      </div>
+      <div class="dsp-flex flex-directionColumn gap-10">
+        <span class="labelFs">{{'Email'}}</span>
+        <input type="text" formControlName="email" readonly>
+      </div>
+      <div class="dsp-flex flex-directionColumn gap-10">
+        <span class="labelFs">{{'Роли'}}</span>
+        <div class="dsp-flex flex-directionColumn gap-10">
+          <div class="dsp-flex gap-10" style="flex-wrap: wrap">
+            <div *ngFor="let userRole of roles.value;let i = index" class="userRoleChip">
+              <span>{{rolesLabels[userRole]}}</span>
+              <button *ngIf="userRole !== 'user'" (click)="removeRole(i)" [disabled]="isFormChanged && lastAddedRole !== userRole">
+                <fa-icon [icon]="faXmark" size="1x"></fa-icon>
+              </button>
+            </div>
+          </div>
+          <select (change)="addRole($event)" [disabled]="deletedOriginalRole">
+            <option value="" disabled selected>Выберите роль</option>
+            <option *ngFor="let role of rolesConstantValues" [value]="role.roleCode" [disabled]="roles.value.includes(role.roleCode)">{{role.roleLabel}}</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <div class="dsp-flex gap-10">
+      <button class="actionBtn bg-red" (click)="close()">{{'Отмена'}}</button>
+      <button class="actionBtn color-white bg-white-blue" [disabled]="!canApplyChanges()" (click)="changeUserInfo()">{{'Применить изменения'}}</button>
+    </div>
+  </mat-dialog-actions>
+</app-container-with-loader>
