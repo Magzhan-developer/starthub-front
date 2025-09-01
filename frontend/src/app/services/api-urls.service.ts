@@ -10,7 +10,7 @@ import {TokenService} from './token-service';
 import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 import {Article, blogEntity} from '../interfaces/article';
-import {TableRow} from '../pages/admin/manage-users/manage-users.component';
+import {TableRow} from '../pages/admin/admin-panel/admin-panel.component';
 
 export interface userProfileInterface {
   email:string,

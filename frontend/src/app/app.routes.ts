@@ -49,23 +49,8 @@ export const routes: Routes = [
       { path: 'project/:id', loadComponent : () => import('./pages/project/project.component').then((m) => m.ProjectComponent)},
       { path: 'catalog', loadComponent : () => import('./pages/project-catalog/project-catalog.component').then((m) => m.ProjectCatalogComponent)},
       {
-        path: 'admin',
-        children: [
-          {
-            path: 'manage-users',
-            loadComponent: () =>
-              import('./pages/admin/manage-users/manage-users.component').then(
-                (m) => m.ManageUsersComponent
-              ),
-          },
-          {
-            path: 'manage-projects',
-            loadComponent: () =>
-              import('./pages/admin/manage-projects/manage-projects.component').then(
-                (m) => m.ManageProjectsComponent
-              ),
-          },
-        ],
+        path: 'admin/:mode',
+        loadComponent: () => import('./pages/admin/admin-panel/admin-panel.component').then((m) => m.AdminPanelComponent)
       },
       {path: 'blog-create', loadComponent : () => import('./pages/blog/blog-create/blog-create.component').then((m) => m.BlogCreateComponent)},
     ],

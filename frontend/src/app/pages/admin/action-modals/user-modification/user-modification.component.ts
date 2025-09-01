@@ -6,12 +6,10 @@ import {
   MatDialogRef,
   MatDialogTitle
 } from '@angular/material/dialog';
-import {TableRow} from '../../manage-users/manage-users.component';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {rolesConstantValues} from '../../../../enums/rolesEnum';
 import {AsyncPipe, NgClass, NgForOf, NgIf} from '@angular/common';
-import {MatOption, MatSelectModule} from '@angular/material/select';
-import {MatOptionModule} from '@angular/material/core';
+import {MatOption} from '@angular/material/select';
 import {
   FormArray,
   FormBuilder,
@@ -22,10 +20,8 @@ import {
   Validators
 } from '@angular/forms';
 import {MatChipGrid, MatChipInput, MatChipRemove, MatChipRow} from '@angular/material/chips';
-import {MatAutocomplete, MatAutocompleteSelectedEvent, MatAutocompleteTrigger} from '@angular/material/autocomplete';
-import {COMMA, ENTER} from '@angular/cdk/keycodes';
+import {MatAutocomplete, MatAutocompleteTrigger} from '@angular/material/autocomplete';
 import {MatIconModule} from '@angular/material/icon';
-import {map, Observable, startWith} from 'rxjs';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faXmark} from '@fortawesome/free-solid-svg-icons';
 import {TokenService} from '../../../../services/token-service';
@@ -34,6 +30,7 @@ import {ApiUrlsService} from '../../../../services/api-urls.service';
 import {
   ContainerWithLoaderComponent
 } from '../../../../components/container-with-loader/container-with-loader.component';
+import {TableRow} from '../../admin-panel/admin-panel.component';
 
 @Component({
   selector: 'app-user-modification',

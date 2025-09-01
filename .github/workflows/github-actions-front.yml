@@ -51,7 +51,7 @@ jobs:
             key: ${{ secrets.REMOTE_SSH_KEY }}
             passphrase: ${{ secrets.REMOTE_SSH_KEY_PASSPHRASE }}
             script: |
-              cd /home/magaDzhaga
+              cd /home/magzhan
               docker compose pull
               docker compose down
               docker compose up -d
