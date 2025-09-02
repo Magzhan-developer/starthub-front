@@ -230,6 +230,7 @@
   "title_projects_not_found": "Проекты не найдены",
   "create_first_project": "Создать первый проект",
   "delete_reset": "Сбросить",
+  "success_action_desc": "Успешное действие!",
   "success_project_deletion": "Проект успешно удален",
   "project_deletion_error": "Ошибка при удалении проекта",
   "send_btn": "Отправить",
