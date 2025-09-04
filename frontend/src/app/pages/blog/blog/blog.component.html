@@ -8,7 +8,7 @@
       <span class="blogTitle">{{articleData?.articleInfo?.title}}</span>
       <span class="blogSubtitle">{{articleData?.articleInfo?.subTitle}}</span>
       <div class="dsp-flex gap-1rem ai-center">
-        <img [src]="authorInfo?.picture" alt="authorImage" class="authorImage">
+        <img [src]="authorInfo?.picture ?? 'assets/icons/profile.svg'" alt="authorImage" class="authorImage" [style.border-radius]="authorInfo?.picture ? '50%' : ''">
         <div class="dsp-flex flex-directionColumn gap-5">
           <span class="authorName">{{authorInfo?.first_name + ' ' + authorInfo?.last_name}}</span>
           <span class="createdTime">{{mode === 'preview' ? 'Только что' : articleData?.articleInfo?.published_at}}</span>

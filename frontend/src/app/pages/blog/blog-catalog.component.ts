@@ -161,10 +161,21 @@ export class BlogCatalogComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loadNews(this.basicFilter)
+  }
+
+  searchQuery: string = "";
+  selectedTabIndex = 0;
+
+  searchArticles(): void {
+    // Здесь будет логика поиска статей
+  }
+  loadNews(filterItems:Record<string,any>){
     this.isNewsLoading = true
+    console.log('filterItems:',filterItems)
     let params = new HttpParams();
-    (Object.keys(this.basicFilter) as (keyof typeof this.basicFilter)[]).forEach((key) => {
-      const value = this.basicFilter[key];
+    (Object.keys(filterItems) as (keyof typeof filterItems)[]).forEach((key) => {
+      const value = filterItems[key];
       if (value !== null && value !== undefined && value) {
         params = params.set(key as string, value);
       }
@@ -180,13 +191,6 @@ export class BlogCatalogComponent implements OnInit {
         console.error("Ошибка при загрузке статей:", error);
       },
     });
-  }
-
-  searchQuery: string = "";
-  selectedTabIndex = 0;
-
-  searchArticles(): void {
-    // Здесь будет логика поиска статей
   }
 
   currentPage = 1;
@@ -214,66 +218,17 @@ export class BlogCatalogComponent implements OnInit {
     return Math.ceil(this.articles.length / this.itemsPerPage);
   }
 
-  popularTags = [
-    "blog_crowdfunding_tag",
-    "blog_tips_tag",
-    "blog_success_tag",
-    "blog_marketing_tag",
-    "blog_ecology_tag",
-    "blog_innovation_tag",
-    "blog_trends_tag",
-    "blog_social_tag",
-    "blog_technology_tag",
-    "blog_business_tag",
-    "blog_startup_tag",
-    "blog_finance_tag",
-  ];
+  onSearchFilterChange(type:'title',event:any){
+    const input = event.target as HTMLInputElement;
+    const inputValue = input.value ?? ''
+    if(inputValue && type === 'title'){
+      this.loadNews({...this.basicFilter,title:inputValue})
+      console.log('inputValue:',inputValue)
+    }
 
-  popularArticles = [
-    {
-      titleKey: "blog_popular_article1_title",
-      dateKey: "blog_popular_article1_date",
-    },
-    {
-      titleKey: "blog_popular_article2_title",
-      dateKey: "blog_popular_article2_date",
-    },
-    {
-      titleKey: "blog_popular_article3_title",
-      dateKey: "blog_popular_article3_date",
-    },
-    {
-      titleKey: "blog_popular_article4_title",
-      dateKey: "blog_popular_article4_date",
-    },
-    {
-      titleKey: "blog_popular_article5_title",
-      dateKey: "blog_popular_article5_date",
-    },
-  ];
+  }
 
-  authors = [
-    {
-      nameKey: "blog_author1_name",
-      bioKey: "blog_author1_bio",
-      image: "assets/images/blog/author1.jpg",
-    },
-    {
-      nameKey: "blog_author2_name",
-      bioKey: "blog_author2_bio",
-      image: "assets/images/blog/author2.jpg",
-    },
-    {
-      nameKey: "blog_author3_name",
-      bioKey: "blog_author3_bio",
-      image: "assets/images/blog/author3.jpg",
-    },
-    {
-      nameKey: "blog_author4_name",
-      bioKey: "blog_author4_bio",
-      image: "assets/images/blog/author4.jpg",
-    },
-  ];
   protected readonly faArrowLeft = faArrowLeft;
   protected readonly faArrowRight = faArrowRight;
+  protected readonly event = event;
 }

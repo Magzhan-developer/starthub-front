@@ -39,14 +39,18 @@
   overflow-wrap: break-word;
   font-weight: 700;
   font-size: clamp(3rem,3.4vw,4rem);
+  text-align: center;
 }
 .blogSubtitle{
   font-size: clamp(1.4rem,1.6vw,1.8rem);
+  max-width: 70vw;
+  overflow-wrap: break-word;
+  text-align: center;
 }
 .authorImage{
   width: 4rem;
   height: 4rem;
-  border-radius: 50%;
+  /*border-radius: 50%;*/
   object-fit: cover;
 }
 .authorName{

@@ -10,7 +10,7 @@
           <button class="search-button" onclick="searchFAQ()">
             <span class="material-icons">search</span>
           </button>
-          <input type="text" placeholder="Поиск по новостям …" />
+          <input type="text" (input)="onSearchFilterChange('title',$event)" placeholder="Поиск по новостям …" />
         </div>
 
 <!--        <fieldset class="date-filter">-->
