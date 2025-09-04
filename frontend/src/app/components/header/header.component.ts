@@ -31,20 +31,13 @@ export class HeaderComponent implements OnInit {
   @Output() isUserAuthorized = new EventEmitter<boolean>();
   @Input() isBurgerMenuOpened!:boolean
   t = (key: string) => this.translocoService.translate(key);
-  navigationChildren = [
-   {
-      translationCode:'projects',
-      linkToThePage:'../catalog',
-    },{
-      translationCode:'faq',
-      linkToThePage:'../help',
-    },{
-      translationCode:'blog',
-      linkToThePage:'../blog',
-    }
-  ]
-  currentLanguage = this.translocoService.getActiveLang() === 'ru' ? 'РУС' : 'ҚАЗ'
+  currentLanguage!:string
   languageItems = [
+    {
+      langId:'lang_en',
+      langName:'ENG',
+      iconPath:'en-flag.png'
+    },
     {
       langId:'lang_ru',
       langName:'РУС',
@@ -56,29 +49,23 @@ export class HeaderComponent implements OnInit {
       iconPath:'kz-flag.png'
     }
   ]
-  profileItems = [
-    {
-      profileItemId:'view_profile_button',
-      profileItemName:'view_profile',
-      iconName:'perm_identity',
-      destinationPath:'/profile'
-    },
-    {
-      profileItemId:'log_out_button',
-      profileItemName:'log_out',
-      iconName:'logout',
-      destinationPath: '/sign-out'
-    }
-  ]
   currentLanguageIconPath = 'ru-flag.png'
   isUserLoggedIn  = false;
   userData !:userProfileInterface
+  langMap: Record<string, string> = {
+    ru: 'РУС',
+    en: 'ENG',
+    kz: 'ҚАЗ'
+  };
   constructor(private _router:Router,
               private _urlService:ApiUrlsService,
               private authService:AuthService,
               private staticMethods:StaticMethodsService) {
   }
   ngOnInit() {
+    const foundedLangItem = this.languageItems.find(elem => elem.langId.split('_')[1] === this.translocoService.getActiveLang()) ?? this.languageItems[0]
+    this.currentLanguage = foundedLangItem.langName
+    this.currentLanguageIconPath = foundedLangItem.iconPath
     this.authService.checkAuth().subscribe({
       next: data => {
         this.isUserLoggedIn = data
@@ -93,9 +80,10 @@ export class HeaderComponent implements OnInit {
   }
 
   languageSwitcher(langItem:langInterface){
-    this.translocoService.setActiveLang(langItem.langId.split('_')[1]);
-    localStorage.setItem('currentLang',langItem.langId.split('_')[1]);
-    this.currentLanguage = this.translocoService.getActiveLang() === 'ru' ? 'РУС' : 'ҚАЗ'
+    const lang = langItem.langId.split('_')[1];
+    this.translocoService.setActiveLang(lang);
+    localStorage.setItem('currentLang', lang);
+    this.currentLanguage = this.langMap[lang] ?? lang.toUpperCase();
     this.currentLanguageIconPath = langItem.iconPath
   }
 
