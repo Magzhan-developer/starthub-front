@@ -1,5 +1,27 @@
 {
   "home-page": {
     "main-title": "Make your dreams\ncome true with us"
+    "main-subtitle": "Everything you wanted to know about startups. Comprehensive information, news, and independent expert assessments in one place.",
+    "explore_startups": "Learn about startups",
+    "become_an_expert": "Become an expert",
+    "our_mission": "Our mission",
+    "mission_description": "We have created a platform to provide comprehensive and objective information about startups. Our goal is to help investors and entrepreneurs make informed decisions.",
+    "analyze": "Analyze",
+    "explore": "Explore",
+    "rate_startups": "Rate startups",
+    "impact_title": "StartHub.kz: Your navigator in the world of startups",
+    "impact_subtitle": "We collect and analyze information about startups from various industries, providing expert assessments and objective data for investors and entrepreneurs.",
+    "improve_startup_ecosystem": "Improve the startup ecosystem",
+    "transparency": "Transparency",
+    "for_investors_title": "For investors",
+    "for_investors_subtitle": "Access comprehensive information about startups, expert assessments, and market analysis to make informed investment decisions.",
+    "for_entrepreneurs_title": "For entrepreneurs",
+    "for_entrepreneurs_subtitle": "Showcase your startup to potential investors, receive expert feedback, and connect with the startup community.",
+    "join_our_community": "Join our community",
+    "join_our_community_subtitle": "Become part of a growing community of moderators, experts. Share experiences, learn from experts, and contribute to the development of the startup evaluation ecosystem."
+  },
+  "login-page": {
+    "login": "Login"
+
   }
 }
