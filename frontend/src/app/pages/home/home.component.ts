@@ -1,9 +1,10 @@
 import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
-import {NgForOf, NgIf, NgStyle} from '@angular/common';
+import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faCircleUser, faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import {NotificationService} from '../../components/notification/notification.service';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 
 interface wealthItem{
   wealthType:string,
@@ -16,7 +17,7 @@ interface wealthItem{
 
 @Component({
   selector: 'app-home',
-  imports: [TranslocoModule, NgForOf, NgStyle, NgIf, FaIconComponent],
+  imports: [TranslocoModule, NgForOf, NgStyle, NgIf, FaIconComponent, NgClass],
   standalone:true,
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
@@ -31,48 +32,45 @@ export class HomeComponent{
   }
 
 
-  ourMissionIcons = [
+  ourMissionDescs = [
     {
-      iconPath:'palette-icon.svg',
-      iconLabel:'create'
+      missionIcon:'balance-icon.svg',
+      missionLabel:'analyze',
+      missionDesc:'analyze_desc'
     },{
-      iconPath:'support-icon.svg',
-      iconLabel:'support'
+      missionIcon:'explore-icon.svg',
+      missionLabel:'explore',
+      missionDesc:'explore_desc'
     },{
-      iconPath:'earth-icon.svg',
-      iconLabel:'change_world'
+      missionIcon:'rate_review-icon.svg',
+      missionLabel:'rate_startups',
+      missionDesc:'rate_startups_desc'
     },
   ]
   categoriesList = [
     {
       categoryName:'education_projects',
       categoryDesc:'education_description',
-      gap:'4rem',
       categoryIconPathArray:[{
-        categoryIconPath:'homepage-education-icon.svg',
-        id:"homepage-education-icon",
-      }]
+        categoryIconPath:'home-teacher.svg',
+      }],
+      order:1
     },
     {
       categoryName:'charity_projects',
       categoryDesc:'charity_description',
-      gap:'1rem',
       categoryIconPathArray:[{
-        categoryIconPath:'homePage-children-icon.svg',
-        id:'homePage-children-icon'
-      }]
+        categoryIconPath:'home-prof.svg',
+      }],
+      order:2
     },
     {
       categoryName:'environmental_projects',
       categoryDesc:'environmental_description',
-      gap:'2rem',
       categoryIconPathArray:[{
-        categoryIconPath:'homepage-phone-icon1.svg',
-        id:'homepage-phone-icon1'
-      }, {
-        categoryIconPath:'homepage-phone-icon2.svg',
-        id:'homepage-phone-icon2'
-      }]
+        categoryIconPath:'home-nature.svg',
+      }],
+      order:1
     },
   ]
   wealthList:wealthItem[] = [
@@ -108,74 +106,56 @@ export class HomeComponent{
       row:2,
       index:1
     },{
-      wealthType:'icon',
-      wealthLabel:'',
-      wealthIconPath:'talking-icon.svg',
-      row:2,
-      index:2
-    },{
       wealthType:'text',
       wealthIconPath:'',
       wealthLabel:'community',
       row:2,
-      index:3
-    },{
-      wealthType:'icon',
-      wealthIconPath:'earth-icon.svg',
-      wealthLabel:'',
-      row:2,
-      index:4
-    },{
-      wealthType:'icon',
-      wealthIconPath:'speaker-icon.svg',
-      wealthLabel:'',
-      row:3,
-      index:1
+      index:2
     },{
       wealthType:'text',
       wealthLabel:'support',
       wealthIconPath:'',
-      row:3,
-      index:2
-    },{
-      wealthType:'icon',
-      wealthIconPath:'support-icon.svg',
-      wealthLabel:'',
-      row:3,
+      row:2,
       index:3
     },{
       wealthType:'text',
       wealthIconPath:'',
       wealthLabel:'impact',
-      row:3,
+      row:2,
       index:4
     },
     {
       wealthType:'text',
       wealthLabel:'',
       wealthIconPath:'',
-      row:4,
+      row:3,
       index:1
     }, {
       wealthType:'text',
       wealthLabel:'',
       wealthIconPath:'',
-      row:4,
+      row:3,
       index:2
     }, {
       wealthType:'text',
       wealthLabel:'',
       wealthIconPath:'',
-      row:4,
+      row:3,
       index:3
     }, {
       wealthType:'text',
       wealthLabel:'',
       wealthIconPath:'',
-      row:4,
+      row:3,
       index:4
     },
   ]
+
+  constructor(private staticMethodService: StaticMethodsService){}
+
+  goToPage(route:string){
+    this.staticMethodService.saveNavigate(route)
+  }
 
   protected readonly faUserCircle = faUserCircle;
   protected readonly faCircleUser = faCircleUser;

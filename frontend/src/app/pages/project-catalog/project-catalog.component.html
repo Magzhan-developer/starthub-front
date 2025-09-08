@@ -33,7 +33,7 @@
         <app-basic-project-card [project]="project" [saveButtonNeed]="true" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-basic-project-card>
       </ng-container>
     </div>
-    </app-container-with-loader>
-
+  </app-container-with-loader>
+  <button (click)="navigateToCreate()" class="projectCreateBtn">{{'Создать проект'}}</button>
 </div>
 

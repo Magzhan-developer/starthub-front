@@ -45,13 +45,6 @@ export class FooterComponent {
         {name:'phone', link:'#'},
         {name:'address', link:'#'}
       ]
-    },{
-      columnHeadDefinition:'legal_information',
-      columnItems:[
-        {name:'terms_of_use', link:'../about'},
-        {name:'privacy_policy', link:'../about'},
-        {name:'platform_rules', link:'../about'}
-      ]
     }
   ]
   withIconLinks = {
@@ -69,19 +62,19 @@ export class FooterComponent {
   usePolitics = [
     {
       link:'#',
-      label:'Политика конфиденциальности'
+      label:'footer.privacy_policy'
     },
     {
       link:'#',
-      label:'Пользовательское соглашение'
+      label:'footer.user_agreement'
     },
     {
       link:'#',
-      label:'Условия использования'
+      label:'footer.terms_of_use'
     },
     {
       link:'#',
-      label:'Политика использования файлов cookie'
+      label:'footer.cookie_policy'
     },
   ]
   @HostListener('window:resize',['$event'])

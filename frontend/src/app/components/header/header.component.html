@@ -11,7 +11,7 @@
 <!--        </nav>-->
         <div class="dsp-flex gap-20" style="align-items: center">
           <div class="auth-buttons">
-              <a role="button" *ngIf="!isUserLoggedIn" href="../login" class="btn btn-primary">{{t('login')}}</a>
+              <a role="button" *ngIf="!isUserLoggedIn" href="../login" class="btn btn-primary">{{t('btn-texts.login')}}</a>
               <button class="btn-secondary" mat-button [matMenuTriggerFor]="menu">
                 <img [src]="'assets/icons/' + currentLanguageIconPath" class="langIcon" alt="">
                 <span>{{currentLanguage}}</span>

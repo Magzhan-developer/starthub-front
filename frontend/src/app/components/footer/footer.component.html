@@ -1,8 +1,9 @@
 <div class="footer-mainContainer">
   <div class="makeDreams-systemIcon">
     <p>
-      <span>Воплощайте</span> мечты в<br>
-      реальность вместе <span>с нами !</span>
+      <span>{{t('footer.title_part_create')}}</span>
+      {{t('footer.title_part_dreams_to_live')}}
+      <span>{{t('footer.title_part_with_us')}}</span>
     </p>
 
     <img src="assets/icons/startHub-icon.svg" oncontextmenu="return false;" alt="startHub-icon">
@@ -16,19 +17,19 @@
     </div>
     <div class="help-info flex1">
       <div class="help-info-column" *ngFor="let helpInfoColumn of footerItems">
-        <h3>{{helpInfoColumn.columnHeadDefinition | transloco}}</h3>
+        <h3>{{('footer.' + helpInfoColumn.columnHeadDefinition) | transloco}}</h3>
         <div class="help-info-column-items">
-          <span *ngFor="let item of helpInfoColumn.columnItems" (click)="navigateByUrl(item.link)">{{item.name | transloco}}</span>
+          <span *ngFor="let item of helpInfoColumn.columnItems" (click)="navigateByUrl(item.link)">{{('footer.' + item.name) | transloco}}</span>
         </div>
       </div>
     </div>
   </div>
   <div class="legal-notice">
     <div class="allRightsReserved">
-                  <p>&copy; {{date.getFullYear()}} StartHub.kz. {{t('all_rights_reserved')}}</p>
+                  <p>&copy; {{date.getFullYear()}} StartHub.kz. {{t('footer.all_rights_reserved')}}</p>
     </div>
     <div class="usePolitics">
-      <a *ngFor="let politic of usePolitics" [href]="politic.link">{{politic.label}}</a>
+      <a *ngFor="let politic of usePolitics" [href]="politic.link">{{t(politic.label)}}</a>
     </div>
   </div>
 </div>

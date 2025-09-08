@@ -106,9 +106,8 @@ export class ProjectCatalogComponent implements OnInit{
     });
   }
 
-  goToProjectPage(projectId:number){
-    const strictedId = this.getUuidValue(projectId)
-    this.staticMethodsService.saveNavigate(`/project/${strictedId}`)
+  navigateToCreate(){
+    this.staticMethodsService.saveNavigate('/create-project')
   }
 
 

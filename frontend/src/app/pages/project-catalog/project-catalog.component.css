@@ -32,8 +32,6 @@
 .project-catalog-container{
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  height: auto;
   width: 100%;
   background: radial-gradient(circle at 30% 40%, #243327 0%, transparent 70%),
   radial-gradient(circle at 70% 50%, #020210 0%, transparent 70%),
@@ -42,6 +40,7 @@
   backdrop-filter: blur(350px);
   background-repeat: no-repeat;
   background-size: cover;
+  position: relative;
 }
 
 .searchPanelContainer{
@@ -87,9 +86,17 @@
 .founded-projects{
   padding: 5vh 5vw;
   display: grid;
-  min-height: 100vh;
   grid-template-columns: repeat(3,1fr);
   gap: 3vw;
+}
+.projectCreateBtn{
+  background:white;
+  border-radius: 12px;
+  position: absolute;
+  z-index: 10000;
+  color: black;
+  bottom: 1rem;
+  right: 2rem;
 }
 
 

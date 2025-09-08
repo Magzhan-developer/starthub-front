@@ -16,7 +16,7 @@
   p{
     font-size: clamp(2rem,3vw, 4rem);
     font-weight: bold;
-
+    max-width: 60%;
     span{
       color: #0075FF;
     }
@@ -50,7 +50,7 @@
 }
 .help-info{
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
 }
 .help-info-column,.help-info-column-items{
   display: flex;

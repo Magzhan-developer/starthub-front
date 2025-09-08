@@ -8,7 +8,6 @@ import {Router} from '@angular/router';
 import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
 import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../auth/auth.service';
-import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 
@@ -87,10 +86,6 @@ export class HeaderComponent implements OnInit {
     this.currentLanguageIconPath = langItem.iconPath
   }
 
-  isSafeUrl(url: string): boolean {
-    return url.startsWith('/') || url.startsWith('./') || url.startsWith('../');
-  }
-
   sanitizeId(id: string): string {
     return id.replace(/[^a-zA-Z0-9\-_:.]/g, '');
   }
@@ -104,10 +99,4 @@ export class HeaderComponent implements OnInit {
     this.isBurgerMenuOpened = input.checked;
     this.isBurgerMenuExpanded.emit(this.isBurgerMenuOpened);
   }
-
-  navigateByUrl(url:string){
-    this.staticMethods.saveNavigate(url)
-  }
-
-  protected readonly faUserCircle = faUserCircle;
 }

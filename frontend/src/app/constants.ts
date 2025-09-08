@@ -148,14 +148,14 @@ export const navigationChildren = [
     isFaIcon:false,
     accessableRoles:['user','blogger','admin','moderator','super_admin']
   },
-  {
-    isQuitSystem:false,
-    iconPath:'setting.svg',
-    translationCode:'sidebarTranslations.settings',
-    linkToThePage:'/profile',
-    isFaIcon:false,
-    accessableRoles:['user','blogger','admin','moderator','super_admin']
-  }
+  // {
+  //   isQuitSystem:false,
+  //   iconPath:'setting.svg',
+  //   translationCode:'sidebarTranslations.settings',
+  //   linkToThePage:'/profile',
+  //   isFaIcon:false,
+  //   accessableRoles:['user','blogger','admin','moderator','super_admin']
+  // }
 ]
 
 export const adminConstants = {

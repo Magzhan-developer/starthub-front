@@ -1,18 +1,39 @@
 {
   "home-page": {
-    "main-title": "Make your dreams\ncome true with us"
+    "main-title": "Make your dreams come true with us",
     "main-subtitle": "Everything you wanted to know about startups. Comprehensive information, news, and independent expert assessments in one place.",
     "explore_startups": "Learn about startups",
+    "leave_rating": "Leave a rating",
     "become_an_expert": "Become an expert",
     "our_mission": "Our mission",
+    "why_we_here": "Why we here",
     "mission_description": "We have created a platform to provide comprehensive and objective information about startups. Our goal is to help investors and entrepreneurs make informed decisions.",
     "analyze": "Analyze",
     "explore": "Explore",
     "rate_startups": "Rate startups",
+    "analyze_desc": "Analyze",
+    "explore_desc": "Explore",
+    "rate_startups_desc": "Rate startups",
     "impact_title": "StartHub.kz: Your navigator in the world of startups",
     "impact_subtitle": "We collect and analyze information about startups from various industries, providing expert assessments and objective data for investors and entrepreneurs.",
+    "education_projects": "Educational Projects",
+    "education_description": "Startups that provide access to knowledge for everyone",
+    "charity_projects": "Charity Initiatives",
+    "charity_description": "Projects that help children and those in need",
+    "environmental_projects": "Environmental Projects",
+    "environmental_description": "Initiatives that make the environment better",
     "improve_startup_ecosystem": "Improve the startup ecosystem",
+    "our_values": "Our Values",
+    "our_values_desc": "We build everything on openness, support, and the power of community to create projects together that truly change the world.",
     "transparency": "Transparency",
+    "community": "Community",
+    "support": "Support",
+    "impact": "Impact",
+    "success_stories": "Success stories",
+    "story1_quote": "Thanks to StartHub, the boldest idea of preparing applicants for exams came to life, Alihan, founder of DEM Education",
+    "our_partners": "Our partners",
+    "wanna_join_movement": "Do you want to join the movement?",
+
     "for_investors_title": "For investors",
     "for_investors_subtitle": "Access comprehensive information about startups, expert assessments, and market analysis to make informed investment decisions.",
     "for_entrepreneurs_title": "For entrepreneurs",
@@ -23,5 +44,46 @@
   "login-page": {
     "login": "Login"
 
+  },
+
+  "sidebarTranslations": {
+    "mainPanel": "Main Panel",
+    "projects": "Projects",
+    "faq": "FAQ",
+    "profile": "Profile",
+    "contactUs": "Contact Us",
+    "settings": "Settings",
+    "quitSystem": "Log Out",
+    "manageUsers": "Manage Users",
+    "manageProjects": "Manage Projects",
+    "blog": "Articles",
+    "blog_create": "Create Article"
+  },
+
+  "footer": {
+    "title_part_create": "Bring",
+    "title_part_dreams_to_live": "your dreams to life",
+    "title_part_with_us": "with us!",
+
+    "about_platform": "About the platform",
+    "how_it_works": "How it works",
+    "rules": "Rules",
+    "security": "Security",
+    "contacts": "Contacts",
+    "email": "Email: o_sembinov@kbtu.kz",
+    "phone": "Phone: +7 777 203 04 03",
+    "address": "Address: Almaty, Tole Bi Street, 59",
+    "about_us": "About us",
+    "privacy_policy": "Privacy Policy",
+    "user_agreement": "User Agreement",
+    "terms_of_use": "Terms of Use",
+    "cookie_policy": "Cookie Policy",
+    "all_rights_reserved": "All rights reserved."
+  },
+
+  "btn-texts": {
+    "read_more_in_blog": "Read more on the blog",
+    "contact_us": "Contact us",
+    "login": "Login"
   }
 }
