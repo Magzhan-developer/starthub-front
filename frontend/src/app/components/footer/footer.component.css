@@ -38,6 +38,7 @@
   gap: 10px;
   span{
     font-size: clamp(1rem,1.5vw, 1.7rem);
+    text-transform: uppercase;
   }
 }
 .socialLinksBlock{
@@ -46,6 +47,7 @@
   img{
     width: clamp(1rem,3vw,3rem);
     aspect-ratio: 1/1;
+    cursor: pointer;
   }
 }
 .help-info{

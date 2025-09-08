@@ -10,7 +10,7 @@
   </div>
   <div class="links-block">
     <div class="links-block-with-icon flex1">
-      <span>{{'Социальные сети'}}</span>
+      <span>{{t('footer.social_links')}}</span>
       <div class="socialLinksBlock">
         <img *ngFor="let iconedLinks of withIconLinks.columnItems" [src]="'assets/icons/' + iconedLinks.iconPath" (click)="navigateByUrl(iconedLinks.link)" [alt]="'social link of ' + iconedLinks.name">
       </div>
