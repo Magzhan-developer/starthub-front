@@ -34,6 +34,26 @@
     "join_our_community_subtitle": "Модераторлар мен сарапшылардың өсіп келе жатқан қауымдастығының бөлігі болыңыз. Тәжірибе бөлісіңіз, сарапшылардан үйреніңіз және стартаптарды бағалау экожүйесінің дамуына үлес қосыңыз."
   },
 
+  "login-page": {
+    "login": "Кіру",
+    "forgot_password": "Құпиясөзді ұмыттыңыз ба?",
+    "do_not_have_account": "Тіркелгіңіз жоқ па?",
+    "register": "Тіркелу"
+  },
+
+  "password-forget-page": {
+    "forgot_password": "Құпиясөзді ұмыттыңыз ба?",
+    "password_update_desc": "Сайтта тіркелген электрондық поштаңызды енгізіңіз, сол поштаға құпиясөзді қалпына келтіру ақпараты жіберіледі.",
+    "enter_code": "Қауіпсіздік кодыңызды енгізіңіз",
+    "we_send_code_desc": "Біз сіздің поштаңызға 4 таңбалы код жібердік. Оны төменге енгізіңіз.",
+    "didnt_receive_code": "Кодты алмадыңыз ба?",
+    "get_code_one_more_time": "Қайтадан жіберу",
+    "new_pass_creation": "Жаңа құпиясөз құру",
+    "new_pass_condition": "Өзіңіз ғана білетін жаңа құпиясөз ойластырыңыз. Құпиясөз кемінде 8 таңбадан тұруы тиіс.",
+    "enter_new_password": "Жаңа құпиясөзді енгізіңіз",
+    "approve_new_password": "Жаңа құпиясөзді растаңыз"
+  },
+
   "footer": {
     "title_part_create": "Армандарыңызды",
     "title_part_dreams_to_live": "бізбен бірге шындыққа ",
@@ -55,10 +75,43 @@
     "all_rights_reserved": "Барлық құқықтар қорғалған."
   },
 
+  "sidebarTranslations": {
+    "mainPanel": "Басты панель",
+    "projects": "Жобалар",
+    "faq": "FAQ",
+    "profile": "Профиль",
+    "contactUs": "Бізбен байланысу",
+    "settings": "Баптаулар",
+    "quitSystem": "Шығу",
+    "manageUsers": "Пайдаланушыларды басқару",
+    "manageProjects": "Жобаларды басқару",
+    "blog": "Мақалалар",
+    "blog_create": "Мақала құру"
+  },
+
   "btn-texts": {
     "read_more_in_blog": "Толығырақ блогта оқу",
     "contact_us": "Бізбен байланысу",
-    "login": "Кіру"
+    "login": "Кіру",
+    "send": "Жіберу",
+    "save": "Сақтау",
+    "back": "Артқа"
+  },
+
+  "validation_messages": {
+    "validation_field_required": "Бұл өрісті толтыру міндетті",
+    "validation_enter_correct_email": "Дұрыс электрондық поштаны енгізіңіз"
+  },
+
+  "basicInputPlaceholders": {
+    "enter_email": "Электрондық пошта мекенжайын енгізіңіз",
+    "enter_password": "Құпиясөзді енгізіңіз"
+  },
+
+  "basicInputLabels": {
+    "email": "Электрондық пошта",
+    "email_short": "Пошта",
+    "password": "Құпиясөз"
   },
 
   "about_us": "Біз жайлы",
@@ -420,20 +473,6 @@
     "imageTooLarge": "Сурет өлшемі тым үлкен, ең көбі 5МБ рұқсат етіледі",
     "geographicalInconsistency": "Географиялық сәйкессіздік",
     "tooManyProjectSteps": "Жобадағы қадамдар саны тым көп, ең көбі 10 қадамға рұқсат етіледі"
-  },
-
-  "sidebarTranslations": {
-    "mainPanel": "Басты панель",
-    "projects": "Жобалар",
-    "faq": "FAQ",
-    "profile": "Профиль",
-    "contactUs": "Бізбен байланысу",
-    "settings": "Баптаулар",
-    "quitSystem": "Шығу",
-    "manageUsers": "Пайдаланушыларды басқару",
-    "manageProjects": "Жобаларды басқару",
-    "blog": "Мақалалар",
-    "blog_create": "Мақала құру"
   },
 
   "blogCreate":{

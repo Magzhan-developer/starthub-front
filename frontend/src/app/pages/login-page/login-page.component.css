@@ -36,32 +36,28 @@ input:focus{
   animation: gradientMove 15s ease infinite;
 }
 
-.loginPage-content{
-  display: flex;
-  align-items: center;
-}
 .loginPage-leftContent{
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   background-color: rgba(255, 255, 255, 0.15);
   border-radius: 25px;
-  padding: 7vh 5vw 15vh 5vw;
+  padding: clamp(1rem, 5vw, 4rem);
+  width: clamp(280px, 40vw, 500px);
+  min-height: clamp(300px, 50vh, 600px);
   overflow-y: auto;
 }
 .withIconBlock{
   display: flex;
-  gap: 1rem;
   align-items: center;
   span{
     font-family:'Manrope',Roboto, "Helvetica Neue", sans-serif;
-    font-size: clamp(3rem,2vw,5rem);
+    font-size: clamp(1.4rem,1.6vw,2rem);
   }
 
   img{
-    width: clamp(5rem,4vw,10rem);
+    width: clamp(3rem,4vw,5rem);
     aspect-ratio: 1/1;
   }
 }
@@ -99,7 +95,7 @@ input:focus{
 
   span{
     color: #FFFFFF80;
-    font-size: clamp(1rem,0.8vw,2rem);
+    font-size: clamp(1rem,0.8vw,1.2rem);
   }
 }
 .password-container{
@@ -164,44 +160,41 @@ input:focus{
   .loginPage-rightContent{
     display: none;
   }
-  .loginPage-leftContent{
-    min-width: 50vw;
-  }
-  .withIconBlock > span{
-    font-size: clamp(1rem, 3vw, 3rem);
-  }
+  /*.withIconBlock > span{*/
+  /*  font-size: clamp(1rem, 3vw, 3rem);*/
+  /*}*/
 
-  input{
-    font-size: clamp(1rem, 2vw, 2rem);
-  }
+  /*input{*/
+  /*  font-size: clamp(1rem, 2vw, 2rem);*/
+  /*}*/
 }
 
 @media (max-width: 992px) {
-  .withIconBlock > span{
-    font-size: clamp(1rem, 2.5vw, 3rem);
-  }
+  /*.withIconBlock > span{*/
+  /*  font-size: clamp(1rem, 2.5vw, 3rem);*/
+  /*}*/
 
-  input{
-    font-size: clamp(1rem, 2.5vw,3rem);
-  }
+  /*input{*/
+  /*  font-size: clamp(1rem, 2.5vw,3rem);*/
+  /*}*/
 }
 
 @media (max-width: 768px) {
-  .withIconBlock > span{
-    font-size: clamp(1rem, 3vw, 4rem);
-  }
+  /*.withIconBlock > span{*/
+  /*  font-size: clamp(1rem, 3vw, 4rem);*/
+  /*}*/
 
-  input{
-    font-size: clamp(1rem, 3vw,4rem);
-  }
+  /*input{*/
+  /*  font-size: clamp(1rem, 3vw,4rem);*/
+  /*}*/
 }
 
 @media (max-width: 576px) {
-  .withIconBlock > span{
-    font-size: clamp(1rem, 3.5vw, 5rem);
-  }
+  /*.withIconBlock > span{*/
+  /*  font-size: clamp(1rem, 3.5vw, 5rem);*/
+  /*}*/
 
-  input{
-    font-size: clamp(1rem, 4vw,5rem);
-  }
+  /*input{*/
+  /*  font-size: clamp(1rem, 4vw,5rem);*/
+  /*}*/
 }

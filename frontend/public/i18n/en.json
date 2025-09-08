@@ -40,9 +40,25 @@
     "join_our_community": "Join our community",
     "join_our_community_subtitle": "Become part of a growing community of moderators, experts. Share experiences, learn from experts, and contribute to the development of the startup evaluation ecosystem."
   },
-  "login-page": {
-    "login": "Login"
 
+  "login-page": {
+    "login": "Login",
+    "forgot_password": "Forgot password?",
+    "do_not_have_account": "Do not have an account?",
+    "register": "Register"
+  },
+
+  "password-forget-page": {
+    "forgot_password": "Forgot password?",
+    "password_update_desc": "Enter the email you used to register on the site, and the password recovery information will be sent to it.",
+    "enter_code": "Enter your security code",
+    "we_send_code_desc": "We have sent a 4-digit code to your email. Please enter it below.",
+    "didnt_receive_code": "Didn't receive the code?",
+    "get_code_one_more_time": "Send again",
+    "new_pass_creation": "Create a new password",
+    "new_pass_condition": "Please create a new password that only you will know. The password must contain at least 8 characters.",
+    "enter_new_password": "Enter new password",
+    "approve_new_password": "Confirm new password"
   },
 
   "sidebarTranslations": {
@@ -83,6 +99,25 @@
   "btn-texts": {
     "read_more_in_blog": "Read more on the blog",
     "contact_us": "Contact us",
-    "login": "Login"
+    "login": "Login",
+    "send": "Send",
+    "save": "Save",
+    "back": "Back"
+  },
+
+  "validation_messages": {
+    "validation_field_required": "This field is required",
+    "validation_enter_correct_email": "Please enter a valid email"
+  },
+
+  "basicInputPlaceholders": {
+    "enter_email": "Enter email address",
+    "enter_password": "Enter email password"
+  },
+
+  "basicInputLabels": {
+    "email": "Email",
+    "email_short": "Email",
+    "password": "Password"
   }
 }
