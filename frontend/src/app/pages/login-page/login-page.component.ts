@@ -97,7 +97,9 @@ export class LoginPageComponent{
               break
             default:
               this.notification.errorNotif({})
-
+          }
+          if(!err.error.code){
+            this.notification.errorNotif({})
           }
         }
       })

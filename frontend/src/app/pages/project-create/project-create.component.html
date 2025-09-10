@@ -100,7 +100,7 @@
                           <p class="noteDesc">{{'Примечание: Имена файлов должны быть читаемыми'}}</p>
                         </div>
                       </div>
-                      <input type="file" hidden #projectBusinessPlan (change)="onFileSelected($event)">
+                      <input type="file" accept="application/pdf" hidden #projectBusinessPlan (change)="onFileSelected($event)">
                       <div class="uploadCard">
                         <div class="uploadProjectImageCard">
                           <fa-icon [icon]="faArrowUpFromBracket" size="6x"></fa-icon>
