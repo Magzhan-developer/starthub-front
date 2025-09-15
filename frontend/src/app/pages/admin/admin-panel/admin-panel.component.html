@@ -1,24 +1,24 @@
-<app-coming-soon-wrapper [hideUnReleasedFeature]="true">
+<app-coming-soon-wrapper [hideUnReleasedFeature]="false">
 <app-container-with-loader [loading]="isPageLoading">
     <div class="admin-container">
-      <div class="admin-search-container">
+      <form class="admin-search-container" [formGroup]="filterForm">
         <div class="inputSearchTool">
           <img src="assets/icons/admin-searchLoop.svg" alt="">
-          <input type="text" [placeholder]="'Поиск'">
+          <input type="text" [placeholder]="'Поиск'" formControlName="name">
           <img src="assets/icons/contactUs-send-icon.svg" class="sendPlane" alt="">
         </div>
         <div class="filter-selects">
-          <mat-form-field style="flex: 1">
+          <mat-form-field style="flex: 1" *ngIf="mode === 'manage-users'">
             <mat-label>{{'Роль'}}</mat-label>
-            <mat-select style="color: white">
-              <mat-option *ngFor="let categoryItem of filterItems.roles"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+            <mat-select style="color: white" formControlName="role">
+              <mat-option *ngFor="let filterItem of manageUsers.roles"  [value]="filterItem.value">{{filterItem.label}}</mat-option>
             </mat-select>
           </mat-form-field>
 
           <mat-form-field style="flex: 1">
             <mat-label>{{'Статус'}}</mat-label>
-            <mat-select style="color: white">
-              <mat-option *ngFor="let categoryItem of filterItems.status"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+            <mat-select style="color: white" formControlName="status">
+              <mat-option *ngFor="let filterItem of (mode === 'manage-users' ? manageUsers.status : manageProjects.projectStatuses)"  [value]="filterItem.value">{{filterItem.label}}</mat-option>
             </mat-select>
           </mat-form-field>
 
@@ -30,7 +30,7 @@
           </mat-form-field>
 
         </div>
-      </div>
+      </form>
       <app-table [tableColumns]="mode === 'manage-users' ? manageUsersTableColumns : manageProjectsTableColumns" [tableData]="tableData"></app-table>
     </div>
 </app-container-with-loader>

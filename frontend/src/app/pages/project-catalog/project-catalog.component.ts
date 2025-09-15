@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {ApiUrlsService} from '../../services/api-urls.service';
 import { CommonModule } from '@angular/common';
 import {HttpParams} from '@angular/common/http';
@@ -18,7 +18,8 @@ import { DaysLeftPipe } from '../../pipes/days-left.pipe';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
-import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {projectCategory, projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 
 @Component({
   selector: 'app-project-catalog',
@@ -27,17 +28,23 @@ import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
   templateUrl: './project-catalog.component.html',
   styleUrls: ['./project-catalog.component.css']
 })
-export class ProjectCatalogComponent implements OnInit{
+export class ProjectCatalogComponent implements OnInit, OnDestroy{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  projects!:projectInfo[];
+  projects:projectInfo[] = [];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
   isLoadingProjects = false
   params = new HttpParams()
   defaultFilter = {
-    limit:10
+    status:'active',
+    // pageNumber:1,
+    limit:9,
   }
+  currentPageLimit = 9
+  currentPageNumber = 1
+  projectCategories!:projectCategory[]
+  private destroy$ = new Subject<void>()
   constructor(private ApiUrlsService: ApiUrlsService,
               private fb : FormBuilder,
               private _activatedRoute:ActivatedRoute,
@@ -45,31 +52,83 @@ export class ProjectCatalogComponent implements OnInit{
               private staticMethodsService:StaticMethodsService,
               private notification:NotificationService) {
       this.filterForm = this.fb.group({
-        enteredProjectName:[''],
-        category:[[]],
-        project_status:[''],
+        name:[''],
+        category:[''],
+        status:[''],
         projects_sort:[''],
       })
   }
 
   ngOnInit(): void {
-    this.loadProjects();
+    if(!this.hasQueryParams()){
+      this.updateQueryParams()
+    }
+    this.loadCategories()
+
+    this._activatedRoute.queryParams
+      .pipe(
+        filter(params => Object.keys(params).length > 0)
+      )
+      .subscribe(params => {
+      const formValues = {
+        name: params['name'] || '',
+        category: params['category'] || '',
+        status: params['status'] || '',
+      };
+
+      this.filterForm.patchValue(formValues, { emitEvent: false });
+      this.loadProjects();
+
+    });
+
+    this.filterForm.valueChanges
+      .pipe(debounceTime(300), takeUntil(this.destroy$))
+      .subscribe(values => {
+        const currentParams = { ...this._activatedRoute.snapshot.queryParams };
+        const newParams = { ...currentParams, ...values };
+        Object.keys(newParams).forEach(key => {
+          if (
+            newParams[key] === '' ||
+            newParams[key] === null ||
+            (Array.isArray(newParams[key]) && newParams[key].length === 0)
+          ) {
+            delete newParams[key];
+          }
+        });
+
+        this.router.navigate([], {
+          relativeTo: this._activatedRoute,
+          queryParams: newParams,
+          queryParamsHandling: 'merge',
+        });
+
+      });
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  loadCategories():void{
+    this.ApiUrlsService.project.getProjectCategories().subscribe({
+      next:res => {
+        this.projectCategories = [{id:0,name:'Все',slug:'all'},...res]
+      },
+      error:err => {
+        console.error('Ошибка при загрузке категории:',err)
+      }
+    })
   }
 
   loadProjects(): void {
     this.isLoadingProjects = true
-
-    Object.entries(this.defaultFilter).forEach(([key,value]) => {
-      this.params = this.params.set(key,value)
-    })
-    this.updateQueryParams()
-
-    this.ApiUrlsService.project.getProjects(this.params).subscribe({
+    this.ApiUrlsService.project.getProjects(this.queryParams).subscribe({
       next:data => {
-        this.projects = data
+        this.projects = Array.isArray(data) ? data : [];
         this.isLoadingProjects = false
       },
       error: error => {
+        this.notification.errorNotif({})
         this.isLoadingProjects = false
       }
     })
@@ -99,6 +158,14 @@ export class ProjectCatalogComponent implements OnInit{
     }
   }
 
+  get hasProjects(): boolean {
+    return this.projects.length > 0;
+  }
+
+  hasQueryParams(): boolean {
+    return Object.keys(this._activatedRoute.snapshot.queryParams).length > 0;
+  }
+
   updateQueryParams() {
     this.router.navigate([], {
       queryParams: this.defaultFilter,
@@ -106,15 +173,21 @@ export class ProjectCatalogComponent implements OnInit{
     });
   }
 
-  navigateToCreate(){
-    this.staticMethodsService.saveNavigate('/create-project')
+  get queryParams(): HttpParams {
+    let params = new HttpParams();
+    const query: Record<string, any> = {
+      ...this.defaultFilter,
+      ...this._activatedRoute.snapshot.queryParams
+    };
+
+    Object.keys(query).forEach(key => {
+      const value = query[key];
+      if (value !== null && value !== undefined && value !== '') {
+        params = params.set(key, value);
+      }
+    });
+
+    return params;
   }
 
-
-  getUuidValue(id:string | number){
-    const additionalString = `_project_${id}`
-    return  uuidv4().slice(0,12) + additionalString;
-  }
-
-  protected readonly faUserCircle = faUserCircle;
 }

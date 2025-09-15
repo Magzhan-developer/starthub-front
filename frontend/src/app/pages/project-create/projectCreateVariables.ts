@@ -167,33 +167,32 @@ export const projectCategories = [
 export const projectStages = [
   {
     projectStageId: 1,
-    projectStageLabel: 'Идея',
-    projectStageDesc:'Концепция и первоначальная идея',
-    projectStageCode:'idea'
-  },
-  {
-    projectStageId: 2,
-    projectStageLabel: 'Валидация',
-    projectStageDesc:'Проверка гипотез и рынка',
-    projectStageCode:'validation'
-  },
-  {
-    projectStageId: 3,
     projectStageLabel: 'Прототип',
     projectStageDesc:'Рабочий прототип продукта',
     projectStageCode:'prototype'
   },
   {
-    projectStageId: 4,
+    projectStageId: 2,
+    projectStageLabel: 'Идея',
+    projectStageDesc:'Концепция и первоначальная идея',
+    projectStageCode:'idea'
+  },{
+    projectStageId: 3,
     projectStageLabel: 'MVP',
     projectStageDesc:'Минимально жизнеспособный продукт',
     projectStageCode:'mvp'
   },
   {
-    projectStageId: 5,
+    projectStageId: 4,
     projectStageLabel: 'Масштабирование',
     projectStageDesc:'Готовый продукт для роста',
     projectStageCode:'scale'
+  },
+  {
+    projectStageId: 5,
+    projectStageLabel: 'Валидация',
+    projectStageDesc:'Проверка гипотез и рынка',
+    projectStageCode:'validation'
   },
 ];
 export const questionControls: Record<ControlCode, boolean> = {

@@ -5,7 +5,7 @@ import {
   MatColumnDef,
   MatHeaderCell,
   MatHeaderCellDef,
-  MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef,
+  MatHeaderRow, MatHeaderRowDef, MatNoDataRow, MatRow, MatRowDef,
   MatTable
 } from '@angular/material/table';
 import {NgClass, NgForOf, NgIf, NgStyle, NgSwitch, NgSwitchCase, NgSwitchDefault} from '@angular/common';
@@ -42,7 +42,8 @@ import {MatIconModule} from '@angular/material/icon';
     MatHeaderRowDef,
     MatIconButton,
     MatIconModule,
-    NgClass
+    NgClass,
+    MatNoDataRow
   ],
   standalone:true,
   templateUrl: './table.component.html',
@@ -58,7 +59,9 @@ export class TableComponent<T extends Record<string, any>> implements OnInit{
     })
   }
 
-
+  get hasTableData(): boolean {
+    return this.tableData && this.tableData.length > 0;
+  }
 
   protected readonly Array = Array;
 }

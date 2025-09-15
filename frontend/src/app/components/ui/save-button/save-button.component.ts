@@ -12,14 +12,10 @@ import {NgIf} from '@angular/common';
   templateUrl: './save-button.component.html',
   styleUrl: './save-button.component.css'
 })
-export class SaveButtonComponent implements OnInit{
+export class SaveButtonComponent {
   @Input() isChecked!: boolean;
   @Input() cardId?: number;
   @Input() onClickSaveButton!: Function;
   @Input() onChangeSaveButtonValue!: Function;
-
-  ngOnInit() {
-    console.log('isChecked:',this.isChecked)
-  }
 
 }

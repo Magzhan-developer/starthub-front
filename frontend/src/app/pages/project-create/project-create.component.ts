@@ -77,6 +77,7 @@ import {authResponseInterface} from '../login-page/login-page.component';
 import {HttpParams} from '@angular/common/http';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {ComingSoonWrapperComponent} from '../../components/coming-soon-wrapper/coming-soon-wrapper.component';
+import {TokenService} from '../../services/token-service';
 
 
 @Component({
@@ -180,7 +181,8 @@ export class ProjectCreateComponent implements OnInit{
     private fb: FormBuilder,
     private notification: NotificationService,
     private _router: Router,
-    private staticMethods: StaticMethodsService
+    private staticMethods: StaticMethodsService,
+    private tokenService:TokenService
   ) {
     this.createProjectForm = this.fb.group({
       projectName: ['', [Validators.required, Validators.minLength(2),Validators.maxLength(255)]],
@@ -323,6 +325,13 @@ export class ProjectCreateComponent implements OnInit{
     if(this.activeStep?.stepCode === 'teamInfo'){
       this.getAddress('region')
     }
+
+    this.ApiUrlsService.admin.getPermissions().subscribe({
+      next: data => {
+        console.log('permissions:',data)
+      }
+    })
+    console.log('decrypted token:',this.tokenService.decryptToken())
   }
 
   onProjectImageChange(event: any): void {
@@ -616,7 +625,7 @@ export class ProjectCreateComponent implements OnInit{
         description: this.createProjectForm.value.projectDescription,
         category_ids: this.createProjectForm.value.projectCategory,
         funding_model_id: this.createProjectForm.value.collectionModel,
-        stage: this.createProjectForm.value.projectStage,
+        stage_id: this.createProjectForm.value.projectStage,
         project_steps:this.futureGoalsChronology.map(({rowUUID,...rest}) => rest),
         goal_sum: Number(
           this.createProjectForm.value.targetSum
@@ -659,7 +668,7 @@ export class ProjectCreateComponent implements OnInit{
       company_founder: {
         first_name: this.createProjectForm.value.founderFirstName,
         last_name: this.createProjectForm.value.founderSecondName,
-        description: '',
+        description: 'default description',
       },
       ...(this.questionControls[ControlCode.OnCrowdfundingPlatform] && {
         crowdfunding: {
@@ -927,11 +936,9 @@ export class ProjectCreateComponent implements OnInit{
     if(type === 'model'){
       this.createProjectForm.get('collectionModel')?.setValue(id);
       this.selectedCollectionModel = this.collectionModels.find(colModel => colModel.funding_model_id === id);
-    }else if(type === 'stage'){
-      const foundStage = this.projectStages.find(elem => elem.projectStageId === id)
-      if(foundStage){
-        this.createProjectForm.get('projectStage')?.setValue(foundStage.projectStageCode);
-      }
+    }
+    else if(type === 'stage'){
+      this.createProjectForm.get('projectStage')?.setValue(id);
     }else if(type === 'category'){
       const control = this.createProjectForm.get('projectCategory');
       const value: number[] = control?.value || [];

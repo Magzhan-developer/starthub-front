@@ -1,11 +1,11 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ComingSoonWrapperComponent} from '../../../components/coming-soon-wrapper/coming-soon-wrapper.component';
 import {ContainerWithLoaderComponent} from '../../../components/container-with-loader/container-with-loader.component';
 import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
 import {MatInput, MatLabel, MatSuffix} from '@angular/material/input';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
 import {TableComponent} from '../../../components/table/table.component';
-import {adminConstants} from '../../../constants';
+import {adminConstants, catalogConstants} from '../../../constants';
 import {columnInterface} from '../../../components/table/tableComponentInfoInterface';
 import {Roles} from '../../../enums/rolesEnum';
 import {ApiUrlsService} from '../../../services/api-urls.service';
@@ -16,9 +16,12 @@ import {UserModificationComponent} from '../action-modals/user-modification/user
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
 import {MatOptionModule} from '@angular/material/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {projectInfo} from '../../../interfaces/projectData/projectInfoInterface';
 import {ProjectModificationComponent} from '../action-modals/project-modification/project-modification.component';
+import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
+import {QueryParamService} from '../../../services/query-param.service';
 
 export interface TableRow{
   id: number;
@@ -47,14 +50,17 @@ type modeTypes = 'manage-users' | 'manage-projects'
     NgForOf,
     TableComponent,
     MatSelectModule,
-    MatOptionModule
+    MatOptionModule,
+    NgIf,
+    ReactiveFormsModule
   ],
   standalone:true,
   templateUrl: './admin-panel.component.html',
   styleUrl: './admin-panel.component.css'
 })
-export class AdminPanelComponent implements OnInit{
-  filterItems = adminConstants.filterItems
+export class AdminPanelComponent implements OnInit, OnDestroy{
+  manageUsers = adminConstants.filterItems.manageUsers
+  manageProjects = adminConstants.filterItems.manageProjects
   manageUsersTableColumns:columnInterface[] = [
     {
       columnCode:'rowNumber',
@@ -173,33 +179,85 @@ export class AdminPanelComponent implements OnInit{
   ]
   tableData!:(TableRow | projectInfo)[]
   basicFilter = {
-    limit:20
+    limit:20,
+    status: 'active'
   }
   isPageLoading = false
   mode!: modeTypes | string
+  filterForm:FormGroup
+  private destroy$ = new Subject<void>()
   constructor(private _apiUrlService:ApiUrlsService,
               private _matDialog:MatDialog,
               private notification:NotificationService,
-              private route: ActivatedRoute) {
+              private route: ActivatedRoute,
+              private fb:FormBuilder,
+              private router:Router,
+              private queryParamService:QueryParamService,
+            ) {
+    this.filterForm = this.fb.group({
+      name:[''],
+      role:[''],
+      status:[''],
+    });
   }
 
   ngOnInit() {
-    this.loadData()
+    this.mode = this.route.snapshot.paramMap.get('mode') ?? 'manage-users'
+
+    if(!this.queryParamService.hasQueryParams()){
+      const filterObject = {
+        limit:20,
+        status:'active',
+      }
+      this.queryParamService.updateQueryParams(filterObject)
+    }
+
+    this.route.queryParams
+      .pipe(
+        filter(params => Object.keys(params).length > 0)
+      )
+      .subscribe(params => {
+        const formValues = {
+            name: params['name'] || '',
+            role: params['role'] || '',
+            status: params['status'] || '',
+          };
+          this.filterForm.patchValue(formValues, { emitEvent: false });
+          this.loadData();
+    });
+
+    this.filterForm.valueChanges
+      .pipe(debounceTime(300), takeUntil(this.destroy$))
+      .subscribe(values => {
+        const currentParams = { ...this.route.snapshot.queryParams };
+        const newParams = { ...currentParams, ...values };
+        Object.keys(newParams).forEach(key => {
+          if (
+            newParams[key] === '' ||
+            newParams[key] === null ||
+            (Array.isArray(newParams[key]) && newParams[key].length === 0)
+          ) {
+            delete newParams[key];
+          }
+        });
+
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: newParams,
+          queryParamsHandling: 'merge',
+        });
+
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   loadData(){
     this.isPageLoading = true
-    let params = new HttpParams();
-    Object.keys(this.basicFilter).forEach((key) => {
-      const typedKey = key as keyof typeof this.basicFilter;
-      const value = this.basicFilter[typedKey];
-      if (value !== null && value !== undefined) {
-        params = params.set(key, value);
-      }
-    });
-    this.route.paramMap.subscribe(paramsInfo => {
-      this.mode = paramsInfo.get('mode') || 'manage-users';
-      console.log('this.mode:',this.mode)
+    const params = this.queryParamService.queryParams;
       if(this.mode === 'manage-users'){
         this._apiUrlService.admin.getAllUsers(params).subscribe({
           next:res => {
@@ -211,7 +269,8 @@ export class AdminPanelComponent implements OnInit{
             this.isPageLoading = false
           }
         })
-      }else{
+      }
+      else{
         this._apiUrlService.project.getProjects(params).subscribe({
           next:res => {
             this.tableData = res
@@ -223,7 +282,6 @@ export class AdminPanelComponent implements OnInit{
           }
         })
       }
-    })
   }
   editUser(row:TableRow){
     if(this.mode === 'manage-users'){
@@ -238,7 +296,8 @@ export class AdminPanelComponent implements OnInit{
           this.loadData()
         }
       });
-    }else{
+    }
+    else{
       const dialogRef = this._matDialog.open(ProjectModificationComponent, {
         width: '40vw',
         minHeight: '20vh',

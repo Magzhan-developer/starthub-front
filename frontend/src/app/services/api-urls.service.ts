@@ -7,7 +7,7 @@ import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
 import {TokenService} from './token-service';
-import {projectInfo} from '../interfaces/projectData/projectInfoInterface';
+import {projectCategory, ProjectDetailedInfo, projectInfo} from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 import {Article, blogEntity} from '../interfaces/article';
 import {TableRow} from '../pages/admin/admin-panel/admin-panel.component';
@@ -119,23 +119,26 @@ export class ApiUrlsService {
       return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
     },
     getProjectById: (id:number) => {
-      return this._httpClient.get<projectInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
+      return this._httpClient.get<ProjectDetailedInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
     },
+
     createProject : (body:any) => {
       return this._httpClient.post<BasicResponse>(this.PROJECT_URL,body,{headers:this.getBasicHeader()})
     },
     deleteProject:(projectId:number) => {
       return this._httpClient.delete<BasicResponse>(`${this.PROJECT_URL}${projectId}`,{headers: this.getBasicHeader()})
     },
-    getCountryCode : () => {
-      return this._httpClient.get(this.COUNTRY_INFO_URL)
-    },
+
     addToFavourites : (projectId:number) => {
       return this._httpClient.post(`${this.USER_PERSONAL_INFO}me/favorites/${projectId}/`,{},{headers: this.getBasicHeader()})
     },
     removeFromFavourites: (projectId:number) => {
       return this._httpClient.delete(`${this.USER_PERSONAL_INFO}me/favorites/${projectId}/`,{headers: this.getBasicHeader()})
     },
+
+    getProjectCategories:() => {
+      return this._httpClient.get<projectCategory[]>(`${this.PROJECT_URL}/categories/`,{headers:this.getBasicHeader()})
+    }
   }
 
   addresses = {
@@ -168,6 +171,9 @@ export class ApiUrlsService {
     },
     updateUserRole:(userId:number,roleData:{add_role?:string,remove_role?:string}) => {
       return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}users/${userId}`, roleData,{headers:this.getBasicHeader()})
+    },
+    getPermissions:() => {
+      return this._httpClient.get(`${this.BASIC_URL}permissions/`,{headers:this.getBasicHeader()})
     }
   }
 }

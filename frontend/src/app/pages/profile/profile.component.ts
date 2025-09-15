@@ -1,16 +1,13 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {ApiUrlsService, userProfileInterface} from '../../services/api-urls.service';
-import {ProfileInfo, ProfileInfoResponse} from '../../interfaces/profileInfoResponse';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CountryISO, NgxIntlTelInputModule, SearchCountryField} from 'ngx-intl-tel-input';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
-import {projectsDataTypes, UserProjectsResponse} from '../../interfaces/userProjectsResponse';
-import {MatIcon, MatIconModule} from '@angular/material/icon';
+import {MatIconModule} from '@angular/material/icon';
 import {ActivatedRoute, Router} from '@angular/router';
 import {v4 as uuidv4} from 'uuid';
-import {TranslocoPipe, TranslocoService} from '@ngneat/transloco';
+import {TranslocoPipe} from '@ngneat/transloco';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 import {faCancel, faImage, faXmark} from '@fortawesome/free-solid-svg-icons';
 import {animate, style, transition, trigger} from '@angular/animations';
@@ -20,6 +17,7 @@ import {NotificationService} from '../../components/notification/notification.se
 import {HttpParams} from '@angular/common/http';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
 import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {Component, OnInit} from '@angular/core';
 @Component({
   selector: 'app-profile',
   imports: [
@@ -213,8 +211,11 @@ export class ProfileComponent implements OnInit{
 
     for (const key in currentValue) {
       if (currentValue.hasOwnProperty(key)) {
-        const originalValue = this.originalProfileInfo[key];
+        let originalValue;
         const current = currentValue[key];
+        if(this.originalProfileInfo){
+          originalValue = this.originalProfileInfo[key]
+        }
 
         // Простое сравнение — для примитивов
         if (originalValue !== current) {
@@ -288,6 +289,7 @@ export class ProfileComponent implements OnInit{
   saveProfileEdit(){
     this.formSubmitted = true
     if(this.profileForm.invalid){
+      console.log('invalid')
       return
     }
     const changedKeys = this.getChangedKeys()
@@ -296,7 +298,9 @@ export class ProfileComponent implements OnInit{
     changedKeys.forEach(key => {
       if (key === 'user_phoneNumber') {
         body.add_phone = this.profileForm.value['user_phoneNumber'].startsWith('+') ? this.profileForm.value['user_phoneNumber'] : '+' + this.profileForm.value['user_phoneNumber'];
-        body.remove_phone = this.originalProfileInfo['user_phoneNumber'];
+        if(this.originalProfileInfo){
+          body.remove_phone = this.originalProfileInfo['user_phoneNumber'];
+        }
       }else if(key === 'picture'){
         body['profile_picture'] = this.profileForm.value['picture']
       }else{

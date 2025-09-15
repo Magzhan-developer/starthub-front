@@ -1,39 +1,43 @@
 <div class="project-catalog-container">
-  <div class="searchPanelContainer">
+  <form class="searchPanelContainer" [formGroup]="filterForm">
     <div class="filterOptionsContainer">
       <mat-form-field style="flex: 1">
         <mat-label>{{'Категория'}}</mat-label>
-        <mat-select style="color: white">
-          <mat-option *ngFor="let categoryItem of filterItems.categories"  [value]="categoryItem.value">{{categoryItem.label}}</mat-option>
+        <mat-select style="color: white" formControlName="category">
+          <mat-option *ngFor="let categoryItem of projectCategories" [value]="categoryItem.name">{{categoryItem.name}}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field style="flex: 1">
         <mat-label>{{'Статус проекта'}}</mat-label>
-        <mat-select style="color: white">
+        <mat-select style="color: white" formControlName="status">
           <mat-option *ngFor="let projectStatus of filterItems.projectStatuses" [value]="projectStatus.value">{{projectStatus.label}}</mat-option>
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field style="flex: 1">
-        <mat-label>{{'Сортировка'}}</mat-label>
-        <mat-select style="color: white">
-          <mat-option *ngFor="let sortType of filterItems.sortTypes" [value]="sortType.value">{{sortType.label}}</mat-option>
-        </mat-select>
-      </mat-form-field>
+<!--      <mat-form-field style="flex: 1">-->
+<!--        <mat-label>{{'Сортировка'}}</mat-label>-->
+<!--        <mat-select style="color: white" formControlName="projects_sort">-->
+<!--          <mat-option *ngFor="let sortType of filterItems.sortTypes" [value]="sortType.value">{{sortType.label}}</mat-option>-->
+<!--        </mat-select>-->
+<!--      </mat-form-field>-->
     </div>
     <div class="searchInputContainer">
-      <input type="text" [placeholder]="'Поиск по проектам ...'">
+      <input type="text" formControlName="name" [placeholder]="'Поиск по проектам ...'">
       <button>{{'Поиск'}}</button>
     </div>
-  </div>
-  <app-container-with-loader [loading]="isLoadingProjects">
-    <div class="founded-projects">
+  </form>
+  <app-container-with-loader class="loader-grower" [loading]="isLoadingProjects">
+    <div class="founded-projects" *ngIf="hasProjects;else noProjects">
       <ng-container *ngFor="let project of projects">
         <app-basic-project-card [project]="project" [saveButtonNeed]="true" [onClickSaveButton]="onClickSaveButton" [onChangeSaveButtonValue]="onChangeSaveButtonValue"></app-basic-project-card>
       </ng-container>
     </div>
+    <ng-template #noProjects>
+      <div class="dsp-flex ai-center jc-center w100-h100">
+        <span class="noProjectFoundFs">{{'Проекты не нашлись'}}</span>
+      </div>
+    </ng-template>
   </app-container-with-loader>
-  <button (click)="navigateToCreate()" class="projectCreateBtn">{{'Создать проект'}}</button>
 </div>
 

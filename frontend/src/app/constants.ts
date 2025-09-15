@@ -21,10 +21,10 @@ export const catalogConstants = {
       { label: 'Активные', value: 'active' },
       { label: 'Завершенные', value: 'completed' },
       { label: 'Черновик', value: 'draft' },
-      { label: 'На модерации', value: 'underModeration' },
-      { label: 'Идёт сбор средств', value: 'fundraising' },
+      // { label: 'На модерации', value: 'under_moderation' },
+      // { label: 'Идёт сбор средств', value: 'fundraising' },
       { label: 'Приостановлен', value: 'suspended' },
-      { label: 'Отменен', value: 'cancelled' }
+      // { label: 'Отменен', value: 'cancelled' }
     ],
     sortTypes:[
       {label:'Сначала новые',value:'newOnesFirst'},
@@ -160,18 +160,30 @@ export const navigationChildren = [
 
 export const adminConstants = {
   filterItems:{
-    roles: [
-      { label: 'Все', value: 'allRoles' },
-      { label: 'Блогер', value: 'blogger' },
-      { label: 'Модератор', value: 'moderator' },
-      { label: 'Админ', value: 'admin' },
-      { label: 'Супер Админ', value: 'super_admin' },
-      { label: 'Обычный пользователь', value: 'generalUser' },
-    ],
-    status: [
-      { label: 'Все', value: 'allStatuses' },
-      { label: 'Активен', value: 'active' },
-      { label: 'Деактивирован', value: 'inactive' },
-    ],
+    manageUsers:{
+      roles: [
+        { label: 'Блогер', value: 'blogger' },
+        { label: 'Модератор', value: 'moderator' },
+        { label: 'Админ', value: 'admin' },
+        { label: 'Супер Админ', value: 'super_admin' },
+        { label: 'Обычный пользователь', value: 'user' },
+      ],
+      status: [
+        { label: 'Все', value: 'allStatuses' },
+        { label: 'Активен', value: 'active' },
+        { label: 'Деактивирован', value: 'inactive' },
+      ],
+    },
+    manageProjects:{
+      projectStatuses: [
+        { label: 'Активные', value: 'active' },
+        { label: 'Завершенные', value: 'completed' },
+        { label: 'Черновик', value: 'draft' },
+        // { label: 'На модерации', value: 'under_moderation' },
+        // { label: 'Идёт сбор средств', value: 'fundraising' },
+        { label: 'Приостановлен', value: 'suspended' },
+        // { label: 'Отменен', value: 'cancelled' }
+      ],
+    }
   }
 }

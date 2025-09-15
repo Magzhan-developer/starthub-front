@@ -11,6 +11,7 @@ import {ContainerWithLoaderComponent} from '../../components/container-with-load
 import {ProjectEditComponent} from './project-edit/project-edit.component';
 import {PlatformService} from '../../services/platform.service';
 import {NotificationService} from '../../components/notification/notification.service';
+import {TokenService} from '../../services/token-service';
 
 type modeTypes = 'show' | 'edit'
 
@@ -49,12 +50,12 @@ export class ProjectComponent implements OnInit {
     { label: "Этап", destinationPath: "stage" ,code:'stage'},
     { label: "Статус", destinationPath: "status" ,code:'status'}
   ];
-
   constructor(
     private route: ActivatedRoute,
     private apiUrlsService: ApiUrlsService,
     private platformService:PlatformService,
-    private notification:NotificationService
+    private notification:NotificationService,
+    private tokenService:TokenService
   ) {}
   ngOnInit(): void {
     const projectId = this.route.snapshot.paramMap.get('id');
@@ -77,20 +78,16 @@ export class ProjectComponent implements OnInit {
     this.apiUrlsService.project.getProjectById(Number(extractedId)).subscribe({
       next:(data) => {
         this.project = data;
-        this.apiUrlsService.profileApi.getUserOwnProfile().subscribe( {
-          next:(res:userProfileInterface) => {
-            if(data.creator_id === res.id){
-              this.isCurrentUserAuthorOfProject = true;
-              if(this.platformService.isMobile()){
-                this.notification.infoNotif({infoDescription:"unableEditingProjectOnMobile"})
-              }
-
-            }
-            this.isLoadingPage = false
-          }
-        })
+        if(data.user.id === Number(this.tokenService.decryptToken()?.sub)){
+          this.isCurrentUserAuthorOfProject = true;
+          // if(this.platformService.isMobile()){
+          //   this.notification.infoNotif({infoDescription:"unableEditingProjectOnMobile"})
+          // }
+        }
+        this.isLoadingPage = false
       },
       error:(error) => {
+        this.notification.errorNotif({})
         console.error('Ошибка при загрузке данных проекта', error);
         this.isLoadingPage = false
       },

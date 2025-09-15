@@ -1,11 +1,11 @@
 <app-container-with-loader [loading]="isLoadingPage">
   <div class="projectPage-mainContainer">
-    <h1 class="projectName">{{project.name}}</h1>
+    <h1 class="projectName">{{project?.name}}</h1>
     <div class="content-grided-container">
-      <div *ngIf="project.images.length === 0" class="defaultProjectInfoCard noPhotoBlock">
+      <div *ngIf="project?.media?.length === 0" class="defaultProjectInfoCard noPhotoBlock">
         {{'Отсутствуют фотографии проекта'}}
       </div>
-      <swiper-container *ngIf="project.images.length > 0" class="mySwiper" navigation="true" pagination="true" keyboard="true" mousewheel="true"
+      <swiper-container *ngIf="project.media.length > 0" class="mySwiper" navigation="true" pagination="true" keyboard="true" mousewheel="true"
                             css-mode="true">
               <ng-container *ngFor="let photo of project.images">
                 <swiper-slide>
@@ -38,7 +38,6 @@
     <div class="action-btns" *ngIf="isCurrentUserAuthorOfProject && !isMobile">
       <button class="bg-red" (click)="openModal('delete')">{{'Удалить проект'}}</button>
       <button class="bg-blue" (click)="openModal('edit')">{{'Редактировать'}}</button>
-      <button class="bg-white-blue" *ngIf="currentMode === 'edit'">{{'Сохранить'}}</button>
     </div>
 
   </div>

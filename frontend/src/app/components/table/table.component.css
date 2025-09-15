@@ -26,8 +26,8 @@ table{
 
 .table td {
   font-size: clamp(1rem,1vw,1.5rem);
-  text-align: left !important;
-  padding: 20px !important;
+  text-align: left;
+  padding: 20px;
   border-bottom: none !important;
   color: white;
 
