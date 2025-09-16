@@ -74,7 +74,7 @@
               </div>
             </div>
             <div class="form__group field">
-              <input type="email" formControlName="email" class="form__field" id="emailAddress" placeholder="Name" required="">
+              <input type="email" [disabled]="!!originalProfileInfo" [readonly]="originalProfileInfo" formControlName="email" class="form__field" id="emailAddress" placeholder="Name" required="">
               <label for="emailAddress" class="form__label">{{'Электронная почта'}}</label>
             </div>
             <div class="form__group field">
@@ -101,7 +101,7 @@
             <h1>{{'openYourProjectPotential' | transloco}}</h1>
             <span>{{'myProjectsDescription' | transloco}}</span>
             <h3>{{'createYourProject' | transloco}}</h3>
-            <button>{{'create_project_btn' | transloco}}</button>
+            <button (click)="navigateToPage('/create-project')">{{'create_project_btn' | transloco}}</button>
           </div>
           <img src="assets/images/myProject-2ngImage.svg" alt="myProject-2ndImage" id="myProject-2ndImage">
       </ng-container>

@@ -291,7 +291,7 @@
                         <span>{{'Стадия проекта'}}</span>
                       </div>
                       <div class="projectStages">
-                        <div class="projectStage" [class.selectedStage]="createProjectForm.get('projectStage')?.value === projectStage.projectStageCode" *ngFor="let projectStage of projectStages" (click)="selectValue('stage',projectStage.projectStageId)">
+                        <div class="projectStage" [class.selectedStage]="createProjectForm.get('projectStage')?.value === projectStage.projectStageId" *ngFor="let projectStage of projectStages" (click)="selectValue('stage',projectStage.projectStageId)">
                           <h3>{{projectStage.projectStageLabel}}</h3>
                           <span>{{projectStage.projectStageDesc}}</span>
                         </div>

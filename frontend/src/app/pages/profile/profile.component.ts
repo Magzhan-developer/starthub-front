@@ -228,6 +228,10 @@ export class ProfileComponent implements OnInit{
     return changedKeys;
     }
 
+  navigateToPage(route:string){
+    this.staticMethods.saveNavigate(route)
+  }
+
   changeTab(tabValue:string){
     this.selectedTab = tabValue
     this.staticMethods.updateQueryParams({...this.defaultFilter,currentTab:tabValue})
