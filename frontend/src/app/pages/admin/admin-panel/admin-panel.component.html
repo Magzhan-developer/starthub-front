@@ -31,7 +31,7 @@
 
         </div>
       </form>
-      <app-table [tableColumns]="mode === 'manage-users' ? manageUsersTableColumns : manageProjectsTableColumns" [tableData]="tableData"></app-table>
+      <app-table [onClickRow]="handleRowClick" [tableColumns]="mode === 'manage-users' ? manageUsersTableColumns : manageProjectsTableColumns" [tableData]="tableData"></app-table>
     </div>
 </app-container-with-loader>
 </app-coming-soon-wrapper>

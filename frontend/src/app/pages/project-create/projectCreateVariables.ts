@@ -159,7 +159,6 @@ export const projectCategories = [
   { label: 'FinTech', value: 'finTech', category_id: 5 },
   { label: 'Business Automation and Legal Tech', value: 'businessAutomationLegalTech', category_id: 6 },
   { label: 'EduTech', value: 'EduTech', category_id: 7 },
-  { label: 'FinTech', value: 'finTech', category_id: 8 },
   { label: 'Space and Aeronautics', value: 'spaceAndAeronautics', category_id: 9 },
 ];
 

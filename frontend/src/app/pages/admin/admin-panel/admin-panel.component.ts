@@ -22,6 +22,7 @@ import {ProjectModificationComponent} from '../action-modals/project-modificatio
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 import {QueryParamService} from '../../../services/query-param.service';
+import {StaticMethodsService} from '../../../utils/static-methods.service';
 
 export interface TableRow{
   id: number;
@@ -193,6 +194,7 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
               private fb:FormBuilder,
               private router:Router,
               private queryParamService:QueryParamService,
+              private staticMethods:StaticMethodsService,
             ) {
     this.filterForm = this.fb.group({
       name:[''],
@@ -203,7 +205,6 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
 
   ngOnInit() {
     this.mode = this.route.snapshot.paramMap.get('mode') ?? 'manage-users'
-
     if(!this.queryParamService.hasQueryParams()){
       const filterObject = {
         limit:20,
@@ -309,6 +310,15 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
           this.loadData()
         }
       });
+    }
+  }
+
+
+  handleRowClick = (row:projectInfo | TableRow) => {
+    console.log('this.mode:',this.mode)
+    if(this.mode === 'manage-projects'){
+      const projectId = this.staticMethods.getToughProjectId(row.id)
+      this.staticMethods.saveNavigate(`/project/${projectId}`)
     }
   }
 }

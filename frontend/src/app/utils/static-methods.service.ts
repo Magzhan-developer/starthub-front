@@ -139,6 +139,10 @@ export class StaticMethodsService {
     return  uuidv4().slice(0,12);
   }
 
+  getToughProjectId(projectId:string | number):string{
+    return  uuidv4().slice(0,12) + `_project_${projectId}`;
+  }
+
   slugify(text: string) {
     return text
       .toLowerCase()

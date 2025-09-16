@@ -7,7 +7,7 @@
       </div>
       <swiper-container *ngIf="project.media.length > 0" class="mySwiper" navigation="true" pagination="true" keyboard="true" mousewheel="true"
                             css-mode="true">
-              <ng-container *ngFor="let photo of project.images">
+              <ng-container *ngFor="let photo of project.media">
                 <swiper-slide>
                   <img [src]="photo" alt="Photo" />
                 </swiper-slide>

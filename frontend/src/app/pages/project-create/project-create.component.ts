@@ -186,7 +186,7 @@ export class ProjectCreateComponent implements OnInit{
   ) {
     this.createProjectForm = this.fb.group({
       projectName: ['', [Validators.required, Validators.minLength(2),Validators.maxLength(255)]],
-      projectDescription: ['',[Validators.required,Validators.maxLength(256)]],
+      projectDescription: ['',[Validators.required]],
       projectCategory: [[], [Validators.required]],
       projectGoals: ['', [Validators.required]],
       targetSum: ['', [Validators.required]],
@@ -979,7 +979,7 @@ export class ProjectCreateComponent implements OnInit{
 
   checkStepForValidity(): boolean {
     const currentStep = this.activeStep.stepCode;
-
+    console.log('form:',this.createProjectForm)
     if (currentStep === 'projectInfo') {
       return this.isValid('projectName') &&
         this.isValid('projectDescription') &&

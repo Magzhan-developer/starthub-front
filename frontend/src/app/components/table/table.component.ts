@@ -52,6 +52,7 @@ import {MatIconModule} from '@angular/material/icon';
 export class TableComponent<T extends Record<string, any>> implements OnInit{
   @Input() tableData:T[] = []
   @Input() tableColumns!:columnInterface[]
+  @Input() onClickRow!:(row : T) => void
   displayedColumns!:string[]
   ngOnInit() {
     this.displayedColumns = this.tableColumns.map((item) => {

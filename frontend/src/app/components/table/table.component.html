@@ -48,7 +48,7 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row;columns: displayedColumns;" class="table-data-row-style"></tr>
+      <tr mat-row *matRowDef="let row;columns: displayedColumns;" class="table-data-row-style" (click)="onClickRow(row)"></tr>
 
       <tr class="mat-row" *matNoDataRow>
         <td style="text-align: center;padding: 5rem 0" [attr.colspan]="displayedColumns.length">
