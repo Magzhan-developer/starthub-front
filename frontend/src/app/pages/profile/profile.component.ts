@@ -65,13 +65,14 @@ export class ProfileComponent implements OnInit{
     },{
       tabName:'profilePage.tabs.myProjects',
       tabValue:'myProjects',
-    },{
-      tabName:'profilePage.tabs.supportedProjects',
-      tabValue:'supportedProjects',
-    },{
-      tabName:'profilePage.tabs.chosenProjects',
-      tabValue:'chosenProjects',
     },
+    // {
+    //   tabName:'profilePage.tabs.supportedProjects',
+    //   tabValue:'supportedProjects',
+    // },{
+    //   tabName:'profilePage.tabs.chosenProjects',
+    //   tabValue:'chosenProjects',
+    // },
   ]
   defaultFilter = {
     currentTab:this.selectedTab,

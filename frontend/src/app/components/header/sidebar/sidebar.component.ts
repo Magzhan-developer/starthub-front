@@ -5,7 +5,7 @@ import {StaticMethodsService} from '../../../utils/static-methods.service';
 import {ApiUrlsService, userProfileInterface} from '../../../services/api-urls.service';
 import {NotificationService} from '../../notification/notification.service';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faArrowRightFromBracket} from '@fortawesome/free-solid-svg-icons';
+import {faArrowRightFromBracket, faUser} from '@fortawesome/free-solid-svg-icons';
 import {MatButtonModule} from '@angular/material/button';
 import {TokenService} from '../../../services/token-service';
 import {navigationChildren} from '../../../constants';
@@ -42,7 +42,6 @@ export class SidebarComponent implements OnInit{
       },
       error :(err) => {
         console.error('Ошибка при получении данных пользователя:',err)
-        this.staticMethods.saveNavigate('')
       }
     })
     const tokenInfo = this.tokenService.decryptToken()
@@ -66,4 +65,6 @@ export class SidebarComponent implements OnInit{
   }
 
   protected readonly faArrowRightFromBracket = faArrowRightFromBracket;
+  protected readonly faUser = faUser;
+  protected readonly URLSearchParams = URLSearchParams;
 }

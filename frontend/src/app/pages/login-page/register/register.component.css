@@ -45,7 +45,9 @@ input:focus{
   gap: 2rem;
   background-color: rgba(255, 255, 255, 0.15);
   border-radius: 25px;
-  padding: 5rem 5rem 10rem 5rem;
+  padding: clamp(1rem, 5vw, 4rem);
+  width: clamp(280px, 40vw, 500px);
+  min-height: clamp(300px, 50vh, 600px);
 }
 .withIconBlock{
   display: flex;
