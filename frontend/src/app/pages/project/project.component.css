@@ -20,7 +20,7 @@
   display: grid;
   grid-template-columns: 3fr 1fr;
   width: 100%;
-  gap: 5vw;
+  gap: 5rem;
 }
 .noPhotoBlock{
   display: flex;
@@ -76,6 +76,39 @@ swiper-slide img {
     font-size: clamp(1rem,1vw,2rem);
   }
 }
+.teamMemberCard{
+  align-self: start;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 10px;
+  background: #D9D9D91A;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+
+  &:hover{
+    transform: scale(1.02);
+    background: whitesmoke;
+    color: black;
+  }
+}
+.userCircle{
+  min-height: 3rem;
+  aspect-ratio: 1/1;
+  background: whitesmoke;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #1E70CE;
+}
+.teamMemberJob,.teamMemberName{
+  font-size: clamp(1.2rem,1.2vw,1.3rem);
+}
+.teamMemberName{
+  font-weight: 700;
+}
 
 .action-btns{
   align-self: self-end;
@@ -92,7 +125,9 @@ swiper-slide img {
 }
 
 
-
+.liFs{
+  font-size: clamp(1rem,1.1vw,1.2rem);
+}
 
 
 

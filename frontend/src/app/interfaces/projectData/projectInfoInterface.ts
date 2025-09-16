@@ -66,10 +66,10 @@ export interface ProjectDetailedInfo {
   incubator: Incubator | null;
   accelerator: Accelerator | null;
   crowdfunding: Crowdfunding | null;
-  investments: Investment[];
-  government_grants: GovernmentGrant[];
-  bootstraps: Bootstrap[];
-  bank_loans: BankLoan[];
+  investments: Investment[] | null;
+  government_grants: GovernmentGrant[] | null;
+  bootstraps: Bootstrap[] | null;
+  bank_loans: BankLoan[] | null;
 
   ltv: number | null;
   arpu: number | null;

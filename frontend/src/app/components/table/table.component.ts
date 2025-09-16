@@ -59,6 +59,10 @@ export class TableComponent<T extends Record<string, any>> implements OnInit{
       return item.columnCode
     })
   }
+  onActionClick(event: MouseEvent, btn: any, element: any): void {
+    event.stopPropagation();
+    btn.onClick(element);
+  }
 
   get hasTableData(): boolean {
     return this.tableData && this.tableData.length > 0;

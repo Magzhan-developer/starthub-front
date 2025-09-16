@@ -14,7 +14,7 @@
             <button *ngFor="let btn of tableColumn.buttonTypes"
                     class="actionBtn"
                     [ngClass]="btn.type === 'edit' ? 'bg-white-blue': 'bg-red'"
-                    (click)="btn.onClick(element)">
+                    (click)="onActionClick($event, btn, element)">
               <mat-icon *ngIf="btn.type === 'edit'">edit</mat-icon>
               <mat-icon *ngIf="btn.type === 'delete'">delete</mat-icon>
               <span>{{btn.type === 'edit' ? 'Редактировать' : 'Удалить'}}</span>

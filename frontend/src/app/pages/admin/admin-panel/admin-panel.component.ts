@@ -315,7 +315,6 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
 
 
   handleRowClick = (row:projectInfo | TableRow) => {
-    console.log('this.mode:',this.mode)
     if(this.mode === 'manage-projects'){
       const projectId = this.staticMethods.getToughProjectId(row.id)
       this.staticMethods.saveNavigate(`/project/${projectId}`)

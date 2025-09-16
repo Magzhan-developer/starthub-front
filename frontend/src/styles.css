@@ -341,12 +341,18 @@ input[type="number"] {
 .gap-2rem{
   gap: 2rem;
 }
+.gap-5rem{
+  gap: 5rem;
+}
 
 .ai-center{
   align-items: center;
 }
 .jc-sb{
   justify-content: space-between;
+}
+.as-stretch{
+  align-self: stretch;
 }
 .disabledBtn{
   background: rgba(128,128,128,0.4);

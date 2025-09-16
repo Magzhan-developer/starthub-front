@@ -12,6 +12,18 @@ import {ProjectEditComponent} from './project-edit/project-edit.component';
 import {PlatformService} from '../../services/platform.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {TokenService} from '../../services/token-service';
+import {ProjectDetailedInfo, UsefulLink} from '../../interfaces/projectData/projectInfoInterface';
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
+import {
+  faArrowUpRightFromSquare, faGlobe,
+  faHouse,
+  faLink,
+  faPeopleGroup,
+  faShield,
+  faUser
+} from '@fortawesome/free-solid-svg-icons';
+import {faFile} from '@fortawesome/free-solid-svg-icons/faFile';
+import {StaticMethodsService} from '../../utils/static-methods.service';
 
 type modeTypes = 'show' | 'edit'
 
@@ -21,12 +33,12 @@ type modeTypes = 'show' | 'edit'
   styleUrls: ['./project.component.css'],
   standalone:true,
   schemas:[CUSTOM_ELEMENTS_SCHEMA],
-  imports: [CommonModule, MatProgressSpinner, MatButtonModule, MatDialogModule, ContainerWithLoaderComponent]
+  imports: [CommonModule, MatProgressSpinner, MatButtonModule, MatDialogModule, ContainerWithLoaderComponent, FaIconComponent]
 })
 export class ProjectComponent implements OnInit {
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  project: any;
+  project!: ProjectDetailedInfo;
   isLoadingPage:boolean = false
   isCurrentUserAuthorOfProject:boolean = false;
   dialog = inject(MatDialog)
@@ -55,7 +67,8 @@ export class ProjectComponent implements OnInit {
     private apiUrlsService: ApiUrlsService,
     private platformService:PlatformService,
     private notification:NotificationService,
-    private tokenService:TokenService
+    private tokenService:TokenService,
+    private staticMethods:StaticMethodsService
   ) {}
   ngOnInit(): void {
     const projectId = this.route.snapshot.paramMap.get('id');
@@ -93,6 +106,10 @@ export class ProjectComponent implements OnInit {
       },
     }
     );
+  }
+
+  openLink(usefullLink:UsefulLink){
+    this.staticMethods.saveNavigate(usefullLink.url)
   }
 
   getNestedValue(obj: any, path: string): any {
@@ -133,4 +150,13 @@ export class ProjectComponent implements OnInit {
       })
     }
   }
+
+  protected readonly faPeopleGroup = faPeopleGroup;
+  protected readonly faUser = faUser;
+  protected readonly faShield = faShield;
+  protected readonly faHouse = faHouse;
+  protected readonly faFile = faFile;
+  protected readonly faArrowUpRightFromSquare = faArrowUpRightFromSquare;
+  protected readonly faLink = faLink;
+  protected readonly faGlobe = faGlobe;
 }

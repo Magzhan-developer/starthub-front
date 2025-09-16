@@ -23,17 +23,82 @@
       </div>
 
       <div class="defaultProjectInfoCard defaultProjectInfo">
-        <h2>{{'Цели и задачи'}}</h2>
-        <span>{{project.goals ?? ''}}</span>
+        <h2>{{'Цель проекта'}}</h2>
+        <span>{{project?.goal_description ?? ''}}</span>
+      </div>
+
+      <div class="dsp-flex flex-directionColumn gap-5rem">
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <h2>{{'Задачи и будущие планы'}}</h2>
+          <ul class="dsp-flex flex-directionColumn gap-10">
+            <li *ngFor="let step of project.steps" class="liFs">{{(step.name + ' - ' + step?.description)}}</li>
+          </ul>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <div class="dsp-flex gap-1rem ai-center">
+            <h2>{{'Команда проекта'}}</h2>
+            <fa-icon [icon]="faPeopleGroup" size="2x"></fa-icon>
+          </div>
+          <div style="display: grid;grid-template-columns: repeat(2,1fr);gap: 20px">
+            <div class="teamMemberCard">
+              <div class="userCircle">
+                <fa-icon [icon]="faUser" size="1x" style="color: black"></fa-icon>
+              </div>
+              <div class="dsp-flex gap-10">
+                <span class="teamMemberName">{{project.company.founder.name + ' ' + project.company.founder.surname}}</span>
+                <span class="teamMemberJob">-</span>
+                <span class="teamMemberJob">{{'Founder'}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <div class="dsp-flex jc-sb ai-center">
+            <h2>{{'Информация об Организации'}}</h2>
+            <fa-icon [icon]="faShield" size="2x"></fa-icon>
+          </div>
+          <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 10px">
+            <div class="teamMemberCard" style="flex-direction: column">
+              <div class="dsp-flex gap-10 ai-center">
+                <fa-icon [icon]="faHouse" size="1x"></fa-icon>
+                <span>{{'Управляющая Организация'}}</span>
+              </div>
+              <span>{{project.company.name}}</span>
+            </div>
+            <div class="teamMemberCard" style="flex-direction: column">
+              <div class="dsp-flex gap-10 ai-center">
+                <fa-icon [icon]="faFile" size="1x"></fa-icon>
+                <span>{{'БИН/ИИН Номер'}}</span>
+              </div>
+              <span>{{project.company.business_id}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <div class="dsp-flex gap-1rem ai-center">
+            <fa-icon [icon]="faLink" size="2x"></fa-icon>
+            <h2>{{'Полезные ссылки и документы'}}</h2>
+          </div>
+          <ng-container *ngIf="project.useful_links">
+            <div *ngFor="let usefullLink of project.useful_links" class="teamMemberCard jc-sb" style="align-self: stretch" (click)="openLink(usefullLink)">
+              <div class="dsp-flex gap-10 ai-center">
+                <fa-icon size="1x" [icon]="faGlobe"></fa-icon>
+                <span>{{usefullLink.name}}</span>
+              </div>
+              <fa-icon [icon]="faArrowUpRightFromSquare" size="1x"></fa-icon>
+            </div>
+          </ng-container>
+        </div>
       </div>
 
     </div>
-    <div class="defaultProjectInfoCard defaultProjectInfo" style="align-self: stretch">
-      <h2>{{'Дополнительные цели'}}</h2>
-    </div>
-    <div class="defaultProjectInfoCard defaultProjectInfo" style="align-self: stretch">
-      <h2>{{'Обновления проекта'}}</h2>
-    </div>
+<!--    <div class="defaultProjectInfoCard defaultProjectInfo" style="align-self: stretch">-->
+<!--      <h2>{{'Дополнительные цели'}}</h2>-->
+<!--    </div>-->
+<!--    <div class="defaultProjectInfoCard defaultProjectInfo" style="align-self: stretch">-->
+<!--      <h2>{{'Обновления проекта'}}</h2>-->
+<!--    </div>-->
 
     <div class="action-btns" *ngIf="isCurrentUserAuthorOfProject && !isMobile">
       <button class="bg-red" (click)="openModal('delete')">{{'Удалить проект'}}</button>
