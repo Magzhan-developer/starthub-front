@@ -97,7 +97,6 @@ export class UserModificationComponent implements OnInit{
         last_name: (this.userInfo.last_name === 'default last name' ? 'Отсутствует' : this.userInfo.last_name),
         email: this.userInfo.email
       });
-      console.log('userInfo:',this.userInfo)
 
       const roles = Array.isArray(this.userInfo.roles) ? this.userInfo.roles : [this.userInfo.roles ?? 'user'];
       const decryptedToken = this._tokenService.decryptToken()

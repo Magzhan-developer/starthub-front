@@ -177,12 +177,12 @@ export const adminConstants = {
     manageProjects:{
       projectStatuses: [
         { label: 'Активные', value: 'active' },
+        { label: 'На модерации', value: 'under_moderation' },
         { label: 'Завершенные', value: 'completed' },
         { label: 'Черновик', value: 'draft' },
-        // { label: 'На модерации', value: 'under_moderation' },
         // { label: 'Идёт сбор средств', value: 'fundraising' },
         { label: 'Приостановлен', value: 'suspended' },
-        // { label: 'Отменен', value: 'cancelled' }
+        { label: 'Отменен', value: 'cancelled' }
       ],
     }
   }

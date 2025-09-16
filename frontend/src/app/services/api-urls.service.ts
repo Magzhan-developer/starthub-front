@@ -174,6 +174,15 @@ export class ApiUrlsService {
     },
     getPermissions:() => {
       return this._httpClient.get(`${this.BASIC_URL}permissions/`,{headers:this.getBasicHeader()})
+    },
+    rejectProject:(projectId:number,report:{report:string}) => {
+      return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}projects/submissions/${projectId}/reject/`,report,{headers:this.getBasicHeader()})
+    },
+    deactivateProject:(projectId:number) => {
+      return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}projects/${projectId}/deactivate/`,{},{headers:this.getBasicHeader()})
+    },
+    activateProject:(projectId:number) => {
+      return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}projects/submissions/${projectId}/approve/`,{},{headers:this.getBasicHeader()})
     }
   }
 }

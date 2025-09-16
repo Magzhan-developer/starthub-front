@@ -54,6 +54,12 @@
     "approve_new_password": "Жаңа құпиясөзді растаңыз"
   },
 
+  "admin-page": {
+    "success_rejection": "Жоба сәтті қайта қайтарылды!",
+    "success_deactivation": "Жоба сәтті өшірілді!",
+    "success_activation": "Жоба сәтті іске қосылды!"
+  },
+
   "footer": {
     "title_part_create": "Армандарыңызды",
     "title_part_dreams_to_live": "бізбен бірге шындыққа ",

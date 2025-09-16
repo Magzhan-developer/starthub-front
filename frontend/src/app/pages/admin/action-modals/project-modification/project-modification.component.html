@@ -1,1 +1,16 @@
-<p>project-modification works!</p>
+<app-container-with-loader [loading]="isProcessLoading">
+  <div class="editProjectContainer">
+  <!--  <div class="loading-bg-styles spinner-backyard-additional-styles" *ngIf="isProcessLoading"></div>-->
+  <!--  <mat-spinner *ngIf="isProcessLoading" class="mat-spinner-centralized spinner-additional-styles"></mat-spinner>-->
+    <h2>{{'Редактирование проекта - ' + projectInfo.name}}</h2>
+    <div class="dsp-flex flex-directionColumn" style="margin-bottom: 1rem">
+      <textarea @fadeSlide *ngIf="isRejectReportTextAreaVisible" [(ngModel)]="rejectReport" [placeholder]="'Напишите причину отказа...'"></textarea>
+      <span *ngIf="isRejectReportTextAreaVisible && !rejectReport" class="color-red" style="font-size: clamp(1rem,1vw,1.2rem)">{{'validation_messages.validation_field_required' | transloco}}</span>
+    </div>
+    <div class="dsp-flex gap-10">
+      <button class="btn deactivated-bg" *ngIf="projectInfo.status !== 'under_moderation'" (click)="manageAction('deactivate')">{{'Деактивировать проект'}}</button>
+      <button class="btn reddish-bg" *ngIf="projectInfo.status === 'under_moderation'" (click)="manageAction('reject')">{{'Отклонить проект'}}</button>
+      <button class="btn success-bg" *ngIf="projectInfo.status === 'under_moderation'" (click)="manageAction('activate')">{{'Активировать проект'}}</button>
+    </div>
+  </div>
+</app-container-with-loader>

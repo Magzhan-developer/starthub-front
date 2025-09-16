@@ -60,6 +60,12 @@
     "approve_new_password": "Подтвердите новый пароль"
   },
 
+  "admin-page": {
+    "success_rejection": "Проект успешно отклонен!",
+    "success_deactivation": "Проект успешно деактивирован!",
+    "success_activation": "Проект успешно активирован!"
+  },
+
   "footer": {
     "title_part_create": "Воплощайте",
     "title_part_dreams_to_live": "мечты в реальность вместе",

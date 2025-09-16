@@ -61,6 +61,12 @@
     "approve_new_password": "Confirm new password"
   },
 
+  "admin-page": {
+    "success_rejection": "Project successfully rejected!",
+    "success_deactivation": "Project successfully deactivated!",
+    "success_activation": "Project successfully activated!"
+  },
+
   "sidebarTranslations": {
     "mainPanel": "Main Panel",
     "projects": "Projects",
@@ -119,5 +125,5 @@
     "email": "Email",
     "email_short": "Email",
     "password": "Password"
-  }
+  },
 }

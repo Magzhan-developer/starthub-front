@@ -202,6 +202,19 @@ mat-icon {
   height: 100%;
   z-index: 1000;
 }
+.spinner-backyard-additional-styles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.spinner-additional-styles {
+  position: absolute;
+  top: 28%;
+  left: 40%
+}
 
 .bg-w-opacity-06{
   background: rgba(255, 255, 255,0.6);

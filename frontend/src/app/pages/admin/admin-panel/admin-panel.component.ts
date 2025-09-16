@@ -300,7 +300,7 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
     else{
       const dialogRef = this._matDialog.open(ProjectModificationComponent, {
         width: '40vw',
-        minHeight: '20vh',
+        height:'auto',
         data: row
       });
 
