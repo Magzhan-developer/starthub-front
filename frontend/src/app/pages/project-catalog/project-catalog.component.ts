@@ -18,7 +18,7 @@ import { DaysLeftPipe } from '../../pipes/days-left.pipe';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
-import {projectCategory, projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {projectCategory, ProjectDetailedInfo, projectInfo} from '../../interfaces/projectData/projectInfoInterface';
 import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 
 @Component({
@@ -31,7 +31,7 @@ import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 export class ProjectCatalogComponent implements OnInit, OnDestroy{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  projects:projectInfo[] = [];
+  projects:ProjectDetailedInfo[] = [];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
   isLoadingProjects = false

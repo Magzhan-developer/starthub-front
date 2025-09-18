@@ -7,7 +7,12 @@ import {authResponseInterface} from '../pages/login-page/login-page.component';
 import {baseAuthResponseInterface} from '../interfaces/authResponseInterface';
 import {ServiceCommonConstants} from './service-common.constants';
 import {TokenService} from './token-service';
-import {projectCategory, ProjectDetailedInfo, projectInfo} from '../interfaces/projectData/projectInfoInterface';
+import {
+  FundingModel,
+  projectCategory,
+  ProjectDetailedInfo,
+  projectInfo
+} from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 import {Article, blogEntity} from '../interfaces/article';
 import {TableRow} from '../pages/admin/admin-panel/admin-panel.component';
@@ -46,7 +51,7 @@ export interface userProfileUpdateBody{
 })
 export class ApiUrlsService {
 
-  private readonly BASIC_URL = `${ServiceCommonConstants.BASE_URL}`;
+  private readonly BASE_URL = `${ServiceCommonConstants.BASE_URL}`;
   private readonly AUTH_URL = `${ServiceCommonConstants.AUTH_URL}`;
   private readonly PROJECT_URL = `${ServiceCommonConstants.PROJECT_URL}`;
   private readonly COUNTRY_INFO_URL = `${ServiceCommonConstants.COUNTRY_INFO_URL}`;
@@ -116,7 +121,7 @@ export class ApiUrlsService {
 
   project = {
     getProjects: (params : HttpParams)  => {
-      return this._httpClient.get<projectInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
+      return this._httpClient.get<ProjectDetailedInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
     },
     getProjectById: (id:number) => {
       return this._httpClient.get<ProjectDetailedInfo>(`${this.PROJECT_URL}/${id}`,{headers:this.getBasicHeader()})
@@ -138,30 +143,35 @@ export class ApiUrlsService {
 
     getProjectCategories:() => {
       return this._httpClient.get<projectCategory[]>(`${this.PROJECT_URL}/categories/`,{headers:this.getBasicHeader()})
-    }
+    },
+
+    getFundingModel:() => {
+      return this._httpClient.get<FundingModel[]>(`${this.BASE_URL}funding-models/`,{headers:this.getBasicHeader()})
+    },
+
   }
 
   addresses = {
     getCitiesInAllLanguages :(params:HttpParams) => {
-      return this._httpClient.get<cityType[]>(`${this.BASIC_URL}cities/?lang=kk,ru,en`, {params})
+      return this._httpClient.get<cityType[]>(`${this.BASE_URL}cities/?lang=kk,ru,en`, {params})
     },
     getRegions : () => {
-      return this._httpClient.get<addressTypes[]>(`${this.BASIC_URL}regions/?lang=ru,en,kk`)
+      return this._httpClient.get<addressTypes[]>(`${this.BASE_URL}regions/?lang=ru,en,kk`)
     },
   }
 
   blog = {
     createNewBlogPost:(body:any) => {
-      return this._httpClient.post<baseAuthResponseInterface>(`${this.BASIC_URL}news/`, body,{headers:this.getBasicHeader()})
+      return this._httpClient.post<baseAuthResponseInterface>(`${this.BASE_URL}news/`, body,{headers:this.getBasicHeader()})
     },
     getNews:(params:HttpParams) => {
-      return this._httpClient.get<Article[]>(`${this.BASIC_URL}news/`, {headers:this.getBasicHeader(),params})
+      return this._httpClient.get<Article[]>(`${this.BASE_URL}news/`, {headers:this.getBasicHeader(),params})
     },
     getBlogById:(blogId:number) => {
-      return this._httpClient.get<blogEntity>(`${this.BASIC_URL}news/${blogId}`, {headers:this.getBasicHeader()})
+      return this._httpClient.get<blogEntity>(`${this.BASE_URL}news/${blogId}`, {headers:this.getBasicHeader()})
     },
     deleteNews:(blogId:number) => {
-      return this._httpClient.delete<baseAuthResponseInterface>(`${this.BASIC_URL}news/${blogId}`, {headers:this.getBasicHeader()})
+      return this._httpClient.delete<baseAuthResponseInterface>(`${this.BASE_URL}news/${blogId}`, {headers:this.getBasicHeader()})
     }
   }
 
@@ -173,7 +183,7 @@ export class ApiUrlsService {
       return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}users/${userId}`, roleData,{headers:this.getBasicHeader()})
     },
     getPermissions:() => {
-      return this._httpClient.get(`${this.BASIC_URL}permissions/`,{headers:this.getBasicHeader()})
+      return this._httpClient.get(`${this.BASE_URL}permissions/`,{headers:this.getBasicHeader()})
     },
     rejectProject:(projectId:number,report:{report:string}) => {
       return this._httpClient.patch<baseAuthResponseInterface>(`${this.ADMIN_URL}projects/submissions/${projectId}/reject/`,report,{headers:this.getBasicHeader()})

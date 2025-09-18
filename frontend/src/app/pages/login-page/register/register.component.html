@@ -15,7 +15,7 @@
                      [placeholder]="t(lbtRegistration.placeholderText)"
                      [autocomplete]="lbtRegistration.type === 'email' ? 'email' : 'off'">
               <button *ngIf="['repeatPasswordRegister','passwordRegister'].includes(lbtRegistration.frmCtrlName)" type="button" (click)="togglePassword(lbtRegistration)" class="toggle-btn">
-                <fa-icon [icon]="getEyeIcon(lbtRegistration.frmCtrlName)" style="font-size: 2vh;color: rgba(0,0,0,0.5)"></fa-icon>
+                <fa-icon [icon]="getEyeIcon(lbtRegistration.frmCtrlName)" style="font-size: clamp(1.4rem,1.4vw,1.5rem);color: rgba(0,0,0,0.5)"></fa-icon>
               </button>
             </div>
             <span

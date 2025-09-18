@@ -17,7 +17,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
 import {MatOptionModule} from '@angular/material/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {projectInfo} from '../../../interfaces/projectData/projectInfoInterface';
+import {ProjectDetailedInfo, projectInfo} from '../../../interfaces/projectData/projectInfoInterface';
 import {ProjectModificationComponent} from '../action-modals/project-modification/project-modification.component';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
@@ -178,7 +178,7 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
       }]
     },
   ]
-  tableData!:(TableRow | projectInfo)[]
+  tableData!:(TableRow | ProjectDetailedInfo)[]
   basicFilter = {
     limit:20,
     status: 'active'
@@ -314,7 +314,7 @@ export class AdminPanelComponent implements OnInit, OnDestroy{
   }
 
 
-  handleRowClick = (row:projectInfo | TableRow) => {
+  handleRowClick = (row:ProjectDetailedInfo | TableRow) => {
     if(this.mode === 'manage-projects'){
       const projectId = this.staticMethods.getToughProjectId(row.id)
       this.staticMethods.saveNavigate(`/project/${projectId}`)

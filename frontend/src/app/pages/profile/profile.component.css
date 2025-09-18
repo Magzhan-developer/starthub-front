@@ -386,6 +386,10 @@
   justify-content: center;
   gap: 2vh;
   align-items: center;
+
+  h1{
+    text-align: center ;
+  }
 }
   #myProject-1image{
   /*  position: absolute;*/

@@ -17,7 +17,7 @@
                 <div class="password-container">
                   <input [type]="showPassword ? 'text' : 'password'" formControlName="password" [placeholder]="'basicInputPlaceholders.enter_password' | transloco" autocomplete="off">
                   <button type="button" (click)="togglePassword()" class="toggle-btn">
-                    <fa-icon [icon]="showPassword ? faEye : faEyeSlash" style="font-size: 2vh;color: rgba(0,0,0,0.5)"></fa-icon>
+                    <fa-icon [icon]="showPassword ? faEye : faEyeSlash" style="font-size: clamp(1.4rem,1.4vw,1.5rem);color: rgba(0,0,0,0.5)"></fa-icon>
                   </button>
                 </div>
               </div >

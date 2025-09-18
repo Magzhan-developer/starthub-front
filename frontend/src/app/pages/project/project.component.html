@@ -1,38 +1,177 @@
 <app-container-with-loader [loading]="isLoadingPage">
   <div class="projectPage-mainContainer">
-    <h1 class="projectName">{{project?.name}}</h1>
-    <div class="content-grided-container">
-      <div *ngIf="project?.media?.length === 0" class="defaultProjectInfoCard noPhotoBlock">
-        {{'Отсутствуют фотографии проекта'}}
-      </div>
-      <swiper-container *ngIf="project.media.length > 0" class="mySwiper" navigation="true" pagination="true" keyboard="true" mousewheel="true"
-                            css-mode="true">
-              <ng-container *ngFor="let photo of project.media">
-                <swiper-slide>
-                  <img [src]="photo" alt="Photo" />
-                </swiper-slide>
-              </ng-container>
-      </swiper-container>
-      <div class="defaultProjectInfoCard companyInfo">
-        <span *ngFor="let cmpInfo of getDisplayInfo(project)">{{cmpInfo.label + ": " + cmpInfo.value + (['current_sum','goal_sum'].includes(cmpInfo.code) ? '$' : '')}}</span>
-      </div>
+<!--    <h1 class="projectName">{{project?.name}}</h1>-->
+<!--    <div class="content-grided-container">-->
+      <div class="dsp-flex flex-directionColumn gap-3rem">
+        <div *ngIf="project?.media?.length === 0" class="defaultProjectInfoCard noPhotoBlock">
+          {{'Отсутствуют фотографии проекта'}}
+        </div>
+        <swiper-container *ngIf="project.media.length > 0" class="mySwiper" navigation="true" pagination="true" keyboard="true" mousewheel="true"
+                          css-mode="true">
+          <ng-container *ngFor="let photo of project.media">
+            <swiper-slide>
+              <img [src]="photo" alt="Photo" />
+            </swiper-slide>
+          </ng-container>
+        </swiper-container>
 
-      <div class="defaultProjectInfoCard defaultProjectInfo">
-        <h2>{{'О проекте'}}</h2>
-        <span>{{project.description}}</span>
-      </div>
+        <span class="categoryCard">{{getCategories()}}</span>
 
-      <div class="defaultProjectInfoCard defaultProjectInfo">
-        <h2>{{'Цель проекта'}}</h2>
-        <span>{{project?.goal_description ?? ''}}</span>
-      </div>
+        <h1 class="projectName">{{project?.name}}</h1>
 
-      <div class="dsp-flex flex-directionColumn gap-5rem">
         <div class="defaultProjectInfoCard defaultProjectInfo">
-          <h2>{{'Задачи и будущие планы'}}</h2>
+          <h2>{{'О проекте'}}</h2>
+          <span>{{project.description}}</span>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <h2>{{'Цель проекта'}}</h2>
+          <span>{{project?.goal_description ?? ''}}</span>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <h2>{{'Файлы проекта'}}</h2>
+          <div *ngFor="let fileUrl of project.file_urls" class="teamMemberCard" (click)="downloadFile(fileUrl)">
+            <fa-icon [icon]="faFile" size="2x"></fa-icon>
+            <span>{{'Презентация проекта'}}</span>
+          </div>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <h2>{{'Хронология проекта и будущие планы'}}</h2>
           <ul class="dsp-flex flex-directionColumn gap-10">
-            <li *ngFor="let step of project.steps" class="liFs">{{(step.name + ' - ' + step?.description)}}</li>
+            <li *ngFor="let step of project.steps" class="liElem">
+              <div class="dsp-flex gap-10 flex1 ai-center" style="flex-wrap: wrap">
+                <fa-icon [icon]="faClock" size="1x" style="color: #D5720E"></fa-icon>
+                <span>{{(step.name + ' - ' + step?.description)}}</span>
+              </div>
+              <span>{{step.date}}</span>
+            </li>
           </ul>
+        </div>
+
+        <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px">
+          <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="fundingModels">
+            <h2>{{'Модель сбора средств'}}</h2>
+            <div class="dsp-flex gap-20">
+              <fa-icon [icon]="faCircleCheck" size="2x" style="color:#48B16E"></fa-icon>
+              <div class="dsp-flex flex-directionColumn gap-10">
+                <span class="fundingModelTitle">{{fundingModels.name}}</span>
+                <span class="fundingModelDesc">{{fundingModels.description}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="projectStage">
+            <h2>{{'Стадия проекта'}}</h2>
+            <div class="dsp-flex gap-20">
+              <fa-icon [icon]="faStar" size="2x"></fa-icon>
+              <div class="dsp-flex flex-directionColumn gap-10">
+                <span class="fundingModelTitle">{{projectStage.projectStageLabel}}</span>
+                <span class="fundingModelDesc">{{projectStage.projectStageDesc}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="fundrisingInfoKeys">
+          <h2>{{'Детали фандрайзинга'}}</h2>
+          <div style="display: grid;grid-template-columns: repeat(3,1fr);gap: 20px">
+            <ng-container>
+              <div *ngFor="let fundrisingKey of fundrisingInfoKeys" class="fundrisingCard">
+                <ng-container [ngSwitch]="fundrisingKey">
+                  <ng-container *ngSwitchCase="'crowdfunding'">
+                    <span class="fundrisingTitle">{{'Краудфандинг'}}</span>
+                    <span class="fundrisingDesc">{{'Название:' + fundrisingInfo?.crowdfunding?.name}}</span>
+                    <span class="fundrisingDesc">{{'Собрано:' + fundrisingInfo?.crowdfunding?.amount}}</span>
+                  </ng-container>
+
+                  <ng-container *ngSwitchCase="'government_grants'">
+                    <span class="fundrisingTitle">{{'Гос.грант'}}</span>
+                    <ol *ngFor="let grant of fundrisingInfo?.government_grants">
+                      <li class="dsp-flex flex-directionColumn gap-20">
+                        <span class="fundrisingDesc">{{'Название гранта:' + grant.grant_name}}</span>
+                        <span class="fundrisingDesc">{{'Программа:' + grant.organization_name}}</span>
+                        <span class="fundrisingDesc">{{'Cумма:' + grant.amount}}</span>
+                      </li>
+                    </ol>
+                  </ng-container>
+
+                  <ng-container *ngSwitchCase="'bank_loans'">
+                    <span class="fundrisingTitle">{{'Стартап кредит'}}</span>
+                    <ol *ngFor="let loan of fundrisingInfo?.bank_loans">
+                      <li class="dsp-flex flex-directionColumn gap-20">
+                        <span class="fundrisingDesc">{{'Название банка:' + loan.organization_name}}</span>
+                        <span class="fundrisingDesc">{{'Cумма:' + loan.amount}}</span>
+                        <span class="fundrisingDesc">{{'Условия кредитования:' + loan.terms}}</span>
+                      </li>
+                    </ol>
+                  </ng-container>
+
+                  <ng-container *ngSwitchCase="'bootstraps'">
+                    <span class="fundrisingTitle">{{'Бутстрэппинг'}}</span>
+                    <ol>
+                      <li class="dsp-flex flex-directionColumn gap-20" *ngFor="let bootstrap of fundrisingInfo?.bootstraps">
+                        <span class="fundrisingDesc">{{'Описание:' + bootstrap.description}}</span>
+                      </li>
+                    </ol>
+                  </ng-container>
+
+                  <ng-container *ngSwitchCase="'investments'">
+                    <span class="fundrisingTitle">{{'Инвестиция'}}</span>
+                    <ol *ngFor="let investment of fundrisingInfo?.investments">
+                      <li class="dsp-flex flex-directionColumn gap-20">
+                        <span class="fundrisingDesc">{{'Имя инвестора:' + investment.organization_name}}</span>
+                        <span class="fundrisingDesc">{{'Контакты:' + (investment.phones.join(', '))}}</span>
+                        <span class="fundrisingDesc">{{'Cумма:' + investment.amount}}</span>
+                      </li>
+                    </ol>
+                  </ng-container>
+
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px">
+          <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="project.incubator">
+            <h2>{{'Инкубаторская программа'}}</h2>
+            <div class="dsp-flex gap-20">
+              <fa-icon [icon]="faSeedling" size="2x" style="color:#48B16E"></fa-icon>
+              <div class="dsp-flex flex-directionColumn gap-10">
+                <span class="fundingModelTitle">{{project.incubator.name}}</span>
+                <span class="fundingModelDesc">{{project.incubator.description}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="project.accelerator">
+            <h2>{{'Акселераторская программа'}}</h2>
+            <div class="dsp-flex gap-20">
+              <fa-icon [icon]="faFire" size="2x"></fa-icon>
+              <div class="dsp-flex flex-directionColumn gap-10">
+                <span class="fundingModelTitle">{{project.accelerator.name}}</span>
+                <span class="fundingModelDesc">{{project.accelerator.description}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo">
+          <h2>{{'Цель сбора средств'}}</h2>
+          <div class="dsp-flex flex-directionColumn gap-1rem">
+            <span>{{'Целевая сумма сбора: ' + project.goal_sum + '$'}}</span>
+            <span>{{'Срок сбора средств: ' + project.deadline}}</span>
+          </div>
+        </div>
+
+        <div class="defaultProjectInfoCard defaultProjectInfo" *ngIf="getFinancialScore(project).length > 0">
+          <h2>{{'Финансовые показатели проекта'}}</h2>
+          <div style="display: grid;grid-template-columns: repeat(4,1fr);gap: 20px">
+            <div class="dsp-flex flex-directionColumn gap-1rem ai-center financialScoreCard" *ngFor="let financialScore of getFinancialScore(project)">
+              <span class="financialScoreCardLabel">{{financialScore.label}}</span>
+              <span class="financialScoreCardValue">{{financialScore.value + (financialScore.type === 'tg' ? 'tg' : financialScore.type === 'percentage' ? '%' : '')}}</span>
+            </div>
+          </div>
         </div>
 
         <div class="defaultProjectInfoCard defaultProjectInfo">
@@ -53,6 +192,7 @@
             </div>
           </div>
         </div>
+
         <div class="defaultProjectInfoCard defaultProjectInfo">
           <div class="dsp-flex jc-sb ai-center">
             <h2>{{'Информация об Организации'}}</h2>
@@ -75,6 +215,7 @@
             </div>
           </div>
         </div>
+
         <div class="defaultProjectInfoCard defaultProjectInfo">
           <div class="dsp-flex gap-1rem ai-center">
             <fa-icon [icon]="faLink" size="2x"></fa-icon>
@@ -90,9 +231,14 @@
             </div>
           </ng-container>
         </div>
-      </div>
 
-    </div>
+      </div>
+<!--      <div class="defaultProjectInfoCard companyInfo">-->
+<!--        <span *ngFor="let cmpInfo of getDisplayInfo(project)">{{cmpInfo.label + ": " + cmpInfo.value + (['current_sum','goal_sum'].includes(cmpInfo.code) ? '$' : '')}}</span>-->
+<!--      </div>-->
+
+
+<!--    </div>-->
 <!--    <div class="defaultProjectInfoCard defaultProjectInfo" style="align-self: stretch">-->
 <!--      <h2>{{'Дополнительные цели'}}</h2>-->
 <!--    </div>-->

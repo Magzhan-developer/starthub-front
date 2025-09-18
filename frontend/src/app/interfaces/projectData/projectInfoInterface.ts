@@ -1,3 +1,5 @@
+export type ProjectStatus = "active" | "under_moderation" | "completed" | "cancelled";
+
 export interface projectInfo{
   "id": number,
   "name": string,
@@ -56,7 +58,7 @@ export interface ProjectDetailedInfo {
   current_sum: number;
   deadline: string; // ISO-строка
   stage: string;
-  status: string;
+  status: ProjectStatus;
   is_favorite: boolean;
 
   file_urls: string[];

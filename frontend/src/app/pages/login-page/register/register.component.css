@@ -1,6 +1,7 @@
 *{
   font-size: 16px;
   color: white;
+  font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 a{
   color: #1799D9;
@@ -90,6 +91,7 @@ input:focus{
 }
 .inputElem > span{
   color: #FFFFFF80;
+  font-size: clamp(1rem,1vw,1.2rem);
 }
 
 

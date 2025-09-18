@@ -45,7 +45,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     children: [
       { path: 'profile', loadComponent : () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent)},
-      { path: 'create-project', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },
+      { path: 'create-project/:mode', loadComponent : () => import('./pages/project-create/project-create.component').then((m) => m.ProjectCreateComponent) },
       { path: 'project/:id', loadComponent : () => import('./pages/project/project.component').then((m) => m.ProjectComponent)},
       { path: 'catalog', loadComponent : () => import('./pages/project-catalog/project-catalog.component').then((m) => m.ProjectCatalogComponent)},
       {

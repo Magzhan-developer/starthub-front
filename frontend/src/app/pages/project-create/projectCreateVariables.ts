@@ -5,6 +5,69 @@ export interface collectionModel {
   funding_model_id: number;
   recomendedByPlatform:boolean
 }
+export interface ProjectStage{
+    projectStageId: number,
+    projectStageLabel: string,
+    projectStageDesc:string,
+    projectStageCode:string
+}
+export type FundrisingInfoKeys = 'crowdfunding' | 'investments' | 'government_grants' | 'bootstraps' | 'bank_loans'
+
+export interface FundrisingInfo extends Partial<Record<FundrisingInfoKeys, any>>{
+  crowdfunding?: Crowdfunding;
+  investments?: Investment[];
+  government_grants?: GovernmentGrant[];
+  bootstraps?: Bootstrap[];
+  bank_loans?: BankLoan[];
+}
+
+export interface FinancialScoreItem {
+  label:string,
+  type:'percentage' | 'tg' | 'number',
+  value:number,
+}
+
+
+export interface Crowdfunding {
+  id: number;
+  name: string;
+  amount: number;
+}
+
+export interface Investment {
+  id: number;
+  organization_name: string;
+  slug: string;
+  amount: number;
+  social_links: SocialLink[];
+  phones: string[];
+}
+
+export interface SocialLink {
+  platform: string;
+  url: string;
+}
+
+export interface GovernmentGrant {
+  id: number;
+  grant_name: string;
+  grant_name_slug: string;
+  amount: number;
+  organization_name: string;
+  organization_name_slug: string;
+}
+
+export interface Bootstrap {
+  id: number;
+  description: string;
+}
+
+export interface BankLoan {
+  id: number;
+  organization_name: string;
+  amount: number;
+  terms: string;
+}
 
 export type modelCodes = 'adaptable' | 'allIn';
 export type selectValueTypes = 'model' | 'stage' | 'category'
@@ -163,7 +226,7 @@ export const projectCategories = [
 ];
 
 
-export const projectStages = [
+export const projectStages:ProjectStage[] = [
   {
     projectStageId: 1,
     projectStageLabel: 'Прототип',

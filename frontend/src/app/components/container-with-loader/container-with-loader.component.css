@@ -17,8 +17,8 @@
 }
 
 .socket {
-       width: 200px;
-       height: 200px;
+       width: clamp(180px,20vw,200px);
+       aspect-ratio: 1/1;
        position: absolute;
        left: 50%;
        margin-left: -100px;
