@@ -6,7 +6,7 @@ import {NgForOf, NgIf} from '@angular/common';
 import {SaveButtonComponent} from '../ui/save-button/save-button.component';
 import {v4 as uuidv4} from 'uuid';
 import {StaticMethodsService} from '../../utils/static-methods.service';
-import {ProjectDetailedInfo, projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {ProjectDetailedInfo} from '../../interfaces/projectData/projectInfoInterface';
 
 @Component({
   selector: 'app-basic-project-card',

@@ -8,17 +8,15 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {ActivatedRoute, Router} from '@angular/router';
 import { RouterModule } from '@angular/router';
-import {v4 as uuidv4} from 'uuid';
 import {catalogConstants} from '../../constants';
 import {ContainerWithLoaderComponent} from '../../components/container-with-loader/container-with-loader.component';
 import {SaveButtonComponent} from '../../components/ui/save-button/save-button.component';
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
-import {faUserCircle} from '@fortawesome/free-solid-svg-icons';
 import { DaysLeftPipe } from '../../pipes/days-left.pipe';
 import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
-import {projectCategory, ProjectDetailedInfo, projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {projectCategory, ProjectDetailedInfo} from '../../interfaces/projectData/projectInfoInterface';
 import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 
 @Component({
@@ -31,7 +29,7 @@ import {debounceTime, filter, Subject, takeUntil} from 'rxjs';
 export class ProjectCatalogComponent implements OnInit, OnDestroy{
   private translocoService = inject(TranslocoService);
   t = (key: string) => this.translocoService.translate(key);
-  projects:ProjectDetailedInfo[] = [];
+  projects!:ProjectDetailedInfo[];
   filterForm: FormGroup;
   filterItems = catalogConstants.filterItems
   isLoadingProjects = false
@@ -124,7 +122,7 @@ export class ProjectCatalogComponent implements OnInit, OnDestroy{
     this.isLoadingProjects = true
     this.ApiUrlsService.project.getProjects(this.queryParams).subscribe({
       next:data => {
-        this.projects = Array.isArray(data) ? data : [];
+        this.projects = data || [];
         this.isLoadingProjects = false
       },
       error: error => {

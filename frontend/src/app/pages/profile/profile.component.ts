@@ -16,7 +16,7 @@ import {StaticMethodsService} from '../../utils/static-methods.service';
 import {NotificationService} from '../../components/notification/notification.service';
 import {HttpParams} from '@angular/common/http';
 import {BasicProjectCardComponent} from '../../components/basic-project-card/basic-project-card.component';
-import {projectInfo} from '../../interfaces/projectData/projectInfoInterface';
+import {ProjectDetailedInfo} from '../../interfaces/projectData/projectInfoInterface';
 import {Component, OnInit} from '@angular/core';
 @Component({
   selector: 'app-profile',
@@ -56,8 +56,8 @@ export class ProfileComponent implements OnInit{
   profileForm: FormGroup;
   selectedTab = 'profile'
   currentMode = 'show'
-  userFavouriteProjects:projectInfo[] = []
-  myProjects:projectInfo[] = []
+  // userFavouriteProjects:ProjectDetailedInfo[] = []
+  myProjects:ProjectDetailedInfo[] = []
   profileTabs = [
     {
       tabName:'profilePage.tabs.profile',
@@ -135,16 +135,16 @@ export class ProfileComponent implements OnInit{
     this.isLoadingPage = true
     //избранные проекты пользователя
     if(projectType === 'chosenProjects'){
-      this._urlService.profileApi.getUserFavouriteProjects().subscribe({
-        next: (res) => {
-          this.userFavouriteProjects = res
-          this.isLoadingPage = false
-        },
-        error:(err) => {
-          console.error(err)
-          this.isLoadingPage = false
-        }
-      })
+      // this._urlService.profileApi.getUserFavouriteProjects().subscribe({
+      //   next: (res) => {
+      //     this.userFavouriteProjects = res
+      //     this.isLoadingPage = false
+      //   },
+      //   error:(err) => {
+      //     console.error(err)
+      //     this.isLoadingPage = false
+      //   }
+      // })
     }else{
       const params = new HttpParams().set('limit', 10)
       this._urlService.profileApi.getUserProjects(params).subscribe({

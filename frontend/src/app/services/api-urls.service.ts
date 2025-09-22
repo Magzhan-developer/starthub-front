@@ -11,7 +11,6 @@ import {
   FundingModel,
   projectCategory,
   ProjectDetailedInfo,
-  projectInfo
 } from '../interfaces/projectData/projectInfoInterface';
 import {addressTypes, cityType} from '../pages/project-create/projectCreateVariables';
 import {Article, blogEntity} from '../interfaces/article';
@@ -108,11 +107,11 @@ export class ApiUrlsService {
     updateUserProfile: (body: userProfileUpdateBody): Observable<BasicResponse> => {
       return this._httpClient.patch<BasicResponse>(`${this.USER_PERSONAL_INFO}me/`, body,{headers: this.getBasicHeader()});
     },
-    getUserFavouriteProjects: () : Observable<projectInfo[]> => {
-      return this._httpClient.get<projectInfo[]>(`${this.USER_PERSONAL_INFO}me/favorites/`,{headers: this.getBasicHeader()})
+    getUserFavouriteProjects: () : Observable<ProjectDetailedInfo[]> => {
+      return this._httpClient.get<ProjectDetailedInfo[]>(`${this.USER_PERSONAL_INFO}me/favorites/`,{headers: this.getBasicHeader()})
     },
     getUserProjects:(params:HttpParams) => {
-      return this._httpClient.get<projectInfo[]>(`${this.PROJECT_URL}me`,{headers: this.getBasicHeader(),params})
+      return this._httpClient.get<ProjectDetailedInfo[]>(`${this.PROJECT_URL}me`,{headers: this.getBasicHeader(),params})
     },
     getUserProfileById:(userId:number) => {
       return this._httpClient.get<userProfileInterface>(`${this.USER_PERSONAL_INFO}${userId}`,{headers: this.getBasicHeader()})
@@ -120,7 +119,7 @@ export class ApiUrlsService {
   }
 
   project = {
-    getProjects: (params : HttpParams)  => {
+    getProjects: (params : HttpParams) : Observable<ProjectDetailedInfo[]> =>  {
       return this._httpClient.get<ProjectDetailedInfo[]>(this.PROJECT_URL,{headers:this.getBasicHeader(),params})
     },
     getProjectById: (id:number) => {
