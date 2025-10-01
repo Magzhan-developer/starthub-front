@@ -1,4 +1,11 @@
-import {Component, EventEmitter, HostListener, inject, Input, OnInit, Output} from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
 import {TranslocoModule, TranslocoService} from '@ngneat/transloco';
 import {NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
@@ -24,7 +31,7 @@ interface langInterface{
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit{
   private translocoService = inject(TranslocoService);
   @Output() isBurgerMenuExpanded = new EventEmitter<boolean>();
   @Output() isUserAuthorized = new EventEmitter<boolean>();
@@ -77,6 +84,7 @@ export class HeaderComponent implements OnInit {
       }
     })
   }
+
 
   languageSwitcher(langItem:langInterface){
     const lang = langItem.langId.split('_')[1];

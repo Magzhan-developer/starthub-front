@@ -193,6 +193,7 @@ swiper-slide img {
   display: flex;
   gap: 0.3vw;
   align-items: center;
+  margin-top: 2rem;
   button{
     border: none;
     color: white;

@@ -322,18 +322,9 @@ export class ProjectComponent implements OnInit {
         minWidth:'30%',
         minHeight:'20%',
         data:{projectId:this.project.id},
-      }).afterClosed().subscribe(() => {
-        window.scrollTo({top: 0, behavior: 'smooth'});
       })
     }else{
-      this.currentMode = 'edit'
-      dialogModal = this.dialog.open(ProjectEditComponent,{
-        minWidth:'50vw',
-        minHeight:'50vh',
-        data:{projectInfo:this.project},
-      }).afterClosed().subscribe(() => {
-        this.currentMode = 'show'
-      })
+      this.staticMethods.saveNavigate('/create-project/edit',this.project.id)
     }
   }
 

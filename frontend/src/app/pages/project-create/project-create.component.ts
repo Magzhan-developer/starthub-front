@@ -743,7 +743,6 @@ export class ProjectCreateComponent implements OnInit{
         }
         )
     }
-    console.log('data:',data)
     const formData = new FormData();
     for (const key in data as Record<string, any>) {
       const value = data[key as keyof typeof data];
