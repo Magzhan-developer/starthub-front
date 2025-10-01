@@ -1,0 +1,127 @@
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 800;
+    src: url("/assets/fonts/Manrope/Manrope-ExtraBold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Manrope/Manrope-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 600;
+    src: url("/assets/fonts/Manrope/Manrope-SemiBold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 500;
+    src: url("/assets/fonts/Manrope/Manrope-Medium.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/assets/fonts/Manrope/Manrope-Regular.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 300;
+    src: url("/assets/fonts/Manrope/Manrope-Light.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Jura";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Jura/Jura-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Jura";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/assets/fonts/Jura/Jura-Regular.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Poppins";
+    font-style: normal;
+    font-weight: 900;
+    src: url("/assets/fonts/Poppins/Poppins-Black.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Inter_18pt";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Inter/Inter_18pt-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Inter_18pt";
+    font-style: normal;
+    font-weight: 500;
+    src: url("/assets/fonts/Inter/Inter_18pt-Medium.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Inter_28pt";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Inter/Inter_28pt-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Literata_24pt";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Literata/Literata_24pt-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Epilogue";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/assets/fonts/Epilogue/Epilogue-Bold.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Epilogue";
+    font-style: normal;
+    font-weight: 500;
+    src: url("/assets/fonts/Epilogue/Epilogue-Medium.ttf");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Epilogue";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/assets/fonts/Epilogue/Epilogue-Regular.ttf");
+}

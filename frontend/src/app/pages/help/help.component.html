@@ -1,60 +1,51 @@
 <div class="help-container">
-  <div class="glow"></div>
-  <div class="help-content">
-    <!-- Заголовок страницы -->
-    <section class="header-section">
-      <h1>{{ t("help_title") }}</h1>
-      <p class="subtitle">{{ t("help_subtitle") }}</p>
-    </section>
-
-    <!-- Поисковая строка -->
+  <!-- Поисковая строка -->
     <section class="search-section">
       <div class="search-field">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Введите запрос..."
-        />
-        <button class="search-button" onclick="searchFAQ()">
-          <span class="material-icons">search</span>
-        </button>
+        <div class="search-button-cnt">
+          <button class="search-button" onclick="searchFAQ()">
+            <img class="search-button-icn" src="/assets/icons/search-icn.svg" alt="#">
+          </button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по Вопросам..."/>
+        
       </div>
     </section>
-
+  <!-- <div class="glow"></div> -->
+  <div class="help-content">
     <!-- Навигация по категориям -->
     <nav class="category-nav">
       <ul>
-        <li *ngFor="let category of categories">
-          <a
-            href="#"
-            (click)="onCategoryClick(category); $event.preventDefault()"
-            >{{
-              t(
-                category === "Создание проектов"
-                  ? "project_creation"
-                  : category === "Поддержка и инвестиции"
-                  ? "support_and_investment"
-                  : category === "Платежи и безопасность"
-                  ? "payments_and_security"
-                  : category === "Профиль и настройки"
-                  ? "profile_and_settings"
-                  : "technical_issues"
-              )
-            }}</a
-          >
+        <li *ngFor="let link of navLinks">
+          <a class="nav-link" (click)="onCategoryClick(t(link.label)); $event.preventDefault()" href="#">
+    
+            <div class="icon-container">
+              <img [src]="link.defaultIcon" class="icon default-icon" [alt]="t(link.label)">
+              <img [src]="link.hoverIcon" class="icon hover-icon" [alt]="t(link.label)">
+            </div>
+    
+            <span class="link-text">{{ t(link.label) }}</span>
+    
+            <img src="/assets/icons/category-icn.svg" class="helping-icon" alt="">
+          </a>
         </li>
       </ul>
     </nav>
 
     <!-- Основной контент FAQ -->
     <main class="faq-content">
+      <!-- Заголовок страницы -->
+    <section class="header-section">
+      <h1>{{ t("help_title") }}</h1>
+      <p class="subtitle">{{ t("help_subtitle") }}</p>
+    </section>
       <div
         *ngFor="let category of categories"
         class="category-section"
         [id]="category"
       >
-        <h2>
+      <div class="decorative-line"></div>
+        <h2 class="category-section__header">
           {{
             t(
               category === "Создание проектов"
@@ -73,19 +64,22 @@
         <mat-accordion>
           <mat-expansion-panel
             *ngFor="let item of filteredFAQItems | filterByCategory : category"
-            [expanded]="isFirstInCategory(item, category)"
+            [expanded]="isFirstInCategory(item, category)" hideToggle #p
           >
             <mat-expansion-panel-header>
               <mat-panel-title>{{
-                t(getQuestionTranslationKey(item))
-              }}</mat-panel-title>
+                t(getQuestionTranslationKey(item))}}
+              </mat-panel-title>
+               <mat-panel-description class="faq-toggle" aria-hidden="true">
+                  <mat-icon>{{ p.expanded ? 'remove' : 'add' }}</mat-icon>
+              </mat-panel-description>
             </mat-expansion-panel-header>
 
             <div class="answer-content">
               <p>{{ t(getAnswerTranslationKey(item)) }}</p>
 
               <!-- Блок обратной связи -->
-              <div class="feedback-section">
+              <!-- <div class="feedback-section">
                 <p>{{ t("was_this_helpful") }}</p>
                 <div class="feedback-buttons">
                   <button mat-icon-button (click)="markAsHelpful(item, true)">
@@ -95,33 +89,50 @@
                     <mat-icon>thumb_down</mat-icon>
                   </button>
                 </div>
-              </div>
+              </div> -->
 
-              <small class="last-updated">
+              <!-- <small class="last-updated">
                 {{ t("last_updated") }}
                 {{ item.lastUpdated | date : "dd.MM.yyyy" }}
-              </small>
+              </small> -->
             </div>
           </mat-expansion-panel>
         </mat-accordion>
       </div>
+      <!-- Блок поддержки -->
+    <section class="support-section">
+      <div class="support-section__info">
+        <h2 class="support-section__info-ttl">{{ t("no_answer_found") }}</h2>
+        <p class="support-section__info-sttl">{{ t("support_team_ready") }}</p>
+      </div>
+      <div class="support-section__cards">
+        <div class="support-section__card">
+          <div class="support-section__card-icn">
+            <img class="support-section__card-img" src="/assets/icons/card-icn-whatsapp.svg" alt="#">
+          </div>
+          <h2 class="support-section__card-ttl">Чат поддержки</h2>
+          <p class="support-section__card-sttl">Ответим в течение 5 минут</p>
+          <button class="support-section__card-btn support-section__card-btn--salad">Открыть чат</button>
+        </div>
+        <div class="support-section__card">
+          <div class="support-section__card-icn">
+            <img class="support-section__card-img" src="/assets/icons/card-icn-email.svg" alt="#">
+          </div>
+          <h2 class="support-section__card-ttl">Email поддержка</h2>
+          <p class="support-section__card-sttl">supporthelpcenter.com</p>
+          <button class="support-section__card-btn support-section__card-btn--blue">Написать письмо</button>
+        </div>
+        <div class="support-section__card">
+          <div class="support-section__card-icn">
+            <img class="support-section__card-img" src="/assets/icons/card-icn-phone.svg" alt="#">
+          </div>
+          <h2 class="support-section__card-ttl">Телефон</h2>
+          <p class="support-section__card-sttl">+7 (7**) ***-**-**</p>
+          <button class="support-section__card-btn support-section__card-btn--green">Позвонить</button>
+        </div>
+      </div>
+    </section>
     </main>
 
-    <!-- Блок поддержки -->
-    <section class="support-section">
-      <div>
-        <h2>{{ t("no_answer_found") }}</h2>
-        <p>{{ t("support_team_ready") }}</p>
-      </div>
-
-      <button
-        mat-raised-button
-        color="primary"
-        class="contact-support"
-        (click)="navigateToContact()"
-      >
-        {{ t("contact_support") }}
-      </button>
-    </section>
   </div>
 </div>

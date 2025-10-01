@@ -27,6 +27,12 @@ export interface FAQItem {
   translationKey: string;
 }
 
+export interface NavLink {
+    label: string;
+    defaultIcon: string;
+    hoverIcon: string;
+}
+
 export type { FAQItem as glFAQItem };
 
 @Component({
@@ -68,8 +74,36 @@ export class HelpComponent {
     "Создание проектов",
     "Поддержка и инвестиции",
     "Платежи и безопасность",
-    "Профиль и настройки",
     "Технические вопросы",
+    "Профиль и настройки",
+  ];
+
+  navLinks: NavLink[] = [
+    {
+      label: 'project_creation',
+      defaultIcon: '/assets/icons/projectsr.svg',
+      hoverIcon: '/assets/icons/projects_active.svg'
+    },
+    {
+      label: 'support_and_investment',
+      defaultIcon: '/assets/icons/support_invest.svg',
+      hoverIcon: '/assets/icons/support_invest_active.svg'
+    },
+    {
+      label: 'payments_and_security',
+      defaultIcon: 'assets/icons/payments_security.svg',
+      hoverIcon: 'assets/icons/payments_security_active.svg'
+    },
+    {
+      label: 'profile_and_settings',
+      defaultIcon: 'assets/icons/settings.svg',
+      hoverIcon: 'assets/icons/settings_active.svg'
+    },
+    {
+      label: 'technical_issues',
+      defaultIcon: 'assets/icons/tech_questions.svg',
+      hoverIcon: 'assets/icons/tech_questions_active.svg'
+    }
   ];
 
   faqItems: FAQItem[] = [
